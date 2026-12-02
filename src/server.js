@@ -7,7 +7,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import authRoutes from "./routes/auth.js";
 import walletRoutes from "./routes/wallet.js";
-import productRoutes from "./routes/products.js";
 import webhookRoutes from "./routes/webhook.js";
 
 const required = ["DATABASE_URL","JWT_SECRET","APIPAY_ACCESS_KEY","APIPAY_SECRET_KEY",
@@ -36,7 +35,6 @@ app.use("/api", rateLimit({ windowMs: 60_000, limit: 100, standardHeaders: true,
 app.get("/health", (_req,res)=>res.json({ok:true,service:"MINHDUC SHOP API"}));
 app.use("/api/auth", authRoutes);
 app.use("/api/wallet", walletRoutes);
-app.use("/api/products", productRoutes);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
