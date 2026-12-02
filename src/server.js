@@ -8,15 +8,9 @@ import { fileURLToPath } from "node:url";
 import authRoutes from "./routes/auth.js";
 import walletRoutes from "./routes/wallet.js";
 import webhookRoutes from "./routes/webhook.js";
+import productRoutes from "./routes/products.js"; // <-- THÊM DÒNG NÀY
 
-const required = ["DATABASE_URL","JWT_SECRET","APIPAY_ACCESS_KEY","APIPAY_SECRET_KEY",
-  "APIPAY_BANK_PUBLIC_ID","APIPAY_WEBHOOK_SECRET"];
-for (const key of required) {
-  if (!process.env[key]) { console.error(`Missing ${key} in .env`); process.exit(1); }
-}
-if (process.env.JWT_SECRET.length < 32) {
-  console.error("JWT_SECRET must be at least 32 characters"); process.exit(1);
-}
+// ... (giữ nguyên phần check required)
 
 const app = express();
 app.set("trust proxy", 1);
@@ -35,6 +29,7 @@ app.use("/api", rateLimit({ windowMs: 60_000, limit: 100, standardHeaders: true,
 app.get("/health", (_req,res)=>res.json({ok:true,service:"MINHDUC SHOP API"}));
 app.use("/api/auth", authRoutes);
 app.use("/api/wallet", walletRoutes);
+app.use("/api/products", productRoutes); // <-- THÊM DÒNG NÀY
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
