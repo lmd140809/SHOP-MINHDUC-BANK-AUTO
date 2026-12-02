@@ -13,36 +13,20 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#07080c;
-  --bg-2:#0b0d13;
-  --bg-3:#0f1219;
-  --surface:#11141c;
-  --surface-2:#161a24;
-  --surface-3:#1c212e;
-  --ink:#f2f4f8;
-  --ink-light:#c8cedb;
-  --muted:#7b8397;
-  --muted-2:#565e72;
-  --line:rgba(255,255,255,.06);
-  --line-strong:rgba(255,255,255,.12);
-  --line-glow:rgba(255,255,255,.18);
-
-  --accent:#eab308;
-  --accent-2:#f59e0b;
-  --accent-glow:rgba(234,179,8,.35);
-  --green:#10b981;
-  --green-glow:rgba(16,185,129,.4);
-  --cyan:#22d3ee;
+  --bg:#07080c;--bg-2:#0b0d13;--bg-3:#0f1219;
+  --surface:#11141c;--surface-2:#161a24;--surface-3:#1c212e;
+  --ink:#f2f4f8;--ink-light:#c8cedb;--muted:#7b8397;--muted-2:#565e72;
+  --line:rgba(255,255,255,.06);--line-strong:rgba(255,255,255,.12);--line-glow:rgba(255,255,255,.18);
+  --accent:#eab308;--accent-2:#f59e0b;--accent-glow:rgba(234,179,8,.35);
+  --green:#10b981;--green-glow:rgba(16,185,129,.4);
+  --cyan:#22d3ee;--red:#ef4444;--red-glow:rgba(239,68,68,.35);
   --zalo:#0068FF;--facebook:#1877F2;--tiktok:#fff;
-
   --radius-sm:14px;--radius-md:20px;--radius-lg:26px;--radius-xl:34px;
-
   --shadow-sm:0 1px 0 rgba(255,255,255,.04) inset,0 4px 14px rgba(0,0,0,.4);
   --shadow-md:0 1px 0 rgba(255,255,255,.05) inset,0 14px 40px rgba(0,0,0,.5);
   --shadow-lg:0 1px 0 rgba(255,255,255,.06) inset,0 28px 70px rgba(0,0,0,.6);
   --shadow-xl:0 20px 50px rgba(0,0,0,.7),0 40px 100px rgba(0,0,0,.55);
   --shadow-glow:0 0 0 1px rgba(255,255,255,.04),0 8px 30px rgba(234,179,8,.14);
-
   --ease:cubic-bezier(.4,0,.2,1);
   --ease-spring:cubic-bezier(.34,1.56,.64,1);
 }
@@ -51,8 +35,7 @@ body{
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   background:var(--bg);color:var(--ink);
   padding-bottom:120px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  overflow-x:hidden;position:relative;line-height:1.5;
-  min-height:100vh;
+  overflow-x:hidden;position:relative;line-height:1.5;min-height:100vh;
 }
 
 /* ============ AMBIENT BACKGROUND ============ */
@@ -139,14 +122,8 @@ body{
   position:relative;overflow:hidden;
   border:1px solid rgba(255,255,255,.08);
 }
-.brand-logo::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,transparent 40%,rgba(234,179,8,.3) 100%);
-}
-.brand-logo::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.15),transparent 60%);
-}
+.brand-logo::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(234,179,8,.3) 100%)}
+.brand-logo::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.15),transparent 60%)}
 .brand-name{font-family:'Sora',sans-serif;font-size:14px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
 .brand-sub{font-size:10px;color:var(--muted);margin-top:4px;font-weight:700;letter-spacing:.6px;font-family:'JetBrains Mono',monospace}
 
@@ -169,10 +146,7 @@ body{
 .search-container:focus-within{border-color:rgba(234,179,8,.35);box-shadow:0 0 0 4px rgba(234,179,8,.06),var(--shadow-md)}
 .search-bar{display:flex;align-items:center;gap:12px;padding:14px 16px}
 .search-icon{font-size:16px;opacity:.5;color:var(--accent)}
-.search-bar input{
-  width:100%;border:none;outline:none;background:transparent;
-  font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.1px;
-}
+.search-bar input{width:100%;border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.1px}
 .search-bar input::placeholder{color:var(--muted-2);font-weight:500}
 .clear-btn{
   border:none;background:var(--surface-3);width:28px;height:28px;border-radius:50%;
@@ -239,13 +213,11 @@ body{
 @keyframes cardIn{to{opacity:1;transform:translateY(0)}}
 .product-card::before{
   content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
-  z-index:2;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);z-index:2;
 }
 .product-card::after{
   content:'';position:absolute;inset:0;border-radius:var(--radius-lg);
-  pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,0);
+  pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,0);
   transition:box-shadow .45s var(--ease);
 }
 .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-xl),0 0 40px rgba(234,179,8,.08);border-color:var(--line-glow)}
@@ -255,20 +227,23 @@ body{
   width:100%;aspect-ratio:16/11;position:relative;overflow:hidden;
   border-radius:var(--radius-md);
   background:linear-gradient(135deg,#1a1f2b 0%,#0f1219 100%);
-  margin-bottom:14px;
-  border:1px solid var(--line);
+  margin-bottom:14px;border:1px solid var(--line);
 }
 .card-thumb{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);opacity:.94}
 .product-card:hover .card-thumb{transform:scale(1.09);opacity:1}
 
-.free-badge{
-  position:absolute;top:10px;right:10px;
-  background:linear-gradient(135deg,#10b981 0%,#059669 100%);
-  color:#fff;border-radius:8px;padding:4px 10px;
+/* Badges trên ảnh */
+.badge{
+  position:absolute;top:10px;border-radius:8px;padding:4px 10px;
   font-size:9px;font-weight:800;letter-spacing:.7px;
   font-family:'JetBrains Mono',monospace;
-  box-shadow:0 6px 16px var(--green-glow),inset 0 1px 0 rgba(255,255,255,.25);
+  box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);
+  display:flex;align-items:center;gap:4px;
 }
+.badge-free{background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#fff;right:10px}
+.badge-owned{background:linear-gradient(135deg,#22d3ee 0%,#0891b2 100%);color:#fff;right:10px}
+.badge-price{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);color:#0a0b10;left:10px}
+.badge-lock{background:rgba(0,0,0,.7);color:#fff;top:auto;bottom:10px;right:10px;backdrop-filter:blur(8px)}
 
 .card-tags{
   display:flex;align-items:center;gap:7px;
@@ -301,6 +276,14 @@ body{
   letter-spacing:.4px;font-family:'JetBrains Mono',monospace;
   border:1px solid rgba(16,185,129,.2);
 }
+.product-price .price-tag-card{
+  font-size:9px;font-weight:800;color:var(--accent);
+  background:rgba(234,179,8,.12);padding:4px 8px;border-radius:5px;margin-left:auto;
+  letter-spacing:.4px;font-family:'JetBrains Mono',monospace;
+  border:1px solid rgba(234,179,8,.25);
+}
+
+/* Nút hành động */
 .btn-view{
   width:100%;min-height:44px;
   background:linear-gradient(145deg,#232833 0%,#0d0f15 100%);
@@ -308,7 +291,7 @@ body{
   display:flex;align-items:center;justify-content:space-between;
   padding:0 15px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.1px;
   text-decoration:none;transition:all .3s var(--ease);
-  position:relative;overflow:hidden;
+  position:relative;overflow:hidden;cursor:pointer;
   box-shadow:0 4px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
 }
 .btn-view::before{
@@ -321,6 +304,31 @@ body{
 .btn-view span.arrow{font-size:16px;transition:transform .3s var(--ease-spring);position:relative;z-index:1}
 .btn-view:hover span.arrow{transform:translateX(4px);color:var(--accent)}
 .btn-view > span:first-child{position:relative;z-index:1}
+
+/* Nút mua (khi chưa mua) */
+.btn-view.locked{
+  background:linear-gradient(145deg,rgba(239,68,68,.18) 0%,rgba(239,68,68,.08) 100%);
+  border-color:rgba(239,68,68,.3);
+  color:#fca5a5;
+}
+.btn-view.locked:hover{
+  background:linear-gradient(145deg,var(--red) 0%,#b91c1c 100%);
+  color:#fff;border-color:var(--red);
+  box-shadow:0 10px 24px var(--red-glow);
+}
+.btn-view.locked::before{background:linear-gradient(135deg,transparent 0%,rgba(255,255,255,.15) 100%)}
+.btn-view.locked:hover span.arrow{color:#fff;transform:translateX(4px) rotate(-45deg)}
+
+/* Nút đã mua */
+.btn-view.owned{
+  background:linear-gradient(145deg,rgba(16,185,129,.18) 0%,rgba(16,185,129,.08) 100%);
+  border-color:rgba(16,185,129,.35);color:#6ee7b7;
+}
+.btn-view.owned:hover{
+  background:linear-gradient(145deg,var(--green) 0%,#059669 100%);
+  color:#fff;border-color:var(--green);
+  box-shadow:0 10px 24px var(--green-glow);
+}
 
 /* ============ SKELETON / EMPTY ============ */
 .skeleton-card{background:linear-gradient(180deg,var(--surface-2) 0%,var(--surface) 100%);border-radius:var(--radius-lg);padding:10px;border:1px solid var(--line)}
@@ -347,23 +355,18 @@ body{
 .empty-state button{
   margin-top:24px;padding:12px 28px;
   background:linear-gradient(145deg,var(--accent) 0%,var(--accent-2) 100%);
-  color:#0a0b10;border:none;
-  border-radius:var(--radius-sm);font-family:inherit;font-weight:800;font-size:13px;
-  cursor:pointer;transition:all .3s var(--ease);box-shadow:0 6px 20px var(--accent-glow);
+  color:#0a0b10;border:none;border-radius:var(--radius-sm);
+  font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;
+  transition:all .3s var(--ease);box-shadow:0 6px 20px var(--accent-glow);
 }
 .empty-state button:hover{transform:translateY(-2px);box-shadow:0 10px 28px var(--accent-glow)}
 
 /* ============ BOTTOM NAV ============ */
-.bottom-nav-wrap{
-  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
-  width:calc(100% - 32px);max-width:360px;z-index:100;
-}
+.bottom-nav-wrap{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:360px;z-index:100}
 .bottom-nav{
-  background:rgba(17,20,28,.82);
-  backdrop-filter:blur(32px) saturate(200%);
+  background:rgba(17,20,28,.82);backdrop-filter:blur(32px) saturate(200%);
   -webkit-backdrop-filter:blur(32px) saturate(200%);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:42px;
+  border:1px solid rgba(255,255,255,.08);border-radius:42px;
   box-shadow:0 8px 24px rgba(0,0,0,.5),0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
   display:grid;grid-template-columns:repeat(4,1fr);padding:7px;
 }
@@ -385,8 +388,7 @@ body{
 
 /* ============ SCROLL TOP ============ */
 .scroll-top{
-  position:fixed;bottom:96px;right:20px;width:46px;height:46px;
-  border-radius:14px;
+  position:fixed;bottom:96px;right:20px;width:46px;height:46px;border-radius:14px;
   background:linear-gradient(145deg,var(--surface-3) 0%,var(--surface) 100%);
   color:var(--ink);border:1px solid var(--line);font-size:17px;cursor:pointer;
   box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
@@ -414,6 +416,7 @@ body{
   box-shadow:0 -20px 60px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);
   position:relative;overflow:hidden;
   border-top:1px solid var(--line-glow);
+  max-height:90vh;overflow-y:auto;
 }
 .modal-overlay.active .modal-content{transform:translateY(0)}
 .modal-content::before{
@@ -422,16 +425,12 @@ body{
   transform:skewX(-25deg);animation:shine 4s infinite;pointer-events:none;
 }
 @keyframes shine{0%{left:-100%}15%{left:200%}100%{left:200%}}
-
 .modal-drag{width:48px;height:5px;border-radius:99px;background:var(--surface-3);margin:0 auto 22px;cursor:grab}
 .modal-header{text-align:center;margin-bottom:26px}
-.modal-header h2{
-  font-family:'Sora',sans-serif;font-size:21px;font-weight:800;
-  letter-spacing:-.6px;margin-bottom:8px;color:var(--ink);
-}
+.modal-header h2{font-family:'Sora',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.6px;margin-bottom:8px;color:var(--ink)}
 .modal-header p{font-size:13px;color:var(--muted);letter-spacing:-.1px}
 
-.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:26px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:26px}
 .contact-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
   padding:15px 6px;border-radius:var(--radius-md);font-size:12px;font-weight:700;
@@ -439,7 +438,6 @@ body{
 }
 .contact-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .contact-btn:active{transform:scale(.97)}
-
 .btn-zalo{background:linear-gradient(135deg,rgba(0,104,255,.16) 0%,rgba(0,104,255,.06) 100%);color:#4d94ff;border:1px solid rgba(0,104,255,.28)}
 .btn-zalo:hover{background:var(--zalo);color:#fff;border-color:var(--zalo);box-shadow:0 8px 24px rgba(0,104,255,.4)}
 .btn-facebook{background:linear-gradient(135deg,rgba(24,119,242,.16) 0%,rgba(24,119,242,.06) 100%);color:#4d94ff;border:1px solid rgba(24,119,242,.28)}
@@ -447,50 +445,53 @@ body{
 .btn-tiktok{background:linear-gradient(135deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.03) 100%);color:#fff;border:1px solid rgba(255,255,255,.14)}
 .btn-tiktok:hover{background:#000;color:#fff;border-color:rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(255,255,255,.1)}
 
-.price-section{margin-bottom:26px}
-.price-title{
-  font-size:11px;font-weight:800;color:var(--muted);
-  text-transform:uppercase;letter-spacing:1.4px;margin-bottom:14px;
-  font-family:'JetBrains Mono',monospace;
+/* Modal mua hàng */
+.purchase-modal .modal-content{max-width:420px;text-align:center}
+.purchase-icon{
+  width:80px;height:80px;margin:0 auto 20px;border-radius:50%;
+  background:linear-gradient(145deg,rgba(234,179,8,.2) 0%,rgba(234,179,8,.05) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+  border:1px solid rgba(234,179,8,.3);
+  box-shadow:0 0 40px rgba(234,179,8,.15);
 }
-.price-card{
-  background:linear-gradient(180deg,var(--surface-3) 0%,var(--surface-2) 100%);
-  border-radius:var(--radius-md);padding:16px 18px;
-  display:flex;justify-content:space-between;align-items:center;
-  border:1px solid var(--line);margin-bottom:11px;transition:all .25s var(--ease);
-  box-shadow:var(--shadow-sm);
+.purchase-title{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.4px}
+.purchase-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+.purchase-info{
+  background:var(--surface-3);border-radius:var(--radius-md);padding:16px;
+  margin-bottom:20px;border:1px solid var(--line);text-align:left;
 }
-.price-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md);transform:translateY(-1px)}
-.price-card:last-child{margin-bottom:0}
-.price-card h4{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:5px;letter-spacing:-.2px}
-.price-card p{font-size:12px;color:var(--muted);font-weight:500}
-.price-tag{
-  font-size:13px;font-weight:800;color:var(--green);
-  background:rgba(16,185,129,.12);padding:7px 12px;border-radius:8px;white-space:nowrap;
-  letter-spacing:-.2px;font-family:'JetBrains Mono',monospace;
-  border:1px solid rgba(16,185,129,.22);
+.purchase-info-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.purchase-info-row:not(:last-child){border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:12px}
+.purchase-info-row span:first-child{font-size:12px;color:var(--muted);font-weight:600}
+.purchase-info-row span:last-child{font-size:14px;color:var(--ink);font-weight:800;font-family:'JetBrains Mono',monospace}
+.purchase-info-row .highlight{color:var(--accent);font-size:18px}
+.purchase-actions{display:flex;gap:10px}
+.purchase-actions button{
+  flex:1;padding:14px;border-radius:var(--radius-sm);border:none;
+  font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  transition:all .3s var(--ease);letter-spacing:.1px;
 }
+.btn-cancel{background:var(--surface-3);color:var(--ink-light);border:1px solid var(--line)!important}
+.btn-cancel:hover{background:var(--surface-2);color:var(--ink)}
+.btn-confirm{
+  background:linear-gradient(145deg,var(--accent) 0%,var(--accent-2) 100%);
+  color:#0a0b10;box-shadow:0 6px 20px var(--accent-glow);
+}
+.btn-confirm:hover{transform:translateY(-2px);box-shadow:0 10px 28px var(--accent-glow)}
+.btn-confirm:active{transform:scale(.97)}
 
-.video-demo-wrap{
-  width:100%;aspect-ratio:16/9;border-radius:var(--radius-md);
-  background:linear-gradient(145deg,#232833 0%,#0d0f15 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#fff;cursor:pointer;position:relative;overflow:hidden;
-  border:1px solid var(--line);transition:all .35s var(--ease);
+/* Toast */
+.toast{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:linear-gradient(180deg,var(--surface-2) 0%,var(--surface) 100%);
+  color:var(--ink);padding:14px 22px;border-radius:var(--radius-md);
+  font-size:13px;font-weight:700;z-index:9999;
+  border:1px solid var(--line-strong);box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transition:all .4s var(--ease-spring);
+  display:flex;align-items:center;gap:10px;max-width:90%;white-space:nowrap;
 }
-.video-demo-wrap:hover{transform:scale(1.02);box-shadow:var(--shadow-lg),0 0 40px rgba(234,179,8,.12);border-color:rgba(234,179,8,.3)}
-.play-icon{
-  width:58px;height:58px;border-radius:50%;
-  background:rgba(234,179,8,.18);backdrop-filter:blur(12px);
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:14px;border:1px solid rgba(234,179,8,.4);
-  transition:all .35s var(--ease-spring);
-  box-shadow:0 0 30px rgba(234,179,8,.25);
-}
-.video-demo-wrap:hover .play-icon{transform:scale(1.16);background:var(--accent);box-shadow:0 0 50px var(--accent-glow)}
-.play-icon svg{width:22px;height:22px;fill:var(--accent);margin-left:3px;transition:fill .3s}
-.video-demo-wrap:hover .play-icon svg{fill:#0a0b10}
-.video-demo-wrap p{font-size:13px;font-weight:600;opacity:.92;letter-spacing:.1px}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.toast-icon{font-size:18px}
 
 /* ============ DESKTOP ============ */
 @media (min-width:768px){
@@ -503,13 +504,10 @@ body{
   .modal-overlay.active .modal-content{transform:scale(1) translateY(0)}
 }
 
-/* ============ SCROLLBAR ============ */
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:var(--muted-2)}
-
-/* ============ SELECTION ============ */
 ::selection{background:rgba(234,179,8,.3);color:var(--ink)}
 </style>
 </head>
@@ -534,6 +532,7 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/OIvMH6tA.png',
         downloads: 1250,
         category: 'regedit',
+        price: 50000,
         fileUrl: 'https://www.mediafire.com/file/w3py3hxufe5h0gf/REGEDIT+IPHONE.mobileconfig/file'
     },
     {
@@ -543,6 +542,7 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/cEsAtUFj.png',
         downloads: 980,
         category: 'regedit',
+        price: 50000,
         fileUrl: 'https://www.mediafire.com/file/37tta4gpokwq7l3/REGEDIT+ANDROI.crt/file'
     },
     {
@@ -552,6 +552,7 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/Rlih7hNH.png',
         downloads: 850,
         category: 'regedit',
+        price: 100000,
         fileUrl: 'https://www.mediafire.com/file/6p1s62ma9g2a15u/REGEDIT+IPHONE+SUPER.voicecontrolcommands/file'
     },
     {
@@ -561,6 +562,7 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/lqJyzvTF.png',
         downloads: 750,
         category: 'regedit',
+        price: 100000,
         fileUrl: 'https://www.mediafire.com/file/5p2qo49pa3hvuc1/REGEDIT+ANDROI+SUPER.crt/file'
     },
     {
@@ -570,6 +572,7 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/VvrZGLLs.png',
         downloads: 650,
         category: 'nhetam',
+        price: 50000,
         fileUrl: 'https://www.mediafire.com/file/tnwqxwuy8t5ty9e/NHE_TAM_IPHONE.mobileconfig/file'
     },
     {
@@ -579,15 +582,17 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/ivFPwtMx.png',
         downloads: 620,
         category: 'nhetam',
+        price: 50000,
         fileUrl: 'https://www.mediafire.com/file/6qgslh5dwdbc3ie/NHE_TAM_ANDROID.xml/file'
     },
-      {
+    {
         id: '9',
         name: 'GONEX SUPERMAX IPHOEN',
         desc: 'TỐI ƯU CẢM GIÁC VUỐT VÀ ĐỘ MƯỢT KHI THAO TÁC TRÊN IPHONE',
         image: 'https://cdn.upanhlaylink.com/i/QgJyvHrw.png',
         downloads: 650,
         category: 'gonex',
+        price: 150000,
         fileUrl: 'https://www.mediafire.com/file/3pikx68yfd2nxo5/GONEX+SUPERMAX+.accessibilityPunctuationGroup/file'
     },
     {
@@ -597,9 +602,9 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/2iksOaUW.png',
         downloads: 620,
         category: 'gonex',
+        price: 150000,
         fileUrl: 'https://www.mediafire.com/file/ga1xhezl4150akm/GONEX+SUPERMAX+ANDROID+.dat/file'
     },
-    /* ====== APP ANDROID ====== */
     {
         id: '7',
         name: 'APP HỖ TRỢ ANDROID',
@@ -607,28 +612,26 @@ const PRODUCTS = [
         image: 'https://cdn.upanhlaylink.com/i/oQRvLnmn.png',
         downloads: 420,
         category: 'app',
+        price: 200000,
         fileUrl: 'https://www.mediafire.com/file/hto1kcr58tdwikx/MINHDUC-ANDROID-ELITE-DEBUG.apk/file'
     },
-    /* ====== APP IPHONE (MỚI THÊM) ====== */
     {
         id: '8',
         name: 'APP HỖ TRỢ IPHONE',
         desc: 'ỨNG DỤNG HỖ TRỢ TỐI ƯU VÀ TRẢI NGHIỆM TRÊN IPHONE',
-        image: 'https://cdn.upanhlaylink.com/i/QLI3W9kV.png', // dùng tạm ảnh android, bạn có thể thay link mới
+        image: 'https://cdn.upanhlaylink.com/i/QLI3W9kV.png',
         downloads: 350,
         category: 'app',
+        price: 200000,
         fileUrl: 'https://www.mediafire.com/file/rw4fkd9pgyc12hf/ADMIN_MINHDUC_1.0.0_1795756819.ipa/file'
     }
 ];
 
-/* Lưu toàn bộ PRODUCTS (kể cả app) để app.html đọc */
 localStorage.setItem('PRODUCTS_DATA', JSON.stringify(PRODUCTS));
 
 const API_SERVER = {
     getAll: () => JSON.parse(localStorage.getItem('PRODUCTS_DATA') || '[]'),
-    getStoreProducts: () => {
-        return API_SERVER.getAll().filter(p => String(p.category || '').toLowerCase() !== 'app');
-    },
+    getStoreProducts: () => API_SERVER.getAll().filter(p => String(p.category || '').toLowerCase() !== 'app'),
     getById: (id) => API_SERVER.getAll().find(p => String(p.id) === String(id)),
     increaseDownload: (id) => {
         const all = API_SERVER.getAll();
@@ -639,13 +642,47 @@ const API_SERVER = {
         }
     }
 };
+
+/* ============ QUẢN LÝ QUYỀN MUA ============ */
+const PURCHASED_KEY = 'purchased_products';
+
+function getPurchasedList() {
+    try {
+        return JSON.parse(localStorage.getItem(PURCHASED_KEY) || '[]');
+    } catch { return []; }
+}
+function isPurchased(id) {
+    return getPurchasedList().includes(String(id));
+}
+function addPurchase(id) {
+    const list = getPurchasedList();
+    if (!list.includes(String(id))) {
+        list.push(String(id));
+        localStorage.setItem(PURCHASED_KEY, JSON.stringify(list));
+    }
+}
+
+/* ============ TOAST ============ */
+function showToast(message, icon = '✅') {
+    let toast = document.getElementById('globalToast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'globalToast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<span class="toast-icon">${icon}</span> ${message}`;
+    toast.classList.add('show');
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
 </script>
 
 <!-- ============ HEADING ============ -->
 <div class="page-heading">
     <div>
         <h1>Sản phẩm</h1>
-        <p>Khám phá kho file miễn phí chất lượng cao.</p>
+        <p>Mua một lần — Dùng mãi mãi. Link tải chỉ hiển thị sau khi mua.</p>
     </div>
     <div class="status-pill">
         <span class="status-dot"></span>
@@ -660,7 +697,7 @@ const API_SERVER = {
             <div class="brand-logo">LMD</div>
             <div>
                 <div class="brand-name">SHOP MINHDUC</div>
-                <div class="brand-sub">// FREE FILE HUB</div>
+                <div class="brand-sub">// PREMIUM STORE</div>
             </div>
         </div>
         <div class="header-actions">
@@ -786,16 +823,45 @@ const API_SERVER = {
     </div>
 </div>
 
+<!-- ============ MODAL MUA HÀNG ============ -->
+<div class="modal-overlay purchase-modal" id="purchaseModal">
+    <div class="modal-content">
+        <div class="modal-drag" id="purchaseModalDrag"></div>
+        <div class="purchase-icon">🛒</div>
+        <div class="purchase-title">Xác nhận mua sản phẩm</div>
+        <div class="purchase-sub">Sau khi thanh toán, bạn sẽ nhận được link tải ngay lập tức.</div>
+        <div class="purchase-info">
+            <div class="purchase-info-row">
+                <span>Sản phẩm</span>
+                <span id="purchaseName">—</span>
+            </div>
+            <div class="purchase-info-row">
+                <span>Giá</span>
+                <span class="highlight" id="purchasePrice">—</span>
+            </div>
+        </div>
+        <div class="purchase-actions">
+            <button class="btn-cancel" id="purchaseCancel">Huỷ</button>
+            <button class="btn-confirm" id="purchaseConfirm">Thanh toán</button>
+        </div>
+    </div>
+</div>
+
 <script>
 /* ================= RENDER LOGIC ================= */
 let allProducts = [];
 let currentCategory = 'all';
 let currentSearchFilter = 'all';
+let pendingPurchaseId = null;
 
 function escapeHtml(str){
     const d = document.createElement('div');
     d.textContent = String(str ?? '');
     return d.innerHTML;
+}
+function formatPrice(price) {
+    if (price == null || price === 0) return 'Miễn phí';
+    return price.toLocaleString('vi-VN') + '₫';
 }
 function skeletonHTML(count=6){
     return Array.from({length:count}).map(()=>`
@@ -818,7 +884,6 @@ function renderProducts(){
             const cat = String(p.category || '').toLowerCase();
             if (currentCategory === 'regedit') return cat === 'regedit';
             if (currentCategory === 'app-iphone') {
-                // Lọc APP IPHONE dựa trên tên hoặc mô tả chứa "IPHONE" và category là app
                 return cat === 'app' && (String(p.name||'').toLowerCase().includes('iphone') || String(p.desc||'').toLowerCase().includes('iphone'));
             }
             if (currentCategory === 'other') return cat !== 'regedit' && cat !== 'app';
@@ -842,7 +907,7 @@ function renderProducts(){
     if (searchTerm) {
         countEl.innerHTML = `Tìm thấy <strong>${filtered.length}</strong> sản phẩm khớp với "${escapeHtml(searchTerm)}"`;
     } else {
-        countEl.innerHTML = `<strong>${filtered.length}</strong> sản phẩm miễn phí`;
+        countEl.innerHTML = `<strong>${filtered.length}</strong> sản phẩm chất lượng cao`;
     }
 
     if (filtered.length === 0) {
@@ -858,37 +923,94 @@ function renderProducts(){
 
     grid.innerHTML = filtered.map((p,i) => {
         const id = encodeURIComponent(p.id ?? '');
+        const rawId = String(p.id ?? '');
         const name = escapeHtml(p.name || 'Sản phẩm');
-        const desc = escapeHtml(p.desc || 'File chia sẻ miễn phí.');
+        const desc = escapeHtml(p.desc || 'File chia sẻ chất lượng cao.');
         const img = escapeHtml(p.image || '');
         const catRaw = String(p.category || '').toLowerCase();
+        const price = Number(p.price) || 0;
+        const owned = isPurchased(rawId);
+
         let catLabel = 'Khác';
         if (catRaw === 'regedit') catLabel = 'REGEDIT';
         if (catRaw === 'nhetam') catLabel = 'NHẸ TÂM';
         if (catRaw === 'app') catLabel = 'APP';
+        if (catRaw === 'gonex') catLabel = 'GONEX';
+
+        // Badge trên ảnh
+        let badgeHtml = '';
+        if (owned) {
+            badgeHtml = `<div class="badge badge-owned">✔ ĐÃ MUA</div>`;
+        } else if (price > 0) {
+            badgeHtml = `<div class="badge badge-price">${formatPrice(price)}</div>`;
+        } else {
+            badgeHtml = `<div class="badge badge-free">FREE</div>`;
+        }
+
+        // Nút hành động
+        let actionBtn = '';
+        if (owned) {
+            actionBtn = `
+                <a href="detail.html?id=${id}" class="btn-view owned" onclick="event.stopPropagation()">
+                    <span>✔ Đã mua — Xem &amp; Tải</span>
+                    <span class="arrow">→</span>
+                </a>`;
+        } else if (price > 0) {
+            actionBtn = `
+                <button class="btn-view locked" onclick="event.stopPropagation(); openPurchaseModal('${rawId}')">
+                    <span>🔒 Mua để tải — ${formatPrice(price)}</span>
+                    <span class="arrow">🔒</span>
+                </button>`;
+        } else {
+            actionBtn = `
+                <a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()">
+                    <span>Tải xuống miễn phí</span>
+                    <span class="arrow">→</span>
+                </a>`;
+        }
+
+        // Hiển thị giá
+        let priceHtml = '';
+        if (owned) {
+            priceHtml = `<div class="product-price"><span class="free-tag" style="color:var(--cyan);background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.2)">ĐÃ SỞ HỮU</span></div>`;
+        } else if (price > 0) {
+            priceHtml = `<div class="product-price"><span class="price-tag-card">${formatPrice(price)}</span></div>`;
+        } else {
+            priceHtml = `<div class="product-price"><span class="free-tag">FREE</span></div>`;
+        }
 
         return `
             <article class="product-card" style="animation-delay:${Math.min(i*50,400)}ms"
-                     onclick="window.location.href='detail.html?id=${id}'">
+                     onclick="goToDetail('${rawId}')">
                 <div class="card-thumb-wrap">
                     <img src="${img}" class="card-thumb" alt="${name}" loading="lazy"
                          onerror="this.style.opacity='0.2';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 250%22%3E%3Crect fill=%22%231a1f2b%22 width=%22400%22 height=%22250%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%237b8397%22 font-size=%2220%22 font-family=%22monospace%22 font-weight=%22bold%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ENO_IMAGE%3C/text%3E%3C/svg%3E'">
-                    <div class="free-badge">FREE</div>
+                    ${badgeHtml}
+                    ${!owned && price > 0 ? '<div class="badge badge-lock">🔒 Chưa mua</div>' : ''}
                 </div>
                 <div class="card-tags">
                     <span>${catLabel}</span>
                     <span class="dot"></span>
-                    <span>Miễn phí</span>
+                    <span>${owned ? 'Đã sở hữu' : (price > 0 ? 'Cần mua' : 'Miễn phí')}</span>
                 </div>
                 <h3 class="card-title">${name}</h3>
                 <p class="card-desc">${desc}</p>
-                <div class="product-price"><span class="free-tag">FREE</span></div>
-                <a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()">
-                    <span>Xem sản phẩm</span>
-                    <span class="arrow">→</span>
-                </a>
+                ${priceHtml}
+                ${actionBtn}
             </article>`;
     }).join('');
+}
+
+function goToDetail(id) {
+    // Nếu đã mua hoặc miễn phí → vào chi tiết
+    const p = API_SERVER.getById(id);
+    if (!p) return;
+    const price = Number(p.price) || 0;
+    if (price === 0 || isPurchased(id)) {
+        window.location.href = `detail.html?id=${encodeURIComponent(id)}`;
+    } else {
+        openPurchaseModal(id);
+    }
 }
 
 function updateCategoryCounts(){
@@ -917,6 +1039,80 @@ function resetFilters(){
     document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b.dataset.filter==='all'));
     renderProducts();
 }
+
+/* ============= MODAL MUA HÀNG ============= */
+const purchaseModal = document.getElementById('purchaseModal');
+
+function openPurchaseModal(id) {
+    const p = API_SERVER.getById(id);
+    if (!p) return;
+    if (isPurchased(id)) {
+        showToast('Bạn đã sở hữu sản phẩm này!', '✔');
+        return;
+    }
+    const price = Number(p.price) || 0;
+    if (price === 0) {
+        goToDetail(id);
+        return;
+    }
+    pendingPurchaseId = id;
+    document.getElementById('purchaseName').textContent = p.name || 'Sản phẩm';
+    document.getElementById('purchasePrice').textContent = formatPrice(price);
+    purchaseModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePurchaseModal() {
+    purchaseModal.classList.remove('active');
+    document.body.style.overflow = '';
+    pendingPurchaseId = null;
+}
+
+document.getElementById('purchaseCancel').addEventListener('click', closePurchaseModal);
+purchaseModal.addEventListener('click', e => { if (e.target === purchaseModal) closePurchaseModal(); });
+
+// Kéo xuống để đóng modal mua
+const pmDrag = document.getElementById('purchaseModalDrag');
+let pmSY = 0, pmCY = 0, pmDr = false;
+pmDrag.addEventListener('touchstart', e => {
+    pmSY = e.touches[0].clientY; pmDr = true;
+    purchaseModal.querySelector('.modal-content').style.transition = 'none';
+});
+pmDrag.addEventListener('touchmove', e => {
+    if (!pmDr) return;
+    pmCY = e.touches[0].clientY;
+    const d = pmCY - pmSY;
+    if (d > 0) purchaseModal.querySelector('.modal-content').style.transform = `translateY(${d}px)`;
+});
+pmDrag.addEventListener('touchend', () => {
+    pmDr = false;
+    const mc = purchaseModal.querySelector('.modal-content');
+    mc.style.transition = 'transform .45s var(--ease-spring)';
+    if (pmCY - pmSY > 100) closePurchaseModal();
+    else mc.style.transform = '';
+    pmSY = 0; pmCY = 0;
+});
+
+// XÁC NHẬN MUA (mô phỏng thanh toán)
+document.getElementById('purchaseConfirm').addEventListener('click', function() {
+    if (!pendingPurchaseId) return;
+    const id = pendingPurchaseId;
+    this.disabled = true;
+    this.textContent = 'Đang xử lý...';
+
+    setTimeout(() => {
+        addPurchase(id);
+        this.disabled = false;
+        this.textContent = 'Thanh toán';
+        closePurchaseModal();
+        showToast('Thanh toán thành công! Link tải đã mở khóa.', '🎉');
+        renderProducts();
+        // Tự động chuyển đến trang chi tiết sau 1s
+        setTimeout(() => {
+            window.location.href = `detail.html?id=${encodeURIComponent(id)}`;
+        }, 1200);
+    }, 900);
+});
 
 /* ============= EVENTS ============= */
 document.getElementById('searchInput').addEventListener('input', function(){
@@ -947,6 +1143,7 @@ document.getElementById('refreshBtn').addEventListener('click', function(){
     this.style.transform = 'rotate(360deg)';
     setTimeout(()=>this.style.transform='',400);
     loadProducts(true);
+    showToast('Đã làm mới danh sách sản phẩm', '🔄');
 });
 
 const stickyTop = document.getElementById('stickyTop');
@@ -958,7 +1155,7 @@ window.addEventListener('scroll', ()=>{
 }, {passive:true});
 scrollTopBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
 
-/* ============= MODAL ============= */
+/* ============= MODAL LIÊN HỆ ============= */
 const modal = document.getElementById('contactModal');
 const contactNav = document.getElementById('contactNav');
 const modalDrag = document.getElementById('modalDrag');
