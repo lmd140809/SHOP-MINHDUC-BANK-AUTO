@@ -9,6 +9,7 @@ import authRoutes from "./routes/auth.js";
 import walletRoutes from "./routes/wallet.js";
 import webhookRoutes from "./routes/webhook.js";
 import productRoutes from "./routes/products.js";
+import { initializeDatabase } from "./schema.js";
 
 const required = ["DATABASE_URL","JWT_SECRET","APIPAY_ACCESS_KEY","APIPAY_SECRET_KEY",
   "APIPAY_BANK_PUBLIC_ID","APIPAY_WEBHOOK_SECRET"];
@@ -49,4 +50,13 @@ app.use((err,_req,res,_next)=>{
 });
 
 const port = Number(process.env.PORT || 3000);
+
+// Ensure PostgreSQL tables and paid product catalog exist before accepting traffic.
+try {
+  await initializeDatabase();
+} catch (error) {
+  console.error("Startup database initialization failed:", error);
+  process.exit(1);
+}
+
 app.listen(port, ()=>console.log(`MINHDUC SHOP running on http://localhost:${port}`));
