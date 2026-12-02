@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ví & Nạp tiền - SHOP MINHDUC</title>
+<style>
+:root{color-scheme:dark;--bg:#080a10;--panel:#141923;--line:#2b3342;--gold:#eab308;--muted:#9aa4b5;--green:#10b981}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#25200c 0,transparent 34%),var(--bg);color:#f4f6fb;font:15px system-ui,-apple-system,sans-serif;min-height:100vh;padding:24px 16px 60px}
+main{max-width:620px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.top a{color:var(--gold);text-decoration:none}.brand{font-weight:900;letter-spacing:.5px}.panel{background:linear-gradient(160deg,#1a202c,#11151d);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 48px #0006}
+h1{font-size:28px;margin:10px 0 4px}.muted{color:var(--muted)}label{display:block;font-size:13px;color:#cbd2df;margin:14px 0 7px}
+input,button{font:inherit;width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line)}
+input{background:#0b0f17;color:white;outline:none}button{background:var(--gold);color:#17130a;border:0;font-weight:850;cursor:pointer;margin-top:12px}
+button.secondary{background:#242c3a;color:white;border:1px solid #3b4557}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px}.row>*{flex:1}.balance{font-size:32px;font-weight:900;color:var(--gold);margin-top:5px}
+.hidden{display:none!important}.msg{white-space:pre-wrap;font-size:13px;color:#fbbf24;margin-top:10px}.success{color:#6ee7b7}
+.qr{display:block;max-width:260px;width:100%;margin:16px auto;border-radius:12px;background:white;padding:8px}
+.history{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:#3b2f0b;color:#facc15}.pill.paid{background:#064e3b;color:#6ee7b7}
+.small{font-size:12px}.note{font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">MINHDUC BANK AUTO</div><a href="index.html">← Về cửa hàng</a></div>
+<h1>Ví & Nạp tiền</h1><div class="muted">Nạp tiền qua chuyển khoản MB Bank tự động</div>
+
+<section class="panel" id="authPanel">
+  <h3 id="authTitle">Đăng nhập tài khoản</h3>
+  <label>Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+  <label>Mật khẩu</label><input id="password" type="password" autocomplete="current-password" placeholder="Tối thiểu 10 ký tự">
+  <div class="row"><button id="loginBtn">Đăng nhập</button><button class="secondary" id="registerBtn">Đăng ký</button></div>
+  <div class="msg" id="authMsg"></div>
+</section>
+
+<section class="panel hidden" id="walletPanel">
+  <div class="muted">Số dư ví</div><div class="balance" id="balance">0 ₫</div>
+  <div class="note" id="userEmail"></div>
+  <label>Số tiền muốn nạp (VND)</label><input id="amount" type="number" min="10000" max="50000000" step="1000" placeholder="Ví dụ: 100000">
+  <button id="createBtn">Tạo mã QR nạp tiền</button>
+  <button class="secondary" id="logoutBtn">Đăng xuất</button>
+  <div class="msg" id="walletMsg"></div>
+</section>
+
+<section class="panel hidden" id="paymentPanel">
+  <h3>Thanh toán đơn nạp</h3><div id="paymentInfo" class="note"></div>
+  <img id="qr" class="qr hidden" alt="QR thanh toán">
+  <a id="payLink" target="_blank" rel="noopener"><button type="button">Mở trang thanh toán ApiPay</button></a>
+  <div class="note">Chuyển đúng số tiền và nội dung chuyển khoản được tạo. Không sửa nội dung. Ví chỉ tăng sau khi server xác minh webhook hợp lệ.</div>
+  <button class="secondary" id="refreshBtn">Kiểm tra trạng thái</button>
+  <div class="msg" id="paymentMsg"></div>
+</section>
+
+<section class="panel hidden" id="historyPanel"><h3>Lịch sử nạp tiền</h3><div id="history"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let token=localStorage.getItem("md_wallet_token")||"";
+let currentDeposit=null;
+const money=n=>Number(n||0).toLocaleString("vi-VN")+" ₫";
+async function api(path,options={}){
+  const r=await fetch("/api"+path,{...options,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(options.headers||{})}});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||"Có lỗi xảy ra");
+  return d;
+}
+function showLoggedIn(on){$("authPanel").classList.toggle("hidden",on);$("walletPanel").classList.toggle("hidden",!on);$("historyPanel").classList.toggle("hidden",!on);}
+async function auth(kind){
+  $("authMsg").textContent="Đang xử lý...";
+  try{
+    const d=await api("/auth/"+kind,{method:"POST",body:JSON.stringify({email:$("email").value,password:$("password").value})});
+    if(kind==="register"){$("authMsg").textContent="Đăng ký thành công. Hãy đăng nhập.";return;}
+    token=d.token;localStorage.setItem("md_wallet_token",token);showLoggedIn(true);await loadWallet();
+  }catch(e){$("authMsg").textContent=e.message;}
+}
+async function loadWallet(){
+  const d=await api("/wallet");
+  $("balance").textContent=money(d.balance);$("userEmail").textContent="Đã đăng nhập";
+  $("history").innerHTML=d.deposits.length?d.deposits.map(x=>`<div class="history"><div><b>${money(x.amount)}</b><div class="muted small">${new Date(x.created_at).toLocaleString("vi-VN")}</div></div><span class="pill ${x.status==="PAID"?"paid":""}">${x.status==="PAID"?"Đã thanh toán":x.status==="PENDING"?"Đang chờ":x.status}</span></div>`).join(""):"<p class='muted'>Chưa có giao dịch.</p>";
+}
+async function createDeposit(){
+  $("walletMsg").textContent="Đang tạo yêu cầu...";
+  $("createBtn").disabled=true;
+  try{
+    const d=await api("/wallet/deposits",{method:"POST",body:JSON.stringify({amount:Number($("amount").value)})});
+    currentDeposit=d.id;
+    $("paymentInfo").textContent=`Số tiền: ${money(d.amount)}\nNội dung chuyển khoản: ${d.content}\nNgân hàng: ${d.bankCode||"MB Bank"}\nSố tài khoản: ${d.accountNumber||"Xem trong trang thanh toán"}`;
+    $("payLink").href=d.payUrl;
+    if(d.qrUrl){$("qr").src=d.qrUrl;$("qr").classList.remove("hidden");}else{$("qr").classList.add("hidden");}
+    $("paymentPanel").classList.remove("hidden");$("paymentMsg").textContent="Đơn đã tạo. Sau khi chuyển khoản, trạng thái sẽ tự cập nhật khi ApiPay gửi webhook.";
+    $("walletMsg").textContent="";
+    await loadWallet();
+  }catch(e){$("walletMsg").textContent=e.message;}
+  finally{$("createBtn").disabled=false;}
+}
+async function checkDeposit(){
+  if(!currentDeposit)return;
+  try{
+    const d=await api("/wallet/deposits/"+currentDeposit);
+    $("paymentMsg").textContent=d.deposit.status==="PAID"?"Đã nhận thanh toán. Số dư ví đã được cập nhật.":"Chưa nhận được webhook thanh toán. Vui lòng đợi và kiểm tra lại.";
+    await loadWallet();
+  }catch(e){$("paymentMsg").textContent=e.message;}
+}
+$("loginBtn").onclick=()=>auth("login");$("registerBtn").onclick=()=>auth("register");
+$("createBtn").onclick=createDeposit;$("refreshBtn").onclick=checkDeposit;
+$("logoutBtn").onclick=()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);$("paymentPanel").classList.add("hidden");};
+if(token){showLoggedIn(true);loadWallet().catch(()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);});}
+</script></body></html>
