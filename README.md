@@ -57,3 +57,7 @@ This ZIP keeps the existing static shop pages and adds a Node.js/Express + Postg
 6. File chỉ được cấp qua API `/api/products/:id/download` sau khi tài khoản đã mua sản phẩm. Link tải không còn hiển thị công khai trên trang chi tiết.
 
 Giá mặc định trong `src/catalog.js` hiện là 30.000đ/sản phẩm; sửa trường `price` rồi chạy lại `npm run db:init` để đồng bộ.
+
+
+## Render deployment note (database auto-initialization)
+The server now runs the idempotent `database/schema.sql` migration and synchronizes the paid catalog before it starts accepting requests. Keep the Render `Build Command` as `npm install` and `Start Command` as `npm start`. Do not delete or recreate the PostgreSQL database. Ensure `DATABASE_URL` points to the intended Render PostgreSQL database.
