@@ -47,3 +47,13 @@ This ZIP keeps the existing static shop pages and adds a Node.js/Express + Postg
 - Use PostgreSQL backups, monitoring, rate limiting, and account recovery.
 - Add admin auditing and manual reconciliation before relying on customer balances.
 - Verify ApiPay's latest webhook settings, retry behavior, quotas and production terms.
+
+## Bật chế độ bán sản phẩm (đã tích hợp)
+1. Cấu hình các biến môi trường trong `.env` theo `.env.example`.
+2. Cài dependencies: `npm install`.
+3. Khởi tạo/cập nhật database và đồng bộ danh mục: `npm run db:init`.
+4. Chạy server: `npm start`.
+5. Khách tạo tài khoản tại `account.html`, nạp ví tại `wallet.html`, sau đó mua sản phẩm.
+6. File chỉ được cấp qua API `/api/products/:id/download` sau khi tài khoản đã mua sản phẩm. Link tải không còn hiển thị công khai trên trang chi tiết.
+
+Giá mặc định trong `src/catalog.js` hiện là 30.000đ/sản phẩm; sửa trường `price` rồi chạy lại `npm run db:init` để đồng bộ.

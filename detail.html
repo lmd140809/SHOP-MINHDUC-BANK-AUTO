@@ -311,148 +311,69 @@ body {
 </div>
 
 <script>
-// API nội bộ đọc từ localStorage
-const API_SERVER = {
-    getAll: () => JSON.parse(localStorage.getItem('PRODUCTS_DATA') || '[]'),
-    getById: (id) => API_SERVER.getAll().find(p => String(p.id) === String(id)),
-    increaseDownload: (id) => {
-        const all = API_SERVER.getAll();
-        const p = all.find(x => String(x.id) === String(id));
-        if (p) {
-            p.downloads = (p.downloads || 0) + 1;
-            localStorage.setItem('PRODUCTS_DATA', JSON.stringify(all));
-        }
-    }
-};
-
-function formatNumber(n) { return Number(n || 0).toLocaleString('vi-VN'); }
-function escapeHtml(str) {
-    const d = document.createElement('div');
-    d.textContent = String(str ?? '');
-    return d.innerHTML;
+const token=()=>localStorage.getItem('md_wallet_token')||'';
+const money=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
+function escapeHtml(str){const el=document.createElement('div');el.textContent=String(str??'');return el.innerHTML;}
+async function api(path,options={}){
+  const headers={'Content-Type':'application/json',...(token()?{Authorization:'Bearer '+token()}:{}),...(options.headers||{})};
+  const response=await fetch('/api'+path,{...options,headers});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Có lỗi xảy ra');
+  return data;
 }
-
-function initDetail() {
-    const box = document.getElementById('detailBox');
-    const params = new URLSearchParams(location.search);
-    const id = params.get('id');
-
-    if (!id) {
-        box.innerHTML = notFoundHTML('Thiếu ID sản phẩm');
-        return;
-    }
-
-    const p = API_SERVER.getById(id);
-
-    if (!p) {
-        box.innerHTML = notFoundHTML('Không tìm thấy File');
-        return;
-    }
-
-    document.title = p.name + ' - SHOP MINHDUC';
-
-    const fileUrl = (p.fileUrl || '').trim();
-    const img = escapeHtml(p.image || '');
-    const name = escapeHtml(p.name || 'Sản phẩm');
-    const desc = escapeHtml(p.desc || 'File chia sẻ miễn phí.');
-    const catRaw = String(p.category || '').toLowerCase();
-    let catLabel = 'Khác';
-    if (catRaw === 'regedit') catLabel = 'REGEDIT';
-    if (catRaw === 'nhetam') catLabel = 'NHẸ TÂM';
-    if (catRaw === 'app') catLabel = 'APP';
-    const downloads = formatNumber(p.downloads || 0);
-
-    // Khối link tải
-    const downloadBlock = fileUrl
-        ? `
-            <div class="download-box">
-                <div class="download-label">🔗 Link tải file</div>
-                <a href="${escapeHtml(fileUrl)}" class="download-link" target="_blank" rel="noopener">
-                    ${escapeHtml(fileUrl)}
-                </a>
-            </div>
-            <a href="${escapeHtml(fileUrl)}" class="btn-buy" target="_blank" rel="noopener"
-               onclick="handleDownload('${escapeHtml(String(p.id))}')">
-                ⬇️ TẢI FILE NGAY
-            </a>
-        `
-        : `
-            <div class="download-box" style="background:linear-gradient(135deg,rgba(239,68,68,.08) 0%,rgba(239,68,68,.03) 100%);border-color:rgba(239,68,68,.4)">
-                <div class="download-label" style="color:#f87171">⚠️ Chưa có link tải</div>
-                <div style="font-size:13px;color:var(--muted);line-height:1.6">
-                    Admin chưa cập nhật link cho file này. Vui lòng liên hệ Zalo để được hỗ trợ.
-                </div>
-            </div>
-            <a href="https://zalo.me/0849999789" class="btn-buy disabled" target="_blank" rel="noopener">
-                💬 Liên hệ Admin
-            </a>
-        `;
-
-    box.innerHTML = `
-        <div class="thumb-wrap">
-            <img src="${img}" class="thumb-img" alt="${name}"
-                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 375%22%3E%3Crect fill=%22%230d0f15%22 width=%22600%22 height=%22375%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23565e72%22 font-size=%2222%22 font-family=%22monospace%22 font-weight=%22bold%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ENO_IMAGE%3C/text%3E%3C/svg%3E'">
-            <div class="free-badge-lg">FREE</div>
-        </div>
-        <div class="detail-content">
-            <div class="tags">
-                <span>${catLabel}</span>
-                <span class="dot"></span>
-                <span class="free">Miễn phí 100%</span>
-            </div>
-            <h1 class="title">${name}</h1>
-            <p class="desc">${desc}</p>
-
-            <div class="download-count" id="downloadCount">⬇ ${downloads} LƯỢT TẢI</div>
-
-            <div class="price-box">
-                <div class="price-label">Chia sẻ miễn phí bởi Admin</div>
-                <div class="price">0đ</div>
-            </div>
-
-            <div class="features">
-                <h4>📌 Lưu ý trước khi tải:</h4>
-                <ul>
-                    <li>File hoàn toàn miễn phí</li>
-                    <li>Không Phải Là Aim Nên Đừng Phụ Thuộc</li>
-                    <li>Ủng hộ admin qua Zalo nếu thấy hữu ích</li>
-                </ul>
-            </div>
-
-            ${downloadBlock}
-        </div>
-    `;
+function notFoundHTML(msg){return `<div class="not-found"><div class="nf-icon">😢</div><h2>${escapeHtml(msg)}</h2><p>Sản phẩm có thể đã bị ẩn hoặc đường dẫn không đúng.</p><a href="index.html" class="btn-home">← Về trang chủ</a></div>`;}
+async function buyProduct(id,button){
+  if(!token()){alert('Bạn cần đăng nhập tài khoản trước khi mua sản phẩm.');location.href='account.html';return;}
+  button.disabled=true;button.textContent='ĐANG XỬ LÝ...';
+  try{
+    const result=await api('/products/'+encodeURIComponent(id)+'/buy',{method:'POST',body:'{}'});
+    alert(result.message||'Mua hàng thành công');
+    if(result.success||result.alreadyOwned)location.href='account.html';
+  }catch(error){
+    alert(error.message);
+    if(error.message.includes('đăng nhập'))location.href='account.html';
+    button.disabled=false;button.textContent='🛒 MUA NGAY';
+  }
 }
-
-function notFoundHTML(msg) {
-    return `
-        <div class="not-found">
-            <div class="nf-icon">😢</div>
-            <h2>${msg}</h2>
-            <p>File có thể đã bị xoá hoặc đường dẫn không đúng.</p>
-            <a href="index.html" class="btn-home">← Về trang chủ</a>
-        </div>
-    `;
+async function initDetail(){
+  const box=document.getElementById('detailBox');
+  const id=new URLSearchParams(location.search).get('id');
+  if(!id){box.innerHTML=notFoundHTML('Thiếu ID sản phẩm');return;}
+  box.innerHTML='<div class="loading"><div class="spinner"></div>Đang tải sản phẩm...</div>';
+  try{
+    const data=await api('/products');
+    const p=(data.products||[]).find(x=>String(x.id)===String(id));
+    if(!p){box.innerHTML=notFoundHTML('Không tìm thấy sản phẩm');return;}
+    document.title=p.name+' - SHOP MINHDUC';
+    const name=escapeHtml(p.name||'Sản phẩm');
+    const desc=escapeHtml(p.description||'Sản phẩm từ MINHDUC STORE.');
+    const img=escapeHtml(p.image_url||'');
+    const price=money(p.price);
+    box.innerHTML=`
+      <div class="thumb-wrap">
+        <img src="${img}" class="thumb-img" alt="${name}" onerror="this.style.opacity='.2'">
+        <div class="free-badge-lg" style="background:linear-gradient(135deg,#eab308,#f59e0b)">SẢN PHẨM BÁN</div>
+      </div>
+      <div class="detail-content">
+        <div class="tags"><span>${escapeHtml(p.category||'SẢN PHẨM')}</span><span class="dot"></span><span style="color:var(--accent)">SẢN PHẨM CÓ PHÍ</span></div>
+        <h1 class="title">${name}</h1>
+        <p class="desc">${desc}</p>
+        <div class="download-count">⬇ ${Number(p.downloads||0).toLocaleString('vi-VN')} LƯỢT TẢI</div>
+        <div class="price-box"><div class="price-label">GIÁ BÁN SẢN PHẨM</div><div class="price">${price}</div></div>
+        <div class="features"><h4>📌 Thông tin mua hàng</h4><ul>
+          <li>Đăng nhập tài khoản để mua sản phẩm</li><li>Thanh toán trực tiếp bằng số dư ví</li>
+          <li>Sau khi mua, file nằm trong mục Tài khoản</li><li>Không thể tải file nếu chưa thanh toán</li>
+        </ul></div>
+        <button class="btn-buy" id="buyButton" type="button">🛒 MUA NGAY · ${price}</button>
+        <a href="account.html" class="btn-buy" style="margin-top:12px;background:linear-gradient(145deg,#232833,#0d0f15);color:#fff;box-shadow:none">👤 TÀI KHOẢN / ĐƠN HÀNG</a>
+      </div>`;
+    const button=document.getElementById('buyButton');
+    button.addEventListener('click',()=>buyProduct(String(p.id),button));
+  }catch(error){box.innerHTML=notFoundHTML(error.message||'Không tải được sản phẩm');}
 }
-
-function handleDownload(id) {
-    try {
-        API_SERVER.increaseDownload(id);
-        const p = API_SERVER.getById(id);
-        const el = document.getElementById('downloadCount');
-        if (p && el) {
-            el.innerHTML = `⬇ ${formatNumber(p.downloads)} LƯỢT TẢI`;
-        }
-    } catch (e) { console.error(e); }
-}
-
-/* Scroll effect cho top nav */
-const topNav = document.getElementById('topNav');
-window.addEventListener('scroll', () => {
-    topNav.classList.toggle('scrolled', window.scrollY > 10);
-}, { passive: true });
-
-document.addEventListener('DOMContentLoaded', initDetail);
+const topNav=document.getElementById('topNav');
+window.addEventListener('scroll',()=>topNav.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+document.addEventListener('DOMContentLoaded',initDetail);
 </script>
 
 <a href="wallet.html" style="position:fixed;right:16px;bottom:20px;z-index:9999;padding:12px 18px;border-radius:999px;background:#eab308;color:#111;font-weight:800;text-decoration:none;box-shadow:0 8px 28px #0008">Ví / Nạp tiền</a>\n</body>
