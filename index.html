@@ -226,26 +226,21 @@ let currentCategory = 'all';
 let pendingPurchaseId = null;
 let pendingPrice = 0;
 let userBalance = 0;
-// Lưu ý: Token phải khớp với tên mà trang wallet.html của bạn đã lưu
-let walletToken = localStorage.getItem("md_wallet_token") || localStorage.getItem("token") || "";
+let walletToken = localStorage.getItem("md_wallet_token") || "";
 
 const formatPrice = (price) => (price == null || Number(price) === 0) ? 'Miễn phí' : Number(price).toLocaleString('vi-VN') + '₫';
 
 /* 1. LẤY SỐ DƯ VÍ */
 async function fetchWalletBalance() {
-    if (!walletToken) {
-        document.getElementById('walletBalanceText').innerText = 'Đăng nhập';
-        return;
-    }
+    if (!walletToken) return;
     try {
         const res = await fetch("/api/wallet", { headers: { "Authorization": "Bearer " + walletToken } });
-        if (!res.ok) throw new Error();
+        if (!res.ok) throw new Error(`HTTP ${res.status}: Không thể lấy số dư`);
         const data = await res.json();
         userBalance = data.balance;
         document.getElementById('walletBalanceText').innerText = userBalance.toLocaleString('vi-VN') + ' ₫';
     } catch (e) {
-        localStorage.removeItem("md_wallet_token");
-        walletToken = "";
+        console.error("Lỗi số dư:", e);
         document.getElementById('walletBalanceText').innerText = 'Đăng nhập';
     }
 }
@@ -255,12 +250,10 @@ async function fetchPurchased() {
     if (!walletToken) return;
     try {
         const res = await fetch("/api/products/me/purchases", { headers: { "Authorization": "Bearer " + walletToken } });
+        if (!res.ok) throw new Error("Lỗi lấy ds mua");
         const data = await res.json();
-        // Backend của bạn trả về { purchases: [{ product_id: 1, ... }] }
-        if (data.purchases) {
-            purchasedList = data.purchases.map(p => String(p.product_id));
-        }
-    } catch (e) { console.error("Lỗi lấy ds mua", e); }
+        if (data.purchases) purchasedList = data.purchases.map(p => String(p.product_id));
+    } catch (e) { console.error("Lỗi ds mua:", e); }
 }
 
 /* 3. TẢI DỮ LIỆU TRANG */
@@ -268,10 +261,23 @@ async function loadData() {
     const grid = document.getElementById('productGrid');
     grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted);grid-column:1/-1">Đang tải...</div>`;
     try {
+        // Gọi API lấy sản phẩm
         const res = await fetch("/api/products");
+        
+        // Nếu API trả về lỗi 404 hoặc 500
+        if (!res.ok) {
+            throw new Error(`Server trả về mã lỗi ${res.status} (Sai đường dẫn API hoặc chưa chạy Server)`);
+        }
+
         const data = await res.json();
-        // Backend của bạn trả về { products: [...] }
-        allProducts = data.products || [];
+        console.log("Dữ liệu API trả về:", data); // In ra F12 để kiểm tra
+
+        // Xử lý linh hoạt: Dù API trả về mảng trực tiếp hay object có key 'products'
+        allProducts = Array.isArray(data) ? data : (data.products || []);
+        
+        if (allProducts.length === 0) {
+            throw new Error("Database chưa có sản phẩm nào (API trả về mảng rỗng). Hãy chạy file INSERT dữ liệu mẫu vào Database.");
+        }
         
         if (walletToken) {
             await Promise.all([fetchWalletBalance(), fetchPurchased()]);
@@ -280,7 +286,12 @@ async function loadData() {
         updateCategoryCounts();
         renderProducts();
     } catch (e) {
-        grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--red);grid-column:1/-1">Lỗi tải dữ liệu</div>`;
+        console.error(e);
+        // Hiển thị lỗi chi tiết ra màn hình
+        grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--red);grid-column:1/-1">
+            <strong>Lỗi:</strong> ${e.message}<br>
+            <button onclick="loadData()" style="margin-top:10px;padding:8px 16px;background:var(--accent);border:none;border-radius:8px;font-weight:bold;cursor:pointer">Thử lại</button>
+        </div>`;
     }
 }
 
@@ -300,7 +311,7 @@ function renderProducts() {
     document.getElementById('productCount').innerHTML = `Tìm thấy <strong>${filtered.length}</strong> sản phẩm`;
 
     if (filtered.length === 0) {
-        grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted);grid-column:1/-1">Không tìm thấy sản phẩm nào.</div>`;
+        grid.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted);grid-column:1/-1">Không có sản phẩm nào khớp với tìm kiếm.</div>`;
         return;
     }
 
@@ -319,10 +330,13 @@ function renderProducts() {
 
         let priceHtml = owned ? `<div class="product-price" style="color:var(--cyan)">ĐÃ SỞ HỮU</div>` : (price > 0 ? `<div class="product-price"><span class="price-tag-card">${formatPrice(price)}</span></div>` : `<div class="product-price"><span class="free-tag">FREE</span></div>`);
 
+        // Hỗ trợ cả trường image_url và image (nếu API trả về khác)
+        const imgSrc = p.image_url || p.image || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 250%22%3E%3Crect fill=%22%231a1f2b%22 width=%22400%22 height=%22250%22/%3E%3C/svg%3E';
+
         return `
             <article class="product-card" style="animation-delay:${Math.min(i * 50, 400)}ms">
                 <div class="card-thumb-wrap">
-                    <img src="${p.image_url}" class="card-thumb" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 250%22%3E%3Crect fill=%22%231a1f2b%22 width=%22400%22 height=%22250%22/%3E%3C/svg%3E'">
+                    <img src="${imgSrc}" class="card-thumb" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 250%22%3E%3Crect fill=%22%231a1f2b%22 width=%22400%22 height=%22250%22/%3E%3C/svg%3E'">
                     ${badgeHtml}
                 </div>
                 <div class="card-tags"><span>${(p.category||'').toUpperCase()}</span></div>
@@ -341,7 +355,7 @@ function updateCategoryCounts() {
     });
 }
 
-/* 5. XỬ LÝ TẢI FILE (Dùng đúng API của bạn) */
+/* 5. XỬ LÝ TẢI FILE */
 async function downloadFile(productId) {
     if (!walletToken) {
         showToast('Vui lòng đăng nhập để tải!', '🔒');
@@ -356,16 +370,14 @@ async function downloadFile(productId) {
         
         if (!res.ok) throw new Error(data.error || "Không thể tải file");
         
-        // Backend của bạn trả về { url: "https://..." }, nên ta mở link này
-        if (data.url) {
-            window.open(data.url, '_blank');
-        }
+        if (data.url) window.open(data.url, '_blank');
+        else throw new Error("API không trả về link tải (url)");
     } catch (e) {
         showToast(e.message, '❌');
     }
 }
 
-/* 6. XỬ LÝ MUA HÀNG (Dùng đúng API của bạn) */
+/* 6. XỬ LÝ MUA HÀNG */
 function openPurchaseModal(id) {
     if (!walletToken) {
         showToast('Vui lòng đăng nhập để mua hàng!', '🔒');
@@ -415,7 +427,6 @@ async function handleConfirmPurchase() {
     btn.textContent = 'Đang xử lý...';
 
     try {
-        // Gọi API mua hàng của bạn
         const res = await fetch(`/api/products/${pendingPurchaseId}/buy`, {
             method: "POST",
             headers: { "Authorization": "Bearer " + walletToken }
@@ -427,8 +438,7 @@ async function handleConfirmPurchase() {
         showToast(data.message || 'Thanh toán thành công!', '🎉');
         closePurchaseModal();
         
-        // Tải lại dữ liệu để cập nhật số dư và trạng thái nút
-        await loadData();
+        await loadData(); // Tải lại số dư và trạng thái sản phẩm
         
     } catch (error) {
         showToast(error.message, '❌');
