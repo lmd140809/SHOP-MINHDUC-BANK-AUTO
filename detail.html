@@ -322,13 +322,43 @@ async function api(path,options={}){
   return data;
 }
 function notFoundHTML(msg){return `<div class="not-found"><div class="nf-icon">😢</div><h2>${escapeHtml(msg)}</h2><p>Sản phẩm có thể đã bị ẩn hoặc đường dẫn không đúng.</p><a href="index.html" class="btn-home">← Về trang chủ</a></div>`;}
+async function revealPurchasedLink(id){
+  const box=document.getElementById('purchaseResult');
+  if(!box)return;
+  box.innerHTML='<div class="features" style="margin-top:18px"><h4>✅ Mua hàng thành công</h4><p>Đang xác nhận quyền tải và lấy link sản phẩm...</p></div>';
+  try{
+    const data=await api('/products/'+encodeURIComponent(id)+'/download');
+    if(!data.url)throw new Error('Máy chủ chưa trả link sản phẩm.');
+    const safeUrl=escapeHtml(data.url);
+    box.innerHTML=`<div class="features" style="margin-top:18px;border:1px solid rgba(16,185,129,.45)">
+      <h4>✅ MUA HÀNG THÀNH CÔNG</h4>
+      <p>Sản phẩm đã được thêm vào tài khoản của bạn.</p>
+      <a class="btn-buy" href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:linear-gradient(145deg,#10b981,#059669);color:#07130e">🔗 MỞ LINK TẢI SẢN PHẨM</a>
+      <p style="font-size:12px;word-break:break-all;margin-top:12px">Link sản phẩm: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></p>
+      <button type="button" class="btn-buy" id="copyProductLink" style="margin-top:10px">📋 SAO CHÉP LINK</button>
+      <a href="account.html" style="display:block;text-align:center;margin-top:14px;color:var(--accent)">Xem đơn hàng trong Tài khoản</a>
+    </div>`;
+    document.getElementById('copyProductLink').addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(data.url);alert('Đã sao chép link sản phẩm.');}
+      catch(_){window.prompt('Sao chép link sản phẩm:',data.url);}
+    });
+  }catch(error){
+    box.innerHTML=`<div class="features" style="margin-top:18px;border:1px solid rgba(248,113,113,.4)"><h4>Đã mua thành công</h4><p>Chưa lấy được link tải: ${escapeHtml(error.message)}</p><button type="button" class="btn-buy" id="retryProductLink">Thử lấy link lại</button></div>`;
+    document.getElementById('retryProductLink').addEventListener('click',()=>revealPurchasedLink(id));
+  }
+}
 async function buyProduct(id,button){
   if(!token()){alert('Bạn cần đăng nhập tài khoản trước khi mua sản phẩm.');location.href='account.html';return;}
   button.disabled=true;button.textContent='ĐANG XỬ LÝ...';
   try{
     const result=await api('/products/'+encodeURIComponent(id)+'/buy',{method:'POST',body:'{}'});
-    alert(result.message||'Mua hàng thành công');
-    if(result.success||result.alreadyOwned)location.href='account.html';
+    if(result.success||result.alreadyOwned){
+      button.textContent='ĐÃ SỞ HỮU SẢN PHẨM';
+      button.disabled=true;
+      await revealPurchasedLink(id);
+      return;
+    }
+    throw new Error(result.message||'Không thể hoàn tất mua hàng.');
   }catch(error){
     alert(error.message);
     if(error.message.includes('đăng nhập'))location.href='account.html';
@@ -364,7 +394,7 @@ async function initDetail(){
           <li>Đăng nhập tài khoản để mua sản phẩm</li><li>Thanh toán trực tiếp bằng số dư ví</li>
           <li>Sau khi mua, file nằm trong mục Tài khoản</li><li>Không thể tải file nếu chưa thanh toán</li>
         </ul></div>
-        <button class="btn-buy" id="buyButton" type="button">🛒 MUA NGAY · ${price}</button>
+        <button class="btn-buy" id="buyButton" type="button">🛒 MUA NGAY · ${price}</button><div id="purchaseResult"></div>
         <a href="account.html" class="btn-buy" style="margin-top:12px;background:linear-gradient(145deg,#232833,#0d0f15);color:#fff;box-shadow:none">👤 TÀI KHOẢN / ĐƠN HÀNG</a>
       </div>`;
     const button=document.getElementById('buyButton');
