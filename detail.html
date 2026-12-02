@@ -311,37 +311,140 @@ body {
 </div>
 
 <script>
-const token=()=>localStorage.getItem("md_wallet_token")||"";
-function formatNumber(n){return Number(n||0).toLocaleString('vi-VN');}
-function escapeHtml(str){const d=document.createElement('div');d.textContent=String(str??'');return d.innerHTML;}
-async function initDetail(){
- const box=document.getElementById('detailBox'), id=new URLSearchParams(location.search).get('id');
- if(!id){box.innerHTML=notFoundHTML('Thiếu ID sản phẩm');return;}
- try{
-  const r=await fetch('/api/products'); if(!r.ok)throw new Error('Không tải được danh sách sản phẩm');
-  const data=await r.json(), p=(data.products||[]).find(x=>String(x.id)===String(id));
-  if(!p){box.innerHTML=notFoundHTML('Không tìm thấy sản phẩm');return;}
-  document.title=p.name+' - SHOP MINHDUC';
-  const img=escapeHtml(p.image_url||''), name=escapeHtml(p.name), desc=escapeHtml(p.description||'');
-  const cat=String(p.category||'').toUpperCase(), price=formatNumber(p.price);
-  box.innerHTML=`<div class="thumb-wrap"><img src="${img}" class="thumb-img" alt="${name}"><div class="free-badge-lg">TRẢ PHÍ</div></div>
-  <div class="detail-content"><div class="tags"><span>${escapeHtml(cat)}</span><span class="dot"></span><span class="free">Sản phẩm có phí</span></div>
-  <h1 class="title">${name}</h1><p class="desc">${desc}</p><div class="download-count">⬇ ${formatNumber(p.downloads)} LƯỢT TẢI</div>
-  <div class="price-box"><div class="price-label">Giá sản phẩm</div><div class="price">${price}đ</div></div>
-  <div class="features"><h4>📌 Lưu ý trước khi mua:</h4><ul><li>Cần đăng nhập tài khoản để mua.</li><li>Số dư ví sẽ được trừ khi mua thành công.</li><li>Link tải chỉ cấp cho tài khoản đã mua sản phẩm.</li></ul></div>
-  <button class="btn-buy" id="buyBtn" type="button">🛒 MUA NGAY – ${price}đ</button><div id="buyMsg" style="margin-top:12px;color:#eab308"></div>
-  <a href="account.html" class="btn-home" style="display:block;margin-top:12px">Tài khoản / Đơn hàng của tôi</a></div>`;
-  document.getElementById('buyBtn').onclick=()=>buyProduct(id);
- }catch(e){box.innerHTML=notFoundHTML(e.message);}
+// API nội bộ đọc từ localStorage
+const API_SERVER = {
+    getAll: () => JSON.parse(localStorage.getItem('PRODUCTS_DATA') || '[]'),
+    getById: (id) => API_SERVER.getAll().find(p => String(p.id) === String(id)),
+    increaseDownload: (id) => {
+        const all = API_SERVER.getAll();
+        const p = all.find(x => String(x.id) === String(id));
+        if (p) {
+            p.downloads = (p.downloads || 0) + 1;
+            localStorage.setItem('PRODUCTS_DATA', JSON.stringify(all));
+        }
+    }
+};
+
+function formatNumber(n) { return Number(n || 0).toLocaleString('vi-VN'); }
+function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = String(str ?? '');
+    return d.innerHTML;
 }
-async function buyProduct(id){
- const msg=document.getElementById('buyMsg'), btn=document.getElementById('buyBtn');
- const t=token(); if(!t){msg.textContent='Bạn cần đăng nhập trước khi mua.';setTimeout(()=>location.href='account.html',700);return;}
- btn.disabled=true;msg.textContent='Đang xử lý thanh toán từ số dư ví...';
- try{const r=await fetch(`/api/products/${encodeURIComponent(id)}/buy`,{method:'POST',headers:{Authorization:'Bearer '+t}});const d=await r.json();if(!r.ok)throw new Error(d.error||'Không thể mua sản phẩm');msg.textContent=d.message||'Mua thành công!';btn.textContent='ĐÃ SỞ HỮU – XEM ĐƠN HÀNG';btn.onclick=()=>location.href='account.html';}
- catch(e){msg.textContent=e.message;btn.disabled=false;}
+
+function initDetail() {
+    const box = document.getElementById('detailBox');
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+
+    if (!id) {
+        box.innerHTML = notFoundHTML('Thiếu ID sản phẩm');
+        return;
+    }
+
+    const p = API_SERVER.getById(id);
+
+    if (!p) {
+        box.innerHTML = notFoundHTML('Không tìm thấy File');
+        return;
+    }
+
+    document.title = p.name + ' - SHOP MINHDUC';
+
+    const fileUrl = (p.fileUrl || '').trim();
+    const img = escapeHtml(p.image || '');
+    const name = escapeHtml(p.name || 'Sản phẩm');
+    const desc = escapeHtml(p.desc || 'File chia sẻ miễn phí.');
+    const catRaw = String(p.category || '').toLowerCase();
+    let catLabel = 'Khác';
+    if (catRaw === 'regedit') catLabel = 'REGEDIT';
+    if (catRaw === 'nhetam') catLabel = 'NHẸ TÂM';
+    if (catRaw === 'app') catLabel = 'APP';
+    const downloads = formatNumber(p.downloads || 0);
+
+    // Khối link tải
+    const downloadBlock = fileUrl
+        ? `
+            <div class="download-box">
+                <div class="download-label">🔗 Link tải file</div>
+                <a href="${escapeHtml(fileUrl)}" class="download-link" target="_blank" rel="noopener">
+                    ${escapeHtml(fileUrl)}
+                </a>
+            </div>
+            <a href="${escapeHtml(fileUrl)}" class="btn-buy" target="_blank" rel="noopener"
+               onclick="handleDownload('${escapeHtml(String(p.id))}')">
+                ⬇️ TẢI FILE NGAY
+            </a>
+        `
+        : `
+            <div class="download-box" style="background:linear-gradient(135deg,rgba(239,68,68,.08) 0%,rgba(239,68,68,.03) 100%);border-color:rgba(239,68,68,.4)">
+                <div class="download-label" style="color:#f87171">⚠️ Chưa có link tải</div>
+                <div style="font-size:13px;color:var(--muted);line-height:1.6">
+                    Admin chưa cập nhật link cho file này. Vui lòng liên hệ Zalo để được hỗ trợ.
+                </div>
+            </div>
+            <a href="https://zalo.me/0849999789" class="btn-buy disabled" target="_blank" rel="noopener">
+                💬 Liên hệ Admin
+            </a>
+        `;
+
+    box.innerHTML = `
+        <div class="thumb-wrap">
+            <img src="${img}" class="thumb-img" alt="${name}"
+                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 375%22%3E%3Crect fill=%22%230d0f15%22 width=%22600%22 height=%22375%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%23565e72%22 font-size=%2222%22 font-family=%22monospace%22 font-weight=%22bold%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ENO_IMAGE%3C/text%3E%3C/svg%3E'">
+            <div class="free-badge-lg">FREE</div>
+        </div>
+        <div class="detail-content">
+            <div class="tags">
+                <span>${catLabel}</span>
+                <span class="dot"></span>
+                <span class="free">Miễn phí 100%</span>
+            </div>
+            <h1 class="title">${name}</h1>
+            <p class="desc">${desc}</p>
+
+            <div class="download-count" id="downloadCount">⬇ ${downloads} LƯỢT TẢI</div>
+
+            <div class="price-box">
+                <div class="price-label">Chia sẻ miễn phí bởi Admin</div>
+                <div class="price">0đ</div>
+            </div>
+
+            <div class="features">
+                <h4>📌 Lưu ý trước khi tải:</h4>
+                <ul>
+                    <li>File hoàn toàn miễn phí</li>
+                    <li>Không Phải Là Aim Nên Đừng Phụ Thuộc</li>
+                    <li>Ủng hộ admin qua Zalo nếu thấy hữu ích</li>
+                </ul>
+            </div>
+
+            ${downloadBlock}
+        </div>
+    `;
 }
-function notFoundHTML(msg){return `<div class="not-found"><div class="nf-icon">⚠️</div><h2>${escapeHtml(msg)}</h2><a href="index.html" class="btn-home">← Về cửa hàng</a></div>`;}
+
+function notFoundHTML(msg) {
+    return `
+        <div class="not-found">
+            <div class="nf-icon">😢</div>
+            <h2>${msg}</h2>
+            <p>File có thể đã bị xoá hoặc đường dẫn không đúng.</p>
+            <a href="index.html" class="btn-home">← Về trang chủ</a>
+        </div>
+    `;
+}
+
+function handleDownload(id) {
+    try {
+        API_SERVER.increaseDownload(id);
+        const p = API_SERVER.getById(id);
+        const el = document.getElementById('downloadCount');
+        if (p && el) {
+            el.innerHTML = `⬇ ${formatNumber(p.downloads)} LƯỢT TẢI`;
+        }
+    } catch (e) { console.error(e); }
+}
 
 /* Scroll effect cho top nav */
 const topNav = document.getElementById('topNav');

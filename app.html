@@ -209,7 +209,7 @@ body{
 }
 .card-desc{font-size:11.5px;line-height:1.55;color:var(--muted);min-height:36px;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .product-price{font-size:17px;font-weight:800;margin-top:auto;margin-bottom:14px;display:flex;align-items:baseline;gap:6px;letter-spacing:-.6px;font-family:'Sora',sans-serif}
-.product-price::before{content:none}
+.product-price::before{content:'0đ';font-size:17px;color:var(--ink)}
 .product-price .free-tag{font-size:9px;font-weight:800;color:var(--green);background:rgba(16,185,129,.12);padding:4px 8px;border-radius:5px;margin-left:auto;letter-spacing:.4px;font-family:'JetBrains Mono',monospace;border:1px solid rgba(16,185,129,.2)}
 .btn-view{
   width:100%;min-height:44px;
@@ -322,9 +322,9 @@ body{
 </div>
 
 <script>
-let appCatalog = [];
-const API_SERVER = { getAll: () => appCatalog };
-async function fetchProducts(){const r=await fetch('/api/products');if(!r.ok)throw new Error('Không tải được sản phẩm');const d=await r.json();return d.products||[];}
+const API_SERVER = {
+    getAll: () => JSON.parse(localStorage.getItem('PRODUCTS_DATA') || '[]')
+};
 </script>
 
 <div class="page-heading">
@@ -382,7 +382,6 @@ async function fetchProducts(){const r=await fetch('/api/products');if(!r.ok)thr
             </span>
             <span>APP</span>
         </a>
-        <a href="account.html" class="nav-item">Tài khoản</a>
         <a href="wallet.html" class="nav-item" id="walletNav">
             <span class="nav-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"></rect><path d="M3 9h18M16 15h2"></path></svg>
@@ -451,7 +450,7 @@ function renderAppProducts(){
     if (searchTerm) {
         filtered = filtered.filter(p => {
             const name = String(p.name||'').toLowerCase();
-            const desc = String(p.description||p.desc||'').toLowerCase();
+            const desc = String(p.desc||'').toLowerCase();
             return name.includes(searchTerm) || desc.includes(searchTerm);
         });
     }
@@ -459,7 +458,7 @@ function renderAppProducts(){
     const countEl = document.getElementById('productCount');
     countEl.innerHTML = searchTerm
         ? `Tìm thấy <strong>${filtered.length}</strong> app khớp với "${escapeHtml(searchTerm)}"`
-        : `<strong>${filtered.length}</strong> ứng dụng`;
+        : `<strong>${filtered.length}</strong> app miễn phí`;
 
     if (filtered.length === 0) {
         grid.innerHTML = `
@@ -474,22 +473,22 @@ function renderAppProducts(){
     grid.innerHTML = filtered.map((p,i)=>{
         const id = encodeURIComponent(p.id ?? '');
         const name = escapeHtml(p.name || 'Ứng dụng');
-        const desc = escapeHtml(p.description || p.desc || 'Ứng dụng.');
-        const img = escapeHtml(p.image_url || p.image || '');
+        const desc = escapeHtml(p.desc || 'Ứng dụng miễn phí.');
+        const img = escapeHtml(p.image || '');
         return `
             <article class="product-card" style="animation-delay:${Math.min(i*50,400)}ms"
                      onclick="window.location.href='detail.html?id=${id}'">
                 <div class="card-thumb-wrap">
                     <img src="${img}" class="card-thumb" alt="${name}" loading="lazy"
                          onerror="this.style.opacity='0.2';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 250%22%3E%3Crect fill=%22%231a1f2b%22 width=%22400%22 height=%22250%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%237b8397%22 font-size=%2220%22 font-family=%22monospace%22 font-weight=%22bold%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ENO_IMAGE%3C/text%3E%3C/svg%3E'">
-                    <div class="free-badge">TRẢ PHÍ</div>
+                    <div class="free-badge">FREE</div>
                 </div>
                 <div class="card-tags">
-                    <span>APP</span><span class="dot"></span><span>Có phí</span>
+                    <span>APP</span><span class="dot"></span><span>Miễn phí</span>
                 </div>
                 <h3 class="card-title">${name}</h3>
                 <p class="card-desc">${desc}</p>
-                <div class="product-price">${Number(p.price||0).toLocaleString('vi-VN')}đ</div>
+                <div class="product-price"><span class="free-tag">FREE</span></div>
                 <a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()">
                     <span>Xem app</span><span class="arrow">→</span>
                 </a>
@@ -497,12 +496,11 @@ function renderAppProducts(){
     }).join('');
 }
 
-async function loadAppProducts(silent=false){
+function loadAppProducts(silent=false){
     const grid = document.getElementById('productGrid');
     if (!silent) grid.innerHTML = skeletonHTML(4);
     try {
-        const all = await fetchProducts();
-        appCatalog = all;
+        const all = API_SERVER.getAll() || [];
         allAppProducts = all.filter(p => String(p.category||'').toLowerCase() === 'app');
         renderAppProducts();
     } catch(e){
