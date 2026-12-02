@@ -33,19 +33,3 @@ CREATE TABLE IF NOT EXISTS wallet_ledger (
   amount BIGINT NOT NULL CHECK (amount > 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-
-
-CREATE TABLE IF NOT EXISTS products (
-  id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL,
-  image_url TEXT, category TEXT NOT NULL, price BIGINT NOT NULL CHECK (price > 0),
-  downloads BIGINT NOT NULL DEFAULT 0, active BOOLEAN NOT NULL DEFAULT TRUE,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS purchases (
-  id UUID PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id),
-  product_id TEXT NOT NULL REFERENCES products(id), price BIGINT NOT NULL CHECK (price > 0),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  UNIQUE(user_id, product_id)
-);
-CREATE INDEX IF NOT EXISTS purchases_user_created_idx ON purchases(user_id, created_at DESC);
