@@ -1,0 +1,19 @@
+{
+  "name": "shop-minhduc-bank-auto",
+  "version": "1.0.0",
+  "description": "SHOP MINHDUC - MB Bank Auto Payment",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "db:init": "node src/init-db.js",
+    "apipay:banks": "node src/list-banks.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}
