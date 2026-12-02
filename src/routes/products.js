@@ -21,7 +21,7 @@ router.post("/:id/buy", requireAuth, async (req,res,next) => {
     if(owned.rowCount){
       const w=await client.query("SELECT balance FROM users WHERE id=$1",[userId]);
       await client.query("COMMIT");
-      return res.json({alreadyOwned:true,balance:w.rows[0]?.balance??0,message:"Bạn đã sở hữu sản phẩm này. Vào Tài khoản để tải."});
+      return res.json({alreadyOwned:true,balance:w.rows[0]?.balance??0,downloadUrl:`/api/products/${encodeURIComponent(productId)}/download`,message:"Bạn đã sở hữu sản phẩm này. Nhấn nút lấy link để tải."});
     }
     const price=Number(p.rows[0].price);
     const debit=await client.query("UPDATE users SET balance=balance-$1 WHERE id=$2 AND balance >= $1 RETURNING balance",[price,userId]);
@@ -29,7 +29,7 @@ router.post("/:id/buy", requireAuth, async (req,res,next) => {
     const inserted=await client.query("INSERT INTO purchases(user_id,product_id,price) VALUES($1,$2,$3) RETURNING id",[userId,productId,price]);
     const purchaseId=inserted.rows[0].id;
     await client.query("COMMIT");
-    return res.json({success:true,purchaseId,balance:debit.rows[0].balance,message:"Mua hàng thành công! Bạn có thể tải sản phẩm trong mục Tài khoản."});
+    return res.json({success:true,purchaseId,balance:debit.rows[0].balance,downloadUrl:`/api/products/${encodeURIComponent(productId)}/download`,message:"Mua hàng thành công! Link tải sản phẩm đã sẵn sàng."});
   } catch(e){await client.query("ROLLBACK").catch(()=>{});next(e);}
   finally{client.release();}
 });
@@ -51,7 +51,7 @@ router.get("/:id/download", requireAuth, async (req,res,next)=>{
       [Number(req.user.sub),String(req.params.id)]);
     if(!r.rowCount)return res.status(403).json({error:"Bạn cần mua sản phẩm trước khi tải."});
     const url=String(r.rows[0].file_url||"");
-    if(!/^https:\/\/\//i.test(url))return res.status(503).json({error:"Admin chưa cấu hình link tải."});
+    if(!/^https:\/\//i.test(url))return res.status(503).json({error:"Admin chưa cấu hình link tải."});
     await pool.query("UPDATE products SET downloads=downloads+1 WHERE id=$1",[String(req.params.id)]);
     res.json({url});
   } catch(e){next(e);}
