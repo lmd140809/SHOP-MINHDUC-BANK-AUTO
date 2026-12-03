@@ -541,6 +541,20 @@ body{
 .drawer-foot{margin-top:auto;padding:20px 3px 3px;display:flex;flex-direction:column;gap:5px;color:#737b8e;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px}
 body.drawer-open{overflow:hidden}
 @media(min-width:760px){.site-drawer{right:22px;top:22px;bottom:22px}.drawer-backdrop{backdrop-filter:blur(9px)}}
+
+/* 2026 PREMIUM STORE FINISH */
+:root{scroll-behavior:smooth}
+button,a,input{ -webkit-tap-highlight-color:transparent }
+.product-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.product-card:hover{transform:translateY(-3px);border-color:rgba(234,179,8,.25);box-shadow:0 18px 42px rgba(0,0,0,.35)}
+.product-card:active{transform:scale(.985)}
+.card-thumb{transition:transform .45s ease}
+.product-card:hover .card-thumb{transform:scale(1.035)}
+.btn-buy,.btn-view,button{transition:transform .2s ease,filter .2s ease}
+.btn-buy:active,.btn-view:active,button:active{transform:scale(.98)}
+input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0 0 0 3px rgba(234,179,8,.08)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 

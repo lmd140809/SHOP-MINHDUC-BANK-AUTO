@@ -209,7 +209,7 @@ body{
 }
 .card-desc{font-size:11.5px;line-height:1.55;color:var(--muted);min-height:36px;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .product-price{font-size:17px;font-weight:800;margin-top:auto;margin-bottom:14px;display:flex;align-items:baseline;gap:6px;letter-spacing:-.6px;font-family:'Sora',sans-serif}
-.product-price::before{content:'0đ';font-size:17px;color:var(--ink)}
+
 .product-price .free-tag{font-size:9px;font-weight:800;color:var(--green);background:rgba(16,185,129,.12);padding:4px 8px;border-radius:5px;margin-left:auto;letter-spacing:.4px;font-family:'JetBrains Mono',monospace;border:1px solid rgba(16,185,129,.2)}
 .btn-view{
   width:100%;min-height:44px;
@@ -310,10 +310,55 @@ body{
 ::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:var(--muted-2)}
 ::selection{background:rgba(234,179,8,.3);color:var(--ink)}
+
+/* MINHDUC STORE — unified premium navigation and responsive polish */
+.header-actions{display:flex;align-items:center;gap:9px}
+.menu-trigger{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,rgba(234,179,8,.18),rgba(17,20,28,.96));border:1px solid rgba(234,179,8,.24);color:#f4c430;display:grid;place-items:center}
+.menu-trigger svg{display:block}
+.menu-trigger.is-open{background:var(--accent);color:#101116}
+.drawer-backdrop{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.66);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.25s}
+.drawer-backdrop.open{opacity:1;visibility:visible}
+.site-drawer{position:fixed;z-index:201;top:12px;right:12px;bottom:12px;width:min(360px,calc(100vw - 24px));padding:22px 18px;border:1px solid rgba(255,255,255,.11);border-radius:28px;background:linear-gradient(155deg,#1a1e29,#10131b 58%,#0b0d13);box-shadow:0 28px 90px rgba(0,0,0,.72);transform:translateX(calc(100% + 28px));transition:transform .36s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow-y:auto}
+.site-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:3px 2px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.drawer-logo{width:48px;height:48px}
+.drawer-brand{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.drawer-brand strong{font-size:13px;letter-spacing:.2px}.drawer-brand span{font-family:monospace;font-size:9px;letter-spacing:1px;color:var(--muted)}
+.drawer-close{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:25px}
+.drawer-status{display:flex;align-items:center;gap:10px;margin:18px 2px 16px;padding:11px 12px;border-radius:13px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.14);font-size:9px;font-weight:800;letter-spacing:.7px;color:#9ce8cb}
+.drawer-links{display:flex;flex-direction:column;gap:9px}
+.drawer-link{width:100%;display:flex;align-items:center;gap:13px;padding:13px 12px;text-align:left;text-decoration:none;color:var(--ink);border:1px solid rgba(255,255,255,.055);border-radius:16px;background:rgba(255,255,255,.025);font:inherit;cursor:pointer}
+.drawer-link:hover,.drawer-link.active{background:linear-gradient(110deg,rgba(234,179,8,.15),rgba(255,255,255,.035));border-color:rgba(234,179,8,.24)}
+.drawer-link-icon{width:40px;height:40px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:rgba(234,179,8,.11);color:#f5c431;font-size:21px}
+.drawer-link>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}.drawer-link b{font-size:12px}.drawer-link small{font-size:10px;color:var(--muted)}.drawer-link i{font-style:normal;color:#7d8495;font-size:22px}
+.drawer-foot{margin-top:auto;padding:20px 3px 3px;display:flex;flex-direction:column;gap:5px;color:#737b8e;font-family:monospace;font-size:9px;letter-spacing:1px}
+body.drawer-open{overflow:hidden}
+.app-feature-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.app-feature-chips span{font-size:10px;font-weight:700;color:#d7dbea;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);padding:7px 10px;border-radius:30px}
+.product-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.product-card:active{transform:scale(.985)}
+.card-thumb-wrap{overflow:hidden}.card-thumb{transition:transform .5s ease}.product-card:hover .card-thumb{transform:scale(1.035)}
+.product-price{min-height:26px}.product-price .free-tag{margin-left:0;font-size:10px;padding:6px 10px}
+.btn-view{min-height:48px;border-radius:15px}
+.search-container{margin-bottom:18px}
+@media(max-width:390px){.app-feature-chips span{font-size:9px;padding:6px 8px}.product-grid{gap:12px}}
+
 </style>
 </head>
 
 <body>
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+<aside class="site-drawer" id="siteDrawer" aria-label="Điều hướng chính" aria-hidden="true">
+  <div class="drawer-head"><div class="brand-logo drawer-logo">LMD</div><div class="drawer-brand"><strong>MINHDUC STORE</strong><span>PREMIUM DIGITAL SHOP</span></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Đóng menu">×</button></div>
+  <div class="drawer-status"><span class="status-dot"></span> HỆ THỐNG ĐANG HOẠT ĐỘNG</div>
+  <nav class="drawer-links">
+    <a href="index.html" class="drawer-link"><span class="drawer-link-icon">⌂</span><span><b>Cửa hàng</b><small>Khám phá sản phẩm</small></span><i>›</i></a>
+    <a href="app.html" class="drawer-link active"><span class="drawer-link-icon">▣</span><span><b>Ứng dụng APP</b><small>Danh sách ứng dụng</small></span><i>›</i></a>
+    <a href="account.html" class="drawer-link"><span class="drawer-link-icon">◉</span><span><b>Tài khoản</b><small>Đơn hàng và thông tin</small></span><i>›</i></a>
+    <a href="wallet.html" class="drawer-link"><span class="drawer-link-icon">▤</span><span><b>Ví &amp; Nạp tiền</b><small>Nạp số dư tự động</small></span><i>›</i></a>
+    <button type="button" class="drawer-link drawer-contact" id="drawerContact"><span class="drawer-link-icon">♡</span><span><b>Liên hệ hỗ trợ</b><small>Kết nối với MINHDUC</small></span><i>›</i></button>
+  </nav>
+  <div class="drawer-foot"><span>MINHDUC STORE</span><span>SECURE · FAST · PREMIUM</span></div>
+</aside>
 
 <div class="ambient-bg">
     <div class="blob blob-1"></div>
@@ -330,7 +375,8 @@ const API_SERVER = {
 <div class="page-heading">
     <div>
         <h1>APP</h1>
-        <p>Ứng dụng hỗ trợ Android &amp; iPhone miễn phí.</p>
+        <p>Khám phá bộ ứng dụng dành cho Android &amp; iPhone.</p>
+        <div class="app-feature-chips"><span>✦ Tuyển chọn</span><span>⚡ Truy cập nhanh</span><span>🔒 Link an toàn</span></div>
     </div>
     <div class="status-pill">
         <span class="status-dot"></span>
@@ -348,6 +394,7 @@ const API_SERVER = {
             </div>
         </div>
         <div class="header-actions">
+            <button class="icon-btn menu-trigger" id="menuTrigger" type="button" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             <button class="icon-btn" id="refreshBtn" title="Làm mới" aria-label="Làm mới">↻</button>
         </div>
     </div>
@@ -368,35 +415,7 @@ const API_SERVER = {
     <div class="product-grid" id="productGrid"></div>
 </div>
 
-<div class="bottom-nav-wrap">
-    <div class="bottom-nav">
-        <a href="index.html" class="nav-item">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
-            </span>
-            <span>Cửa hàng</span>
-        </a>
-        <a href="app.html" class="nav-item active">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            </span>
-            <span>APP</span>
-        </a>
-        <a href="wallet.html" class="nav-item" id="walletNav">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"></rect><path d="M3 9h18M16 15h2"></path></svg>
-            </span>
-            <span>Ví / Nạp</span>
-        </a>
-        <a href="javascript:void(0)" class="nav-item" id="contactNav">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-            </span>
-            <span>Liên hệ</span>
-        </a>
-    </div>
-</div>
-
+<button id="contactNav" type="button" hidden aria-hidden="true"></button>
 <div class="modal-overlay" id="contactModal">
     <div class="modal-content">
         <div class="modal-drag" id="modalDrag"></div>
@@ -548,5 +567,11 @@ modalDrag.addEventListener('touchend', ()=>{
 document.addEventListener('DOMContentLoaded', ()=>loadAppProducts());
 </script>
 
+<script>
+(()=>{const t=document.getElementById('menuTrigger'),d=document.getElementById('siteDrawer'),b=document.getElementById('drawerBackdrop'),c=document.getElementById('drawerClose');if(!t||!d||!b)return;
+const open=v=>{d.classList.toggle('open',v);b.classList.toggle('open',v);t.classList.toggle('is-open',v);t.setAttribute('aria-expanded',String(v));d.setAttribute('aria-hidden',String(!v));b.setAttribute('aria-hidden',String(!v));document.body.classList.toggle('drawer-open',v)};
+t.addEventListener('click',()=>open(!d.classList.contains('open')));c?.addEventListener('click',()=>open(false));b.addEventListener('click',()=>open(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});d.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>open(false)));document.getElementById('drawerContact')?.addEventListener('click',()=>{open(false);document.getElementById('contactNav')?.click()});
+})();
+</script>
 </body>
 </html>

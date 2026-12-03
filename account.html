@@ -1,6 +1,35 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tài khoản - MINHDUC STORE</title><style>
 :root{color-scheme:dark;--bg:#080a10;--panel:#151b26;--line:#2b3545;--gold:#eab308;--muted:#9aa4b5;--green:#10b981}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#29200a,transparent 35%),var(--bg);color:#f4f6fb;font:15px system-ui,-apple-system,sans-serif;padding:24px 16px 70px}main{max-width:720px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px}.top a{color:var(--gold);text-decoration:none}.panel{background:linear-gradient(160deg,#1a202c,#11151d);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0}h1{font-size:30px}h2{font-size:20px}label{display:block;margin:14px 0 7px;color:#cbd2df}input,button{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);font:inherit}input{background:#0b0f17;color:white}button{background:var(--gold);color:#17130a;font-weight:850;margin-top:12px}button.secondary{background:#273142;color:white}.row{display:flex;gap:10px}.row>*{flex:1}.muted{color:var(--muted)}.hidden{display:none!important}.msg{color:#fbbf24;white-space:pre-wrap;margin-top:10px}.item{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.item img{width:72px;height:64px;object-fit:cover;border-radius:10px}.item a{display:inline-block;color:var(--gold);margin-top:7px;text-decoration:none;font-weight:800}.balance{font-size:30px;color:var(--gold);font-weight:900}
-</style></head><body><main><div class="top"><b>MINHDUC STORE</b><a href="index.html">← Về cửa hàng</a></div><h1>Tài khoản</h1><section class="panel" id="auth"><h2 id="authTitle">Đăng nhập</h2><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="email@example.com"><label>Mật khẩu</label><input id="password" type="password" autocomplete="current-password" placeholder="Tối thiểu 10 ký tự"><div class="row"><button id="login">Đăng nhập</button><button class="secondary" id="register">Tạo tài khoản</button></div><div class="msg" id="authMsg"></div></section>
+
+/* Unified MINHDUC corner menu */
+.md-menu-btn{position:fixed;z-index:190;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:46px;height:46px;border-radius:15px;border:1px solid rgba(234,179,8,.28);background:linear-gradient(145deg,rgba(234,179,8,.2),#151923);color:#f4c430;display:grid;place-items:center;box-shadow:0 8px 24px #0007;cursor:pointer}
+.md-menu-btn svg{width:22px;height:22px}
+.md-menu-shade{position:fixed;inset:0;z-index:200;background:#000a;backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:.25s}
+.md-menu-shade.open{opacity:1;visibility:visible}
+.md-menu-drawer{position:fixed;z-index:201;right:12px;top:12px;bottom:12px;width:min(350px,calc(100vw - 24px));padding:20px 16px;border-radius:26px;border:1px solid #ffffff20;background:linear-gradient(155deg,#1b202c,#0c0f16);box-shadow:0 24px 80px #000b;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.md-menu-drawer.open{transform:translateX(0)}
+.md-menu-head{display:flex;align-items:center;gap:12px;padding:8px 4px 20px;border-bottom:1px solid #ffffff18;color:#fff}
+.md-menu-logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#303746,#11151d);color:#f4c430;font-weight:900}
+.md-menu-brand{flex:1;font-weight:900;font-size:13px}.md-menu-brand small{display:block;color:#8e96a8;font:9px monospace;letter-spacing:1px;margin-top:5px}
+.md-menu-close{border:1px solid #ffffff20;background:#ffffff0b;color:white;border-radius:12px;width:36px;height:36px;font-size:24px}
+.md-menu-links{display:grid;gap:9px;margin-top:18px}
+.md-menu-links a{display:flex;align-items:center;gap:13px;padding:14px 12px;border:1px solid #ffffff10;border-radius:15px;background:#ffffff08;color:#f5f6fa;text-decoration:none;font-size:13px;font-weight:750}
+.md-menu-links a:active{border-color:#eab308;background:#eab30818}
+.md-menu-links a span{color:#f4c430;font-size:19px;width:25px;text-align:center}
+.md-menu-foot{margin-top:auto;color:#7d8596;font:9px monospace;letter-spacing:1px;padding:18px 3px 3px}
+body.md-menu-open{overflow:hidden}
+@media(min-width:760px){.md-menu-btn{top:20px;right:22px}.md-menu-drawer{top:20px;right:20px;bottom:20px}}
+
+</style></head><body>
+<button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="md-menu-shade" id="mdMenuShade"></div>
+<aside class="md-menu-drawer" id="mdMenuDrawer" aria-label="Menu MINHDUC">
+<div class="md-menu-head"><div class="md-menu-logo">LMD</div><div class="md-menu-brand">MINHDUC STORE<small>PREMIUM DIGITAL SHOP</small></div><button class="md-menu-close" id="mdMenuClose" aria-label="Đóng">×</button></div>
+<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
+<div class="md-menu-foot">SECURE · FAST · PREMIUM</div></aside>
+<script>
+(()=>{const t=document.getElementById('mdMenuTrigger'),d=document.getElementById('mdMenuDrawer'),s=document.getElementById('mdMenuShade'),c=document.getElementById('mdMenuClose');if(!t||!d||!s)return;const set=v=>{d.classList.toggle('open',v);s.classList.toggle('open',v);t.setAttribute('aria-expanded',String(v));document.body.classList.toggle('md-menu-open',v)};t.addEventListener('click',()=>set(!d.classList.contains('open')));c?.addEventListener('click',()=>set(false));s.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
+</script><main><div class="top"><b>MINHDUC STORE</b><a href="index.html">← Về cửa hàng</a></div><h1>Tài khoản</h1><section class="panel" id="auth"><h2 id="authTitle">Đăng nhập</h2><label>Email</label><input id="email" type="email" autocomplete="email" placeholder="email@example.com"><label>Mật khẩu</label><input id="password" type="password" autocomplete="current-password" placeholder="Tối thiểu 10 ký tự"><div class="row"><button id="login">Đăng nhập</button><button class="secondary" id="register">Tạo tài khoản</button></div><div class="msg" id="authMsg"></div></section>
 <section class="panel hidden" id="profile"><h2>Thông tin tài khoản</h2><div id="userEmail"></div><div class="muted" style="margin-top:12px">Số dư ví</div><div class="balance" id="balance">0đ</div><div class="row"><a href="wallet.html" style="flex:1"><button>Nạp tiền</button></a><button class="secondary" id="logout" style="flex:1">Đăng xuất</button></div></section>
 <section class="panel hidden" id="orders"><h2>Đơn hàng của tôi</h2><div id="purchaseList" class="muted">Đang tải...</div></section></main><script>
 const $=id=>document.getElementById(id);let token=localStorage.getItem('md_wallet_token')||'';
