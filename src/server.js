@@ -9,6 +9,7 @@ import authRoutes from "./routes/auth.js";
 import walletRoutes from "./routes/wallet.js";
 import webhookRoutes from "./routes/webhook.js";
 import productRoutes from "./routes/products.js";
+import adminRoutes from "./routes/admin.js";
 import { initializeDatabase } from "./schema.js";
 
 const required = ["DATABASE_URL","JWT_SECRET","APIPAY_ACCESS_KEY","APIPAY_SECRET_KEY",
@@ -25,7 +26,7 @@ app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors({
   origin: process.env.CORS_ORIGIN?.split(",") || false,
-  methods: ["GET","POST"],
+  methods: ["GET","POST","PATCH","DELETE"],
   allowedHeaders: ["Content-Type","Authorization"]
 }));
 
@@ -38,6 +39,7 @@ app.get("/health", (_req,res)=>res.json({ok:true,service:"MINHDUC SHOP API"}));
 app.use("/api/auth", authRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/admin", adminRoutes);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
