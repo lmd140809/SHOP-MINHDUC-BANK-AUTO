@@ -104,7 +104,7 @@ export const catalog = [
   {
     "id": "11",
     "name": "AIMLOCK IPHONE",
-    "description": "BỘ FILE AIMLOCK DÀNH CHO IPHONE",
+    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
     "image_url": "/assets/products/aimlock-iphone.png",
     "downloads": 0,
     "category": "aimlock",
@@ -115,7 +115,7 @@ export const catalog = [
   {
     "id": "12",
     "name": "AIMLOCK ANDROID",
-    "description": "BỘ FILE AIMLOCK DÀNH CHO ANDROID",
+    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
     "image_url": "/assets/products/aimlock-android.png",
     "downloads": 0,
     "category": "aimlock",
@@ -126,7 +126,7 @@ export const catalog = [
   {
     "id": "13",
     "name": "AIMLOCK IPHONE SUPER",
-    "description": "BỘ FILE AIMLOCK SUPER DÀNH CHO IPHONE",
+    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
     "image_url": "/assets/products/aimlock-iphone-super.png",
     "downloads": 0,
     "category": "aimlock",
@@ -137,7 +137,7 @@ export const catalog = [
   {
     "id": "14",
     "name": "AIMLOCK ANDROID SUPER",
-    "description": "BỘ FILE AIMLOCK SUPER DÀNH CHO ANDROID",
+    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
     "image_url": "/assets/products/aimlock-android-super.png",
     "downloads": 0,
     "category": "aimlock",
