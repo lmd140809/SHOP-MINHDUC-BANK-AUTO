@@ -73,38 +73,5 @@ DO $$ BEGIN
     UPDATE purchases SET price = amount WHERE price IS NULL;
   END IF;
 END $$;
-UPDATE purchases pu
-SET price = COALESCE(pu.price, pr.price, 0)
-FROM products pr
-WHERE pu.product_id = pr.id AND pu.price IS NULL;
-UPDATE purchases SET price = 0 WHERE price IS NULL;
 ALTER TABLE purchases ALTER COLUMN price SET NOT NULL;
 CREATE INDEX IF NOT EXISTS purchases_user_created_idx ON purchases(user_id, created_at DESC);
-
-
--- PRO MAX additive account/security/audit tables (safe to re-run).
-ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 0;
-CREATE TABLE IF NOT EXISTS login_events (
-  id BIGSERIAL PRIMARY KEY,
-  user_id BIGINT REFERENCES users(id) ON DELETE SET NULL,
-  email TEXT NOT NULL,
-  success BOOLEAN NOT NULL,
-  ip_address TEXT,
-  user_agent TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS login_events_created_idx ON login_events(created_at DESC);
-CREATE INDEX IF NOT EXISTS login_events_user_idx ON login_events(user_id, created_at DESC);
-
-CREATE TABLE IF NOT EXISTS admin_audit_logs (
-  id BIGSERIAL PRIMARY KEY,
-  admin_email TEXT NOT NULL,
-  action TEXT NOT NULL,
-  target_type TEXT,
-  target_id TEXT,
-  details JSONB NOT NULL DEFAULT '{}'::jsonb,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX IF NOT EXISTS admin_audit_created_idx ON admin_audit_logs(created_at DESC);
-
-ALTER TABLE users ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE;

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#07080c">
 <title>SHOP MINHDUC — Premium Store</title>
 <meta name="description" content="MINHDUC STORE - Cửa hàng sản phẩm số cao cấp, thanh toán ví tự động, quản lý đơn hàng và hỗ trợ khách hàng.">
@@ -560,8 +560,6 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
-<link rel="stylesheet" href="assets/css/premium.css">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 
 <body>
@@ -575,20 +573,16 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 
 
 <!-- ============ HEADING ============ -->
-<section class="md-hero" aria-labelledby="heroTitle">
-  <div class="md-hero-copy">
-    <div class="md-eyebrow"><span class="md-live-dot"></span> MINHDUC DIGITAL STORE · SECURE CHECKOUT</div>
-    <h1 id="heroTitle">Nâng cấp trải nghiệm số.<br><span>Mua sắm thông minh hơn.</span></h1>
-    <p>Khám phá REGEDIT, NHẸ TÂM, GONEX và ứng dụng hỗ trợ. Sản phẩm, giá bán và trạng thái được đồng bộ trực tiếp từ hệ thống cửa hàng.</p>
-    <div class="md-hero-actions"><a href="#storeProducts" class="md-hero-primary">Khám phá sản phẩm <span>↗</span></a><a href="wallet.html" class="md-hero-secondary">Nạp tiền vào ví</a></div>
-    <div class="md-hero-trust"><span>◈ Thanh toán qua ApiPay</span><span>◈ Tải sau khi mua</span><span>◈ Tài khoản riêng</span></div>
-  </div>
-  <div class="md-hero-art" aria-hidden="true"><div class="md-orbit md-orbit-one"></div><div class="md-orbit md-orbit-two"></div><div class="md-core"><span>MD</span><small>DIGITAL<br>EXPERIENCE</small></div><div class="md-float md-float-top">✦ PREMIUM STORE</div><div class="md-float md-float-bottom">● SYSTEM ONLINE</div></div>
-</section>
-<div class="md-benefits"><div><b>01</b><span><strong>Danh mục tuyển chọn</strong><small>Sản phẩm số theo thiết bị và nhu cầu</small></span></div><div><b>02</b><span><strong>Thanh toán minh bạch</strong><small>Đối soát giao dịch qua webhook</small></span></div><div><b>03</b><span><strong>Quản lý tập trung</strong><small>Lịch sử mua và tải trong tài khoản</small></span></div></div>
-<div class="page-heading"><div><h2>Sản phẩm nổi bật</h2><p>Dữ liệu được tải trực tiếp từ danh mục cửa hàng.</p></div><div class="status-pill"><span class="status-dot"></span> Hệ thống trực tuyến</div></div>
-<div class="md-live-stats"><div><strong id="liveProductCount">—</strong><span>SẢN PHẨM ĐANG BÁN</span></div><div><strong id="liveDownloadCount">—</strong><span>LƯỢT TẢI ĐÃ GHI NHẬN</span></div><div><strong>24/7</strong><span>TRUY CẬP CỬA HÀNG</span></div></div>
-<section class="md-curated-wrap"><div class="md-curated-block"><div class="md-curated-heading"><div><small>POPULAR CHOICE</small><h2>Sản phẩm bán chạy</h2></div><span>THE MOST DOWNLOADED</span></div><div class="md-curated-grid" id="bestSellerGrid"><div class="md-curated-loading">Đang tải dữ liệu cửa hàng…</div></div></div><div class="md-curated-block"><div class="md-curated-heading"><div><small>JUST UPDATED</small><h2>Sản phẩm mới cập nhật</h2></div><span>RECENTLY ADDED</span></div><div class="md-curated-grid" id="newProductGrid"><div class="md-curated-loading">Đang tải dữ liệu cửa hàng…</div></div></div></section>
+<div class="page-heading">
+    <div>
+        <h1>Sản phẩm</h1>
+        <p>Khám phá bộ sưu tập sản phẩm số chất lượng cao.</p>
+    </div>
+    <div class="status-pill">
+        <span class="status-dot"></span>
+        Online
+    </div>
+</div>
 
 <!-- ============ STICKY TOP ============ -->
 <div class="sticky-top" id="stickyTop">
@@ -603,7 +597,6 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
         <div class="header-actions">
             <button class="icon-btn menu-trigger" id="menuTrigger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteDrawer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             <button class="icon-btn" id="refreshBtn" title="Làm mới" aria-label="Làm mới">↻</button>
-            <a class="md-account-link" href="#storeProducts">Cửa hàng</a><a class="md-account-link" href="guide.html">Hướng dẫn</a><a class="md-account-link" href="account.html">Tài khoản <span>↗</span></a>
         </div>
     </div>
 
@@ -629,10 +622,9 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
         <button class="category" data-category="regedit">
             REGEDIT <span class="cat-count" data-count="regedit">0</span>
         </button>
-        <button class="category" data-category="nhetam">NHẸ TÂM <span class="cat-count" data-count="nhetam">0</span></button>
-        <button class="category" data-category="gonex">GONEX <span class="cat-count" data-count="gonex">0</span></button>
-        <button class="category" data-category="app-iphone">APP IPHONE <span class="cat-count" data-count="app-iphone">0</span></button>
-        <button class="category" data-category="app-android">APP ANDROID <span class="cat-count" data-count="app-android">0</span></button>
+        <button class="category" data-category="app-iphone">
+            APP IPHONE <span class="cat-count" data-count="app-iphone">0</span>
+        </button>
         <button class="category" data-category="other">
             Khác <span class="cat-count" data-count="other">0</span>
         </button>
@@ -640,13 +632,12 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 </div>
 
 <!-- ============ PRODUCTS ============ -->
-<div class="product-section" id="storeProducts">
-    <div class="md-product-toolbar"><div class="section-title" id="productCount"><span class="shimmer" style="display:inline-block;width:120px;height:14px;border-radius:6px"></span></div><label class="md-sort-label" for="sortProducts">Sắp xếp <select id="sortProducts"><option value="featured">Mặc định</option><option value="price-asc">Giá tăng dần</option><option value="price-desc">Giá giảm dần</option><option value="newest">Mới cập nhật</option></select></label></div>
+<div class="product-section">
+    <div class="section-title" id="productCount">
+        <span class="shimmer" style="display:inline-block;width:120px;height:14px;border-radius:6px"></span>
+    </div>
     <div class="product-grid" id="productGrid"></div>
-    <nav class="md-pagination" id="productPagination" aria-label="Phân trang sản phẩm"></nav>
 </div>
-<section class="md-info-section"><div class="md-section-heading"><span>MINHDUC SERVICE</span><h2>Mua hàng rõ ràng, sử dụng thuận tiện</h2><p>Không hiển thị dữ liệu mẫu hoặc tự xác nhận giao dịch. Mọi thông tin sản phẩm và thanh toán đều lấy từ máy chủ.</p></div><div class="md-info-grid"><article><i>01</i><h3>Chọn sản phẩm</h3><p>Tìm kiếm theo tên, mô tả hoặc danh mục, sau đó xem thông tin chi tiết trước khi mua.</p></article><article><i>02</i><h3>Nạp ví an toàn</h3><p>Tạo yêu cầu nạp tiền, thanh toán theo mã được cấp và chờ hệ thống nhận webhook hợp lệ.</p></article><article><i>03</i><h3>Sở hữu & tải xuống</h3><p>Sau khi mua thành công, sản phẩm xuất hiện trong tài khoản và API kiểm tra quyền tải.</p></article></div><div class="md-faq"><details><summary>Làm sao để mua sản phẩm?</summary><p>Đăng nhập, nạp tiền vào ví, mở trang chi tiết và xác nhận mua. Số dư được kiểm tra ở máy chủ.</p></details><details><summary>Khi nào số dư được cộng?</summary><p>Sau khi ApiPay gửi webhook có chữ ký hợp lệ và máy chủ đối chiếu đúng mã giao dịch, số tiền và tài khoản nhận.</p></details><details><summary>Tôi có thể tải sản phẩm chưa mua không?</summary><p>Không. Máy chủ chỉ trả link tải khi tài khoản đã có đơn mua tương ứng.</p></details></div></section>
-<footer class="md-footer"><div><b>MINHDUC SHOP</b><p>Premium digital products · Secure wallet · Customer dashboard</p></div><nav><a href="index.html">Cửa hàng</a><a href="guide.html">Hướng dẫn</a><a href="account.html">Tài khoản</a><a href="wallet.html">Ví & nạp tiền</a><a href="app.html">Ứng dụng</a></nav><small>© <span id="mdYear"></span> MINHDUC SHOP. All rights reserved.</small></footer>
 
 <button class="scroll-top" id="scrollTopBtn" aria-label="Lên đầu trang">↑</button>
 
@@ -741,9 +732,6 @@ const API_SERVER = {
 let allProducts = [];
 let currentCategory = 'all';
 let currentSearchFilter = 'all';
-let currentSort = 'featured';
-let currentPage = 1;
-const PAGE_SIZE = 8;
 
 function escapeHtml(str){
     const d = document.createElement('div');
@@ -770,10 +758,11 @@ function renderProducts(){
         filtered = filtered.filter(p => {
             const cat = String(p.category || '').toLowerCase();
             if (currentCategory === 'regedit') return cat === 'regedit';
-            if (currentCategory === 'nhetam' || currentCategory === 'gonex') return cat === currentCategory;
-            if (currentCategory === 'app-iphone') return cat === 'app' && (String(p.name||'').toLowerCase().includes('iphone') || String(p.desc||'').toLowerCase().includes('iphone'));
-            if (currentCategory === 'app-android') return cat === 'app' && (String(p.name||'').toLowerCase().includes('android') || String(p.desc||'').toLowerCase().includes('android'));
-            if (currentCategory === 'other') return !['regedit','nhetam','gonex','app'].includes(cat);
+            if (currentCategory === 'app-iphone') {
+                // Lọc APP IPHONE dựa trên tên hoặc mô tả chứa "IPHONE" và category là app
+                return cat === 'app' && (String(p.name||'').toLowerCase().includes('iphone') || String(p.desc||'').toLowerCase().includes('iphone'));
+            }
+            if (currentCategory === 'other') return cat !== 'regedit' && cat !== 'app';
             return true;
         });
     }
@@ -790,24 +779,13 @@ function renderProducts(){
         });
     }
 
-    if (currentSort === 'price-asc') filtered = [...filtered].sort((a,b)=>Number(a.price)-Number(b.price));
-    if (currentSort === 'price-desc') filtered = [...filtered].sort((a,b)=>Number(b.price)-Number(a.price));
-    if (currentSort === 'newest') filtered = [...filtered].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-
-    const totalFiltered = filtered.length;
-    const pageCount = Math.max(1, Math.ceil(totalFiltered / PAGE_SIZE));
-    currentPage = Math.min(currentPage, pageCount);
-    const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-
     const countEl = document.getElementById('productCount');
     if (searchTerm) {
-        countEl.innerHTML = `Tìm thấy <strong>${totalFiltered}</strong> sản phẩm khớp với "${escapeHtml(searchTerm)}"`;
+        countEl.innerHTML = `Tìm thấy <strong>${filtered.length}</strong> sản phẩm khớp với "${escapeHtml(searchTerm)}"`;
     } else {
-        countEl.innerHTML = `<strong>${totalFiltered}</strong> sản phẩm`;
+        countEl.innerHTML = `<strong>${filtered.length}</strong> sản phẩm`;
     }
 
-    const pagination = document.getElementById('productPagination');
-    pagination.innerHTML = pageCount > 1 ? Array.from({length:pageCount},(_,i)=>`<button type="button" data-page="${i+1}" class="${currentPage===i+1?'active':''}" aria-label="Trang ${i+1}">${i+1}</button>`).join('') : '';
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="empty-state">
@@ -829,7 +807,6 @@ function renderProducts(){
         if (catRaw === 'regedit') catLabel = 'REGEDIT';
         if (catRaw === 'nhetam') catLabel = 'NHẸ TÂM';
         if (catRaw === 'app') catLabel = 'APP';
-        if (catRaw === 'gonex') catLabel = 'GONEX';
 
         return `
             <article class="product-card" style="animation-delay:${Math.min(i*50,400)}ms"
@@ -846,18 +823,13 @@ function renderProducts(){
                 </div>
                 <h3 class="card-title">${name}</h3>
                 <p class="card-desc">${desc}</p>
-                <div class="md-card-meta"><span class="product-price">${Number(p.price || 0).toLocaleString('vi-VN')}đ</span><small>↓ ${Number(p.downloads||0).toLocaleString('vi-VN')} lượt tải</small></div>
-                <div class="md-card-actions"><a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()"><span>Xem chi tiết</span><span class="arrow">→</span></a><a href="detail.html?id=${id}&buy=1#buyButton" class="btn-buy-small" onclick="event.stopPropagation()">Mua ngay</a></div>
+                <div class="product-price">${Number(p.price || 0).toLocaleString('vi-VN')}đ</div>
+                <a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()">
+                    <span>Xem sản phẩm</span>
+                    <span class="arrow">→</span>
+                </a>
             </article>`;
     }).join('');
-}
-
-function renderCuratedProducts(){
-    const card = p => `<a class="md-curated-card" href="detail.html?id=${encodeURIComponent(p.id)}"><img src="${escapeHtml(p.image||'')}" alt="${escapeHtml(p.name)}" loading="lazy"><span><b>${escapeHtml(p.name)}</b><small>${Number(p.price||0).toLocaleString('vi-VN')}đ · ${Number(p.sales||0).toLocaleString('vi-VN')} lượt mua</small></span><i>↗</i></a>`;
-    const best = [...allProducts].sort((a,b)=>Number(b.sales||0)-Number(a.sales||0)).slice(0,3);
-    const newest = [...allProducts].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,3);
-    document.getElementById('bestSellerGrid').innerHTML = best.length ? best.map(card).join('') : '<p class="md-curated-loading">Chưa có dữ liệu sản phẩm.</p>';
-    document.getElementById('newProductGrid').innerHTML = newest.length ? newest.map(card).join('') : '<p class="md-curated-loading">Chưa có dữ liệu sản phẩm.</p>';
 }
 
 function updateCategoryCounts(){
@@ -865,11 +837,11 @@ function updateCategoryCounts(){
     const counts = {
         all: all.length,
         regedit: all.filter(p => String(p.category||'').toLowerCase()==='regedit').length,
-        nhetam: all.filter(p => String(p.category||'').toLowerCase()==='nhetam').length,
-        gonex: all.filter(p => String(p.category||'').toLowerCase()==='gonex').length,
-        'app-iphone': all.filter(p => String(p.category||'').toLowerCase()==='app' && String(p.name||'').toLowerCase().includes('iphone')).length,
-        'app-android': all.filter(p => String(p.category||'').toLowerCase()==='app' && String(p.name||'').toLowerCase().includes('android')).length,
-        other: all.filter(p => !['regedit','nhetam','gonex','app'].includes(String(p.category||'').toLowerCase())).length,
+        'app-iphone': all.filter(p => String(p.category||'').toLowerCase()==='app' && (String(p.name||'').toLowerCase().includes('iphone') || String(p.desc||'').toLowerCase().includes('iphone'))).length,
+        other: all.filter(p => {
+            const c = String(p.category||'').toLowerCase();
+            return c !== 'regedit' && c !== 'app';
+        }).length,
     };
     document.querySelectorAll('.cat-count').forEach(el => {
         const k = el.dataset.count;
@@ -880,7 +852,6 @@ function updateCategoryCounts(){
 function resetFilters(){
     currentCategory = 'all';
     currentSearchFilter = 'all';
-    currentPage = 1;
     document.getElementById('searchInput').value = '';
     document.getElementById('clearBtn').classList.remove('visible');
     document.querySelectorAll('.category').forEach(b => b.classList.toggle('active', b.dataset.category==='all'));
@@ -890,13 +861,11 @@ function resetFilters(){
 
 /* ============= EVENTS ============= */
 document.getElementById('searchInput').addEventListener('input', function(){
-    currentPage = 1;
     document.getElementById('clearBtn').classList.toggle('visible', this.value.length>0);
     renderProducts();
 });
 document.getElementById('clearBtn').addEventListener('click', function(){
     const i = document.getElementById('searchInput');
-    currentPage = 1;
     i.value=''; this.classList.remove('visible'); i.focus(); renderProducts();
 });
 document.querySelectorAll('.filter-chip').forEach(chip => {
@@ -915,9 +884,6 @@ document.querySelectorAll('.category').forEach(btn => {
         renderProducts();
     });
 });
-document.getElementById('sortProducts')?.addEventListener('change', function(){ currentSort=this.value; currentPage=1; renderProducts(); });
-document.getElementById('productPagination')?.addEventListener('click',e=>{const page=Number(e.target.dataset.page);if(!page)return;currentPage=page;renderProducts();document.getElementById('storeProducts').scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('mdYear')?.replaceChildren(String(new Date().getFullYear()));
 document.getElementById('refreshBtn').addEventListener('click', function(){
     this.style.transform = 'rotate(360deg)';
     setTimeout(()=>this.style.transform='',400);
@@ -958,9 +924,6 @@ async function loadProducts(silent=false){
     if (!silent) grid.innerHTML = skeletonHTML(6);
     try {
         allProducts = await API_SERVER.getStoreProducts();
-        document.getElementById('liveProductCount').textContent = allProducts.length.toLocaleString('vi-VN');
-        document.getElementById('liveDownloadCount').textContent = allProducts.reduce((sum,p)=>sum+Number(p.downloads||0),0).toLocaleString('vi-VN');
-        renderCuratedProducts();
         updateCategoryCounts();
         renderProducts();
     } catch (error) {

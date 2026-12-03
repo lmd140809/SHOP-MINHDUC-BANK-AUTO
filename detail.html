@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#07080c">
 <title>Chi Tiết File - SHOP MINHDUC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -306,24 +306,14 @@ body {
 body.md-menu-open{overflow:hidden}
 @media(min-width:760px){.md-menu-btn{top:20px;right:22px}.md-menu-drawer{top:20px;right:20px;bottom:20px}}
 
-
-/* Simple 3-step purchase confirmation */
-.purchase-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,15,.78);backdrop-filter:blur(10px)}
-.purchase-modal.open{display:flex}.purchase-dialog{width:min(460px,100%);padding:24px;border:1px solid rgba(96,165,250,.25);border-radius:24px;background:linear-gradient(155deg,#172235,#0b111d);box-shadow:0 28px 90px #000b}
-.purchase-dialog h2{font-size:22px;margin:0 0 8px}.purchase-dialog p{color:#aab7cb;font-size:13px;line-height:1.6}.purchase-line{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:14px}.purchase-line strong{color:#f5f8ff;text-align:right}.purchase-line.total strong{color:#60a5fa;font-size:19px}.purchase-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.purchase-actions button,.purchase-actions a{min-height:48px;border:0;border-radius:13px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;cursor:pointer}.purchase-confirm{background:linear-gradient(135deg,#2563eb,#0891b2);color:white}.purchase-cancel{background:#273449;color:#e5edf9}.purchase-confirm:disabled{opacity:.55}.purchase-feedback{margin-top:14px;padding:12px;border-radius:12px;background:#ffffff08;color:#cbd5e1;font-size:13px;line-height:1.5}.purchase-feedback.error{color:#fca5a5;background:#7f1d1d22}.purchase-feedback.success{color:#6ee7b7;background:#064e3b33}
-@media(max-width:480px){.purchase-dialog{padding:20px}.purchase-actions{grid-template-columns:1fr}.purchase-actions .purchase-cancel{order:2}}
 </style>
-<link rel="stylesheet" href="assets/css/premium.css">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<meta property="og:type" content="website"><meta property="og:site_name" content="MINHDUC SHOP">
-<meta name="description" content="Xem thông tin, giá bán, lượt tải và hướng dẫn mua sản phẩm số tại MINHDUC SHOP.">
 </head>
 <body>
 <button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="md-menu-shade" id="mdMenuShade"></div>
 <aside class="md-menu-drawer" id="mdMenuDrawer" aria-label="Menu MINHDUC">
 <div class="md-menu-head"><div class="md-menu-logo">LMD</div><div class="md-menu-brand">MINHDUC STORE<small>PREMIUM DIGITAL SHOP</small></div><button class="md-menu-close" id="mdMenuClose" aria-label="Đóng">×</button></div>
-<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="guide.html"><span>ⓘ</span>Hướng dẫn mua hàng</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
+<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
 <div class="md-menu-foot">SECURE · FAST · PREMIUM</div></aside>
 <script>
 (()=>{const t=document.getElementById('mdMenuTrigger'),d=document.getElementById('mdMenuDrawer'),s=document.getElementById('mdMenuShade'),c=document.getElementById('mdMenuClose');if(!t||!d||!s)return;const set=v=>{d.classList.toggle('open',v);s.classList.toggle('open',v);t.setAttribute('aria-expanded',String(v));document.body.classList.toggle('md-menu-open',v)};t.addEventListener('click',()=>set(!d.classList.contains('open')));c?.addEventListener('click',()=>set(false));s.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
@@ -349,19 +339,6 @@ body.md-menu-open{overflow:hidden}
     </div>
 </div>
 
-<div class="purchase-modal" id="purchaseModal" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
-  <div class="purchase-dialog">
-    <h2 id="purchaseTitle">Xác nhận mua hàng</h2>
-    <p>Kiểm tra thông tin trước khi thanh toán bằng số dư ví MINHDUC SHOP.</p>
-    <div class="purchase-line"><span>Sản phẩm</span><strong id="confirmProductName">—</strong></div>
-    <div class="purchase-line"><span>Giá bán</span><strong id="confirmProductPrice">—</strong></div>
-    <div class="purchase-line"><span>Số dư hiện tại</span><strong id="confirmBalance">Đang tải…</strong></div>
-    <div class="purchase-line total"><span>Số dư sau mua</span><strong id="confirmRemaining">—</strong></div>
-    <div class="purchase-feedback" id="purchaseFeedback" aria-live="polite">Đang kiểm tra số dư tài khoản…</div>
-    <div class="purchase-actions" id="purchaseActions"><button class="purchase-cancel" id="cancelPurchase" type="button">Hủy</button><button class="purchase-confirm" id="confirmPurchase" type="button" disabled>Xác nhận thanh toán</button></div>
-  </div>
-</div>
-
 <script>
 const token=()=>localStorage.getItem('md_wallet_token')||'';
 const money=n=>Number(n||0).toLocaleString('vi-VN')+'đ';
@@ -385,7 +362,6 @@ async function revealPurchasedLink(id){
     box.innerHTML=`<div class="features" style="margin-top:18px;border:1px solid rgba(16,185,129,.45)">
       <h4>✅ MUA HÀNG THÀNH CÔNG</h4>
       <p>Sản phẩm đã được thêm vào tài khoản của bạn.</p>
-      ${box.dataset.balance!==undefined?`<p><b>Số dư ví còn lại: ${money(box.dataset.balance)}</b></p>`:""}
       <a class="btn-buy" href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:linear-gradient(145deg,#10b981,#059669);color:#07130e">🔗 MỞ LINK TẢI SẢN PHẨM</a>
       <p style="font-size:12px;word-break:break-all;margin-top:12px">Link sản phẩm: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></p>
       <button type="button" class="btn-buy" id="copyProductLink" style="margin-top:10px">📋 SAO CHÉP LINK</button>
@@ -400,84 +376,24 @@ async function revealPurchasedLink(id){
     document.getElementById('retryProductLink').addEventListener('click',()=>revealPurchasedLink(id));
   }
 }
-let pendingProduct=null, currentWalletBalance=0;
-const purchaseModal=document.getElementById('purchaseModal');
-const closePurchaseModal=()=>purchaseModal?.classList.remove('open');
-function showPurchaseFeedback(message,type=''){
-  const el=document.getElementById('purchaseFeedback');el.textContent=message;el.className='purchase-feedback'+(type?' '+type:'');
-}
-async function openPurchaseConfirmation(product,button){
-  if(!token()){
-    const returnTo='detail.html?id='+encodeURIComponent(product.id)+'#buyButton';
-    location.href='account.html?return='+encodeURIComponent(returnTo);return;
-  }
-  pendingProduct={...product,button};
-  document.getElementById('purchaseActions').innerHTML='<button class="purchase-cancel" id="cancelPurchase" type="button">Hủy</button><button class="purchase-confirm" id="confirmPurchase" type="button" disabled>Xác nhận thanh toán</button>';
-  document.getElementById('cancelPurchase').onclick=closePurchaseModal;
-  document.getElementById('confirmPurchase').onclick=confirmPurchase;
-  purchaseModal.classList.add('open');
-  document.getElementById('confirmProductName').textContent=product.name;
-  document.getElementById('confirmProductPrice').textContent=money(product.price);
-  document.getElementById('confirmBalance').textContent='Đang tải…';
-  document.getElementById('confirmRemaining').textContent='—';
-  document.getElementById('confirmPurchase').disabled=true;
-  showPurchaseFeedback('Đang lấy số dư mới nhất từ máy chủ…');
+async function buyProduct(id,button){
+  if(!token()){alert('Bạn cần đăng nhập tài khoản trước khi mua sản phẩm.');location.href='account.html';return;}
+  button.disabled=true;button.textContent='ĐANG XỬ LÝ...';
   try{
-    const [wallet,ownedData]=await Promise.all([api('/wallet'),api('/products/me/purchases')]);
-    const alreadyOwned=(ownedData.purchases||[]).some(item=>String(item.product_id)===String(product.id));
-    currentWalletBalance=Number(wallet.balance||0);
-    const remaining=currentWalletBalance-Number(product.price||0);
-    document.getElementById('confirmBalance').textContent=money(currentWalletBalance);
-    document.getElementById('confirmRemaining').textContent=money(Math.max(0,remaining));
-    if(alreadyOwned){
-      showPurchaseFeedback('Bạn đã sở hữu sản phẩm này. Có thể tải ngay hoặc tải lại trong Tài khoản.','success');
-      document.getElementById('purchaseActions').innerHTML='<button class="purchase-cancel" id="cancelPurchase" type="button">Đóng</button><button class="purchase-confirm" id="downloadOwned" type="button">Tải sản phẩm</button>';
-      document.getElementById('cancelPurchase').onclick=closePurchaseModal;
-      document.getElementById('downloadOwned').onclick=async()=>{closePurchaseModal();await revealPurchasedLink(product.id);};
-      return;
-    }
-    if(remaining<0){
-      showPurchaseFeedback('Số dư không đủ. Hãy nạp thêm tiền rồi quay lại xác nhận mua sản phẩm.','error');
-      document.getElementById('purchaseActions').innerHTML='<a class="purchase-confirm" href="wallet.html?return='+encodeURIComponent('detail.html?id='+product.id+'#buyButton')+'">Nạp tiền ngay</a><button class="purchase-cancel" id="cancelPurchase" type="button">Hủy</button>';
-      document.getElementById('cancelPurchase').onclick=closePurchaseModal;
-      return;
-    }
-    showPurchaseFeedback('Số dư đủ. Nhấn “Xác nhận thanh toán” để hoàn tất đơn hàng.','success');
-    document.getElementById('confirmPurchase').disabled=false;
-  }catch(error){
-    showPurchaseFeedback(error.message.includes('đăng nhập')?'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.':error.message,'error');
-    document.getElementById('purchaseActions').innerHTML='<a class="purchase-confirm" href="account.html?return='+encodeURIComponent('detail.html?id='+product.id+'#buyButton')+'">Đăng nhập lại</a><button class="purchase-cancel" id="cancelPurchase" type="button">Hủy</button>';
-    document.getElementById('cancelPurchase').onclick=closePurchaseModal;
-  }
-}
-async function confirmPurchase(){
-  if(!pendingProduct)return;
-  const {id,button,price}=pendingProduct;
-  const confirm=document.getElementById('confirmPurchase');confirm.disabled=true;confirm.textContent='ĐANG THANH TOÁN…';
-  try{
-    // The server re-checks ownership and balance and performs the debit + purchase in one DB transaction.
     const result=await api('/products/'+encodeURIComponent(id)+'/buy',{method:'POST',body:'{}'});
     if(result.success||result.alreadyOwned){
-      closePurchaseModal();
-      if(result.balance!==undefined){document.getElementById('purchaseResult').dataset.balance=String(result.balance);}
-      button.textContent='ĐÃ SỞ HỮU SẢN PHẨM';button.disabled=true;
+      button.textContent='ĐÃ SỞ HỮU SẢN PHẨM';
+      button.disabled=true;
       await revealPurchasedLink(id);
       return;
     }
     throw new Error(result.message||'Không thể hoàn tất mua hàng.');
   }catch(error){
-    showPurchaseFeedback(error.message,'error');
-    if(/đăng nhập|phiên/i.test(error.message))location.href='account.html?return='+encodeURIComponent('detail.html?id='+id+'#buyButton');
-    if(/không đủ/i.test(error.message)){
-      document.getElementById('purchaseActions').innerHTML='<a class="purchase-confirm" href="wallet.html?return='+encodeURIComponent('detail.html?id='+id+'#buyButton')+'">Nạp tiền ngay</a><button class="purchase-cancel" id="cancelPurchase" type="button">Hủy</button>';
-      document.getElementById('cancelPurchase').onclick=closePurchaseModal;
-    }else{confirm.disabled=false;confirm.textContent='Thử lại';}
+    alert(error.message);
+    if(error.message.includes('đăng nhập'))location.href='account.html';
+    button.disabled=false;button.textContent='🛒 MUA NGAY';
   }
 }
-
-purchaseModal?.addEventListener('click',e=>{if(e.target===purchaseModal)closePurchaseModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePurchaseModal();});
-
 async function initDetail(){
   const box=document.getElementById('detailBox');
   const id=new URLSearchParams(location.search).get('id');
@@ -511,9 +427,7 @@ async function initDetail(){
         <a href="account.html" class="btn-buy" style="margin-top:12px;background:linear-gradient(145deg,#232833,#0d0f15);color:#fff;box-shadow:none">👤 TÀI KHOẢN / ĐƠN HÀNG</a>
       </div>`;
     const button=document.getElementById('buyButton');
-    button.addEventListener('click',()=>openPurchaseConfirmation({id:String(p.id),name:p.name,price:Number(p.price||0)},button));
-    if(location.hash==='#buyButton') setTimeout(()=>button.scrollIntoView({behavior:'smooth',block:'center'}),120);
-    if(new URLSearchParams(location.search).get('buy')==='1') setTimeout(()=>openPurchaseConfirmation({id:String(p.id),name:p.name,price:Number(p.price||0)},button),180);
+    button.addEventListener('click',()=>buyProduct(String(p.id),button));
   }catch(error){box.innerHTML=notFoundHTML(error.message||'Không tải được sản phẩm');}
 }
 const topNav=document.getElementById('topNav');

@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#07080c">
 <title>APP — SHOP MINHDUC</title>
 <meta name="description" content="Khám phá ứng dụng Android và iPhone tại MINHDUC STORE. Giá bán rõ ràng, mua hàng và nhận link sau thanh toán.">
@@ -347,8 +347,6 @@ body.drawer-open{overflow:hidden}
 @media(max-width:390px){.app-feature-chips span{font-size:9px;padding:6px 8px}.product-grid{gap:12px}}
 
 </style>
-<link rel="stylesheet" href="assets/css/premium.css">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 
 <body>
@@ -372,6 +370,12 @@ body.drawer-open{overflow:hidden}
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
 </div>
+
+<script>
+const API_SERVER = {
+    getAll: () => JSON.parse(localStorage.getItem('PRODUCTS_DATA') || '[]')
+};
+</script>
 
 <div class="page-heading">
     <div>
@@ -397,7 +401,6 @@ body.drawer-open{overflow:hidden}
         <div class="header-actions">
             <button class="icon-btn menu-trigger" id="menuTrigger" type="button" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             <button class="icon-btn" id="refreshBtn" title="Làm mới" aria-label="Làm mới">↻</button>
-            <a class="md-account-link" href="account.html">Tài khoản <span>↗</span></a>
         </div>
     </div>
 
@@ -509,8 +512,8 @@ function renderAppProducts(){
                 </div>
                 <h3 class="card-title">${name}</h3>
                 <p class="card-desc">${desc}</p>
-                <div class="md-card-meta"><span class="product-price">${Number(p.price||0).toLocaleString("vi-VN")}đ</span><small>↓ ${Number(p.downloads||0).toLocaleString("vi-VN")} lượt tải</small></div>
-                <a href="detail.html?id=${id}#buyButton" class="btn-view" onclick="event.stopPropagation()">
+                <div class="product-price">${Number(p.price||0).toLocaleString("vi-VN")}đ</div>
+                <a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()">
                     <span>Xem sản phẩm</span><span class="arrow">→</span>
                 </a>
             </article>`;
