@@ -38,6 +38,14 @@ body.md-menu-open{overflow:hidden}
 @media(min-width:760px){.md-menu-btn{top:20px;right:22px}.md-menu-drawer{top:20px;right:20px;bottom:20px}}
 
 </style>
+
+<style id="mdAccountStyles">
+.md-account-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px 4px 5px;border:1px solid rgba(234,179,8,.28);border-radius:999px;background:rgba(255,255,255,.045);color:inherit;text-decoration:none;font:700 12px/1.2 system-ui,-apple-system,sans-serif;white-space:nowrap;max-width:190px;transition:.2s ease}
+.md-account-chip:hover{border-color:#eab308;background:rgba(234,179,8,.09);transform:translateY(-1px)}
+.md-account-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f5c542,#b77905);color:#17130a;font-size:12px;font-weight:900;box-shadow:0 2px 10px rgba(234,179,8,.22);overflow:hidden}
+.md-account-caption{overflow:hidden;text-overflow:ellipsis;max-width:125px}
+@media(max-width:420px){.md-account-chip{gap:5px;padding-right:7px;min-height:38px}.md-account-caption{max-width:68px;font-size:10px}.md-account-avatar{width:28px;height:28px;flex-basis:28px}}
+</style>
 </head>
 <body>
 <button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -49,7 +57,10 @@ body.md-menu-open{overflow:hidden}
 <script>
 (()=>{const t=document.getElementById('mdMenuTrigger'),d=document.getElementById('mdMenuDrawer'),s=document.getElementById('mdMenuShade'),c=document.getElementById('mdMenuClose');if(!t||!d||!s)return;const set=v=>{d.classList.toggle('open',v);s.classList.toggle('open',v);t.setAttribute('aria-expanded',String(v));document.body.classList.toggle('md-menu-open',v)};t.addEventListener('click',()=>set(!d.classList.contains('open')));c?.addEventListener('click',()=>set(false));s.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
 </script><main>
-<div class="top"><div class="brand">MINHDUC BANK AUTO</div><a href="index.html">← Về cửa hàng</a></div>
+<div class="top"><div class="brand">MINHDUC BANK AUTO</div><a href="index.html">← Về cửa hàng</a><a class="md-account-chip" id="mdAccountChip" href="account.html" aria-label="Tài khoản">
+  <span class="md-account-avatar" id="mdAccountAvatar">👤</span>
+  <span class="md-account-caption" id="mdAccountCaption">Đăng nhập</span>
+</a></div>
 <h1>Ví & Nạp tiền</h1><div class="muted">Nạp tiền qua chuyển khoản MB Bank tự động</div>
 
 <section class="panel" id="authPanel">
@@ -82,13 +93,15 @@ body.md-menu-open{overflow:hidden}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let token=localStorage.getItem("md_wallet_token")||"";
+const TOKEN_KEY="md_wallet_token";
+let token="";
+try{token=localStorage.getItem(TOKEN_KEY)||"";}catch(e){console.warn("localStorage unavailable",e);}
 let currentDeposit=null;
 const money=n=>Number(n||0).toLocaleString("vi-VN")+" ₫";
 async function api(path,options={}){
   const r=await fetch("/api"+path,{...options,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(options.headers||{})}});
   const d=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(d.error||"Có lỗi xảy ra");
+  if(!r.ok){const e=new Error(d.error||"Có lỗi xảy ra");e.status=r.status;throw e;}
   return d;
 }
 function showLoggedIn(on){$("authPanel").classList.toggle("hidden",on);$("walletPanel").classList.toggle("hidden",!on);$("historyPanel").classList.toggle("hidden",!on);}
@@ -97,12 +110,15 @@ async function auth(kind){
   try{
     const d=await api("/auth/"+kind,{method:"POST",body:JSON.stringify({email:$("email").value,password:$("password").value})});
     if(kind==="register"){$("authMsg").textContent="Đăng ký thành công. Hãy đăng nhập.";return;}
-    token=d.token;localStorage.setItem("md_wallet_token",token);showLoggedIn(true);await loadWallet();
+    if(!d.token)throw new Error("Máy chủ không trả về mã đăng nhập.");
+    token=d.token;
+    try{localStorage.setItem(TOKEN_KEY,token);}catch(e){$("authMsg").textContent="Trình duyệt không cho phép lưu phiên. Hãy bật dữ liệu trang web/cookie.";}
+    showLoggedIn(true);await loadWallet();
   }catch(e){$("authMsg").textContent=e.message;}
 }
 async function loadWallet(){
   const d=await api("/wallet");
-  $("balance").textContent=money(d.balance);$("userEmail").textContent="Đã đăng nhập";
+  $("balance").textContent=money(d.balance);$("userEmail").textContent="Tài khoản: "+(d.email||"Đã đăng nhập");
   $("history").innerHTML=d.deposits.length?d.deposits.map(x=>`<div class="history"><div><b>${money(x.amount)}</b><div class="muted small">${new Date(x.created_at).toLocaleString("vi-VN")}</div></div><span class="pill ${x.status==="PAID"?"paid":""}">${x.status==="PAID"?"Đã thanh toán":x.status==="PENDING"?"Đang chờ":x.status}</span></div>`).join(""):"<p class='muted'>Chưa có giao dịch.</p>";
 }
 async function createDeposit(){
@@ -130,6 +146,33 @@ async function checkDeposit(){
 }
 $("loginBtn").onclick=()=>auth("login");$("registerBtn").onclick=()=>auth("register");
 $("createBtn").onclick=createDeposit;$("refreshBtn").onclick=checkDeposit;
-$("logoutBtn").onclick=()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);$("paymentPanel").classList.add("hidden");};
-if(token){showLoggedIn(true);loadWallet().catch(()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);});}
-</script></body></html>
+$("logoutBtn").onclick=()=>{token="";try{localStorage.removeItem(TOKEN_KEY);}catch(e){}showLoggedIn(false);$("paymentPanel").classList.add("hidden");};
+if(token){showLoggedIn(true);loadWallet().catch(e=>{if(e.status===401){token="";try{localStorage.removeItem(TOKEN_KEY);}catch(err){}showLoggedIn(false);$("authMsg").textContent="Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.";}else{$("walletMsg").textContent="Không tải được ví do lỗi kết nối. Phiên đăng nhập vẫn được giữ, hãy thử tải lại trang.";}});}
+</script>
+<script id="mdAccountSession">
+(()=> {
+  const chip=document.getElementById('mdAccountChip');
+  const avatar=document.getElementById('mdAccountAvatar');
+  const caption=document.getElementById('mdAccountCaption');
+  if(!chip||!avatar||!caption)return;
+  const key='md_wallet_token';
+  let token='';
+  try{token=localStorage.getItem(key)||'';}catch(_){}
+  const showGuest=()=>{avatar.textContent='👤';caption.textContent='Đăng nhập';chip.href='account.html';chip.title='Đăng nhập hoặc tạo tài khoản';};
+  const showUser=email=>{
+    const clean=String(email||'Tài khoản').trim();
+    const initials=clean.includes('@')?clean.split('@')[0].split(/[._-]/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase():clean.slice(0,2).toUpperCase();
+    avatar.textContent=initials||'MD';
+    caption.textContent=clean;
+    chip.href='account.html';
+    chip.title='Đã đăng nhập: '+clean+' · Mở tài khoản';
+    chip.setAttribute('aria-label','Tài khoản '+clean);
+  };
+  if(!token){showGuest();return;}
+  fetch('/api/wallet',{headers:{Authorization:'Bearer '+token},cache:'no-store'})
+    .then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'Lỗi tải tài khoản');e.status=r.status;throw e;}return d;})
+    .then(d=>showUser(d.email))
+    .catch(e=>{if(e.status===401){try{localStorage.removeItem(key);}catch(_){}showGuest();}else{showUser('Tài khoản');}});
+})();
+</script>
+</body></html>

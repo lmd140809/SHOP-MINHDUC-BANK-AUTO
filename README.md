@@ -89,3 +89,21 @@ The server now runs the idempotent `database/schema.sql` migration and synchroni
 - Webhook chỉ cộng tiền cho đơn nạp đang ở trạng thái `PENDING`; không tự khôi phục đơn `FAILED` hoặc `EXPIRED`.
 
 Cần chạy thử trên môi trường staging với PostgreSQL và cấu hình ApiPay thật trước khi triển khai production.
+
+
+## Bản vá tài khoản & ví (03/12/2026)
+- Trang `account.html` xác nhận đăng nhập bằng API ví trước, sau đó hiển thị hồ sơ; lỗi tải lịch sử mua hàng không còn khiến biểu mẫu đăng nhập xuất hiện lại.
+- Chỉ xóa JWT khi API trả HTTP 401 (phiên hết hạn/không hợp lệ); lỗi mạng hoặc lỗi máy chủ tạm thời giữ nguyên phiên.
+- Trang `wallet.html` cũng giữ phiên khi lỗi mạng và hiển thị email tài khoản từ API.
+- API `GET /api/wallet` trả thêm `email` và đặt `Cache-Control: no-store`.
+- Kiểm tra cú pháp Node.js cho toàn bộ file `.js` và các script nội tuyến trong HTML: không có lỗi cú pháp.
+
+Lưu ý: kiểm tra cú pháp không thay thế kiểm thử tích hợp. Cần xác nhận `DATABASE_URL`, `JWT_SECRET`, cấu hình ApiPay và domain triển khai trên hosting; sau deploy hãy thử đăng ký, đăng nhập, tải lại trang, chuyển giữa `account.html` và `wallet.html`, mua sản phẩm và nạp tiền bằng giao dịch kiểm thử.
+
+
+## Nâng cấp giao diện tài khoản & kiểm soát mua hàng (03/12/2026)
+- Thêm avatar tròn nhỏ ở góc trên trên các trang cửa hàng, APP, chi tiết sản phẩm, tài khoản và ví. Avatar hiển thị chữ viết tắt từ email khi phiên đăng nhập hợp lệ; khách chưa đăng nhập thấy biểu tượng tài khoản.
+- Nhấn avatar mở trang tài khoản.
+- Trang chi tiết giữ người dùng ở luồng mua hàng: khách chưa đăng nhập được chuyển đến trang đăng nhập kèm ID sản phẩm; sau khi đăng nhập thành công sẽ quay lại đúng trang sản phẩm.
+- API mua sản phẩm tiếp tục bắt buộc `requireAuth` ở phía máy chủ. Không thể bỏ qua yêu cầu đăng nhập chỉ bằng cách gọi API trực tiếp.
+- Đã kiểm tra cú pháp JavaScript backend và script nội tuyến trong các trang HTML: không phát hiện lỗi cú pháp.
