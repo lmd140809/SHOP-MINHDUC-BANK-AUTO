@@ -100,4 +100,49 @@ export const catalog = [
     "fileUrl": "https://www.mediafire.com/file/rw4fkd9pgyc12hf/ADMIN_MINHDUC_1.0.0_1795756819.ipa/file",
     "price": 30000
   }
+,
+  {
+    "id": "11",
+    "name": "AIMLOCK IPHONE",
+    "description": "BỘ FILE AIMLOCK DÀNH CHO IPHONE",
+    "image_url": "/assets/products/aimlock-iphone.png",
+    "downloads": 0,
+    "category": "aimlock",
+    "fileUrl": "https://www.mediafire.com/file/i0m523vza2f1l87/Aimlock+IPHONE.mobileconfig/file",
+    "price": 99000,
+    "active": true
+  },
+  {
+    "id": "12",
+    "name": "AIMLOCK ANDROID",
+    "description": "BỘ FILE AIMLOCK DÀNH CHO ANDROID",
+    "image_url": "/assets/products/aimlock-android.png",
+    "downloads": 0,
+    "category": "aimlock",
+    "fileUrl": "https://www.mediafire.com/file/zngeqlrh0pi099q/AimLock+ANDROID.zip/file",
+    "price": 99000,
+    "active": true
+  },
+  {
+    "id": "13",
+    "name": "AIMLOCK IPHONE SUPER",
+    "description": "BỘ FILE AIMLOCK SUPER DÀNH CHO IPHONE",
+    "image_url": "/assets/products/aimlock-iphone-super.png",
+    "downloads": 0,
+    "category": "aimlock",
+    "fileUrl": "https://www.mediafire.com/file/yz6d7izr6arez2e/AimLock+IPHONE+SUPER.3105/file",
+    "price": 200000,
+    "active": true
+  },
+  {
+    "id": "14",
+    "name": "AIMLOCK ANDROID SUPER",
+    "description": "BỘ FILE AIMLOCK SUPER DÀNH CHO ANDROID",
+    "image_url": "/assets/products/aimlock-android-super.png",
+    "downloads": 0,
+    "category": "aimlock",
+    "fileUrl": "https://www.mediafire.com/file/e8dr08zcyj8m5gw/AimLock+ANDROID+SUPER.zip/file",
+    "price": 200000,
+    "active": true
+  }
 ];

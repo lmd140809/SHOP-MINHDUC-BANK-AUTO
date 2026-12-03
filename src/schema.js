@@ -9,9 +9,18 @@ export async function initializeDatabase() {
   for (const p of catalog) {
     await pool.query(
       `INSERT INTO products (id,name,description,price,category,image_url,file_url,active,downloads)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,TRUE,$8)
-       ON CONFLICT (id) DO NOTHING`,
-      [p.id,p.name,p.description,p.price,p.category,p.image_url,p.fileUrl,p.downloads||0]
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+       ON CONFLICT (id) DO UPDATE SET
+         name=EXCLUDED.name,
+         description=EXCLUDED.description,
+         price=EXCLUDED.price,
+         category=EXCLUDED.category,
+         image_url=EXCLUDED.image_url,
+         file_url=EXCLUDED.file_url,
+         active=EXCLUDED.active,
+         downloads=GREATEST(products.downloads, EXCLUDED.downloads)
+       WHERE products.id IN (11,12,13,14)`,
+      [p.id,p.name,p.description,p.price,p.category,p.image_url,p.fileUrl,p.active !== false,p.downloads||0]
     );
   }
 
