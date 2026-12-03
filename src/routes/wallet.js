@@ -10,13 +10,13 @@ router.use(requireAuth);
 router.get("/", async (req, res, next) => {
   try {
     const userId = Number(req.user.sub);
-    const user = await pool.query("SELECT balance FROM users WHERE id=$1", [userId]);
+    const user = await pool.query("SELECT balance,email FROM users WHERE id=$1", [userId]);
     if (!user.rowCount) return res.status(404).json({ error: "Không tìm thấy tài khoản" });
     const deposits = await pool.query(
       `SELECT id,amount,content,status,created_at,paid_at
        FROM deposits WHERE user_id=$1 ORDER BY created_at DESC LIMIT 30`, [userId]
     );
-    res.json({ balance: user.rows[0].balance, deposits: deposits.rows });
+    res.json({ balance: user.rows[0].balance, email: user.rows[0].email, deposits: deposits.rows });
   } catch (err) { next(err); }
 });
 
