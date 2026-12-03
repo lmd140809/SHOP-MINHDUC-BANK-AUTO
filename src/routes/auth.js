@@ -15,7 +15,7 @@ router.post("/register", async (req, res, next) => {
   try {
     const email = String(req.body.email || "").trim().toLowerCase();
     const password = String(req.body.password || "");
-    if (!/^\S+@\S+\.\S+$/i.test(email))
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))
       return res.status(400).json({ error: "Email không hợp lệ" });
     if (password.length < 10 || password.length > 128)
       return res.status(400).json({ error: "Mật khẩu cần từ 10 đến 128 ký tự" });

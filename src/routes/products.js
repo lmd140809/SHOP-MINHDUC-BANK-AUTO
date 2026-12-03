@@ -5,7 +5,7 @@ const router = Router();
 
 router.get("/", async (_req,res,next) => {
   try {
-    const r = await pool.query("SELECT id,name,description,image_url,category,price,downloads,created_at,(SELECT COUNT(*) FROM purchases pu WHERE pu.product_id=products.id)::int AS sales FROM products WHERE active=TRUE AND price >= 1000 ORDER BY id");
+    const r = await pool.query("SELECT id,name,description,image_url,category,price,downloads FROM products WHERE active=TRUE AND price >= 1000 ORDER BY id");
     res.json({products:r.rows});
   } catch(e){next(e);}
 });
