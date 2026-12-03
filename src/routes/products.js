@@ -15,6 +15,9 @@ router.post("/:id/buy", requireAuth, async (req,res,next) => {
   try {
     await client.query("BEGIN");
     const userId=Number(req.user.sub), productId=String(req.params.id);
+    // Serialize purchase requests for the same account to prevent duplicate debits on rapid/double taps.
+    const wallet=await client.query("SELECT balance FROM users WHERE id=$1 FOR UPDATE",[userId]);
+    if(!wallet.rowCount){await client.query("ROLLBACK");return res.status(401).json({error:"Tài khoản không tồn tại"});}
     const p=await client.query("SELECT id,price FROM products WHERE id=$1 AND active=TRUE AND price >= 1000 FOR SHARE",[productId]);
     if(!p.rowCount){await client.query("ROLLBACK");return res.status(404).json({error:"Sản phẩm không tồn tại"});}
     const owned=await client.query("SELECT id FROM purchases WHERE user_id=$1 AND product_id=$2",[userId,productId]);

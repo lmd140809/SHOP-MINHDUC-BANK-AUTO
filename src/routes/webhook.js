@@ -93,19 +93,17 @@ router.post("/apipay", async (req, res) => {
 
     const deposit = found.rows[0];
 
+    // Do not credit a late payment notification for a FAILED or EXPIRED deposit.
+    if (deposit.status !== "PENDING") {
+      await client.query("ROLLBACK");
+      return res.status(200).json({ received: true, ignored: "deposit is not pending" });
+    }
+
     if (Number(deposit.amount) !== amount) {
       await client.query("ROLLBACK");
       return res.status(200).json({
         received: true,
         ignored: "amount mismatch"
-      });
-    }
-
-    if (deposit.status === "PAID") {
-      await client.query("ROLLBACK");
-      return res.status(200).json({
-        received: true,
-        duplicate: true
       });
     }
 
