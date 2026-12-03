@@ -11,6 +11,7 @@ import webhookRoutes from "./routes/webhook.js";
 import productRoutes from "./routes/products.js";
 import adminRoutes from "./routes/admin.js";
 import { initializeDatabase } from "./schema.js";
+import { pool } from "./db.js";
 
 const required = ["DATABASE_URL","JWT_SECRET","APIPAY_ACCESS_KEY","APIPAY_SECRET_KEY",
   "APIPAY_BANK_PUBLIC_ID","APIPAY_WEBHOOK_SECRET"];
@@ -36,6 +37,26 @@ app.use(express.json({ limit: "32kb" }));
 app.use("/api", rateLimit({ windowMs: 60_000, limit: 100, standardHeaders: true, legacyHeaders: false }));
 
 app.get("/health", (_req,res)=>res.json({ok:true,service:"MINHDUC SHOP API"}));
+
+// Host-aware SEO endpoints; PUBLIC_SITE_URL can pin the canonical production origin.
+function publicOrigin(req) {
+  return new URL(process.env.PUBLIC_SITE_URL || `${req.protocol}://${req.get("host")}`).origin;
+}
+app.get("/robots.txt", (req,res) => {
+  const origin = publicOrigin(req);
+  res.type("text/plain").send(`User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /webhooks/\nSitemap: ${origin}/sitemap.xml\n`);
+});
+app.get("/sitemap.xml", async (req,res,next) => {
+  try {
+    const origin = publicOrigin(req);
+    const fixed = ["/", "/app.html", "/account.html", "/wallet.html"];
+    const products = await pool.query("SELECT id,created_at FROM products WHERE active=TRUE AND price >= 1000 ORDER BY created_at DESC");
+    const urls = [...fixed.map(path => ({ loc: `${origin}${path}` })), ...products.rows.map(p => ({ loc: `${origin}/detail.html?id=${encodeURIComponent(p.id)}`, lastmod: p.created_at }))];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(item => `<url><loc>${item.loc.replace(/&/g,"&amp;")}</loc>${item.lastmod ? `<lastmod>${new Date(item.lastmod).toISOString()}</lastmod>` : ""}</url>`).join("")}</urlset>`;
+    res.type("application/xml").send(xml);
+  } catch(error) { next(error); }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/products", productRoutes);
@@ -43,7 +64,10 @@ app.use("/api/admin", adminRoutes);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
-app.use(express.static(projectRoot));
+// Keep server implementation and database schema out of the public static directory.
+app.use(["/src", "/database"], (_req, res) => res.sendStatus(404));
+app.get(["/schema.sql", "/docker-compose.yml", "/package.json", "/package-lock.json"], (_req, res) => res.sendStatus(404));
+app.use(express.static(projectRoot, { dotfiles: "deny", index: false }));
 app.get("/", (_req,res)=>res.sendFile(path.join(projectRoot,"index.html")));
 
 app.use((err,_req,res,_next)=>{
