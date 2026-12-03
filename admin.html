@@ -17,6 +17,13 @@ table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;
 input,textarea,select{width:100%;background:#0c111b;border:1px solid var(--line);color:#fff;border-radius:11px;padding:12px;margin:5px 0 12px;outline:none}input:focus,textarea:focus{border-color:var(--gold)}label{font-size:12px;color:var(--muted)}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgrid .wide{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:12px;border-radius:12px;margin:12px 0;background:#24202a;color:#fcd34d;font-size:13px}.hidden{display:none!important}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{align-items:start;flex-direction:column}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+
+/* MINHDUC PERSONAL BRAND PHOTO */
+.brand-logo,.md-menu-logo{overflow:hidden;isolation:isolate}
+.brand-logo::before,.brand-logo::after{display:none!important}
+.md-brand-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;border-radius:inherit}
+.md-menu-logo .md-brand-photo{width:100%;height:100%;object-fit:cover}
+
 </style></head><body>
 <header><div class="brand">MINHDUC STORE<small>ADMIN CONTROL CENTER</small></div><div class="actions"><a href="index.html"><button>Về cửa hàng</button></a><button id="logout">Đăng xuất</button></div></header>
 <main><div class="heading"><div><h1>Quản trị hệ thống</h1><div class="muted">Dữ liệu thực từ PostgreSQL · Quyền truy cập được kiểm tra ở máy chủ</div></div><span class="pill">SECURE ADMIN</span></div>

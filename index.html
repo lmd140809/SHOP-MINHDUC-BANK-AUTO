@@ -559,6 +559,138 @@ button,a,input{ -webkit-tap-highlight-color:transparent }
 input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0 0 0 3px rgba(234,179,8,.08)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* ============ MINHDUC HOMEPAGE REFINEMENT ============ */
+:root{
+  --md-gold:#f2c316;
+  --md-gold-soft:#ffe27a;
+}
+body{background:#080a0f;color:#f4f6fb}
+.ambient-bg{opacity:.42}
+.md-activity-bar{
+  width:min(1120px,calc(100% - 28px));min-height:34px;margin:8px auto 10px;
+  border-radius:12px;background:#11151d;border:1px solid rgba(242,195,22,.18);
+  box-shadow:none;color:#d9deea;font-size:11px;letter-spacing:.45px
+}
+.md-activity-live{font-size:8px}
+.sticky-top{
+  width:min(1120px,calc(100% - 28px));margin:0 auto;padding:0;
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+}
+.header-bar{
+  min-height:76px;padding:12px 14px;border-radius:20px;
+  background:linear-gradient(145deg,#171b25,#0e1119);
+  border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  gap:12px
+}
+.brand{min-width:0;flex:1;gap:11px}
+.brand-logo{width:46px;height:46px;border-radius:14px;color:var(--md-gold);font-size:13px;flex:0 0 46px}
+.brand-name{font-size:15px;white-space:nowrap;letter-spacing:-.35px}
+.brand-sub{font-size:9px;letter-spacing:1px;white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.md-account-chip{max-width:170px;min-width:0;padding:5px 9px 5px 5px;border-radius:999px;background:#202532;border:1px solid rgba(242,195,22,.24)}
+.md-account-caption{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.md-account-avatar{background:linear-gradient(145deg,#f8d84d,#dca900);color:#17130a}
+.icon-btn.menu-trigger{width:42px;height:42px;border-radius:13px;color:var(--md-gold);border-color:rgba(242,195,22,.28);background:#20232d}
+#refreshBtn{display:none}
+.md-store-hero{
+  width:min(1120px,calc(100% - 28px));margin:18px auto 30px;
+  padding:clamp(23px,4.5vw,44px);border-radius:24px;
+  background:radial-gradient(ellipse at 95% 0%,rgba(242,195,22,.12),transparent 36%),linear-gradient(145deg,#172235,#0d1421 75%);
+  border:1px solid rgba(242,195,22,.16);
+  box-shadow:0 18px 46px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.05)
+}
+.md-hero-kicker{font-size:10px;letter-spacing:1px;color:#c4cedd;margin-bottom:13px}
+.md-check{background:var(--md-gold);color:#17130a}
+.md-store-hero h1{font-size:clamp(29px,5vw,46px);line-height:1.12;letter-spacing:-1.4px;max-width:700px;margin-bottom:13px}
+.md-hero-description{font-size:14px;line-height:1.7;max-width:700px;margin-bottom:22px;color:#b6c0d0}
+.md-hero-actions{max-width:520px;gap:10px}
+.md-hero-btn{min-height:49px;border-radius:13px;font-size:13px}
+.md-hero-btn-primary{background:linear-gradient(135deg,#f6d33f,#e9ae00);color:#17130a;border:1px solid rgba(255,226,122,.5);box-shadow:0 8px 20px rgba(220,169,0,.16)}
+.md-hero-btn-secondary{background:#202a3a;color:#f1f4fa;border:1px solid rgba(255,255,255,.12)}
+.md-hero-divider{margin:22px 0 18px;background:rgba(255,255,255,.1)}
+.md-member-panel{display:grid;grid-template-columns:48px 1fr;column-gap:13px;align-items:center}
+.md-member-icon{grid-row:1 / span 3;width:46px;height:46px;border-radius:13px;background:#202c40;color:var(--md-gold);display:grid;place-items:center;font-size:20px}
+.md-member-eyebrow{font-size:9px;letter-spacing:1px;color:#aebbd0;margin:0 0 5px}
+.md-member-panel h2{font-size:19px;line-height:1.25;margin:0 0 5px}
+.md-member-panel p{font-size:12px;line-height:1.55;color:#aebbd0;margin:0}
+.md-member-login{grid-column:2;justify-self:start;margin-top:12px;min-height:39px;padding:0 16px;border-radius:11px;background:#f1c323;color:#17130a;font-size:11px}
+.product-section{width:min(1120px,100%);padding:0 14px 70px;margin:0 auto}
+.md-products-heading{margin:0 3px 15px}
+.md-products-heading h2{font-size:23px;letter-spacing:-.6px;color:#f6f7fb;margin:0 0 5px}
+.md-products-heading p{font-size:12px;color:#8e99aa;margin:0}
+.search-container{
+  margin:0 0 11px;border-radius:15px;background:#121722;
+  border:1px solid rgba(255,255,255,.09);box-shadow:none
+}
+.search-bar{padding:12px 14px}
+.search-icon{color:var(--md-gold);opacity:1}
+.search-bar input{font-size:13px;color:#f3f5f9}
+.search-bar input::placeholder{color:#7f8999}
+.search-filters{padding:0 12px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.search-filters>span{font-size:10px!important;color:#8f9bad!important}
+.filter-chip{border-radius:999px;background:#202633;color:#aeb8c8;padding:7px 12px;font-size:10px}
+.filter-chip.active{background:var(--md-gold);color:#17130a;box-shadow:0 4px 12px rgba(242,195,22,.18)}
+.category-list{
+  display:flex;gap:8px;overflow-x:auto;padding:1px 0 12px;margin:0 0 4px;
+  scrollbar-width:none
+}
+.category-list::-webkit-scrollbar{display:none}
+.category{
+  flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:999px;
+  background:#151b27;border:1px solid rgba(255,255,255,.1);color:#c0c8d5;
+  font-size:11px;font-weight:800;white-space:nowrap
+}
+.category.active{background:#f1c323;color:#17130a;border-color:#f1c323;box-shadow:0 5px 14px rgba(242,195,22,.16)}
+.category .cat-count{background:rgba(0,0,0,.12);color:inherit}
+.section-title{font-size:11px;color:#8994a5;margin:4px 2px 12px}
+.section-title strong{color:#f5f6fa}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product-card{background:linear-gradient(180deg,#171d29,#10151e);border:1px solid rgba(255,255,255,.09);border-radius:17px;padding:9px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.card-thumb-wrap{border-radius:12px;margin-bottom:11px}
+.card-title{font-size:13px;color:#f4f6fa;min-height:36px}
+.card-desc{font-size:10px;color:#9ba6b7}
+.product-price{font-size:16px;color:#f4ce35}
+.btn-view{background:linear-gradient(135deg,#f2cb32,#e4aa00);color:#17130a;border:0;border-radius:11px;box-shadow:none;min-height:40px;font-size:11px}
+.btn-view:hover{box-shadow:0 7px 18px rgba(242,195,22,.18);border:0}
+.empty-state{background:#151b27;border:1px solid rgba(255,255,255,.09)}
+.site-drawer{background:#111722;border-color:rgba(255,255,255,.1)}
+.drawer-link{background:#171f2c}
+body{padding-bottom:24px}
+@media(max-width:520px){
+  .md-activity-bar{width:calc(100% - 24px);margin-top:7px;min-height:31px}
+  .sticky-top{width:calc(100% - 24px)}
+  .header-bar{min-height:68px;padding:10px;border-radius:17px}
+  .brand-logo{width:41px;height:41px;flex-basis:41px}
+  .brand-name{font-size:13px}
+  .brand-sub{font-size:8px;letter-spacing:.7px}
+  .md-account-chip{max-width:112px}
+  .md-account-caption{max-width:65px;font-size:10px}
+  .md-account-avatar{width:29px;height:29px;flex-basis:29px}
+  .icon-btn.menu-trigger{width:39px;height:39px}
+  .md-store-hero{margin:14px auto 24px;padding:22px 19px;border-radius:21px}
+  .md-store-hero h1{font-size:30px;letter-spacing:-1.1px}
+  .md-hero-description{font-size:12px;line-height:1.65}
+  .md-hero-actions{grid-template-columns:1fr 1fr;gap:8px}
+  .md-hero-btn{min-height:45px;padding:0 8px;font-size:11px}
+  .md-member-panel h2{font-size:16px}
+  .md-member-panel p{font-size:11px}
+  .product-section{padding:0 12px 60px}
+  .md-products-heading h2{font-size:21px}
+  .search-filters{gap:5px}
+  .filter-chip{padding:7px 10px}
+  .product-grid{gap:9px}
+  .product-card{padding:8px;border-radius:14px}
+  .card-title{font-size:12px}
+  .product-price{font-size:14px}
+}
+@media(min-width:768px){
+  .product-section{padding-left:22px;padding-right:22px}
+  .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .md-store-hero{margin-top:24px}
+}
+
 </style>
 
 <style id="mdAccountStyles">
@@ -630,6 +762,13 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 }
 @media(max-width:360px){.md-activity-live{display:none}.md-hero-actions{grid-template-columns:1fr}.md-store-hero{padding:22px 17px}}
 
+
+/* MINHDUC PERSONAL BRAND PHOTO */
+.brand-logo,.md-menu-logo{overflow:hidden;isolation:isolate}
+.brand-logo::before,.brand-logo::after{display:none!important}
+.md-brand-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;border-radius:inherit}
+.md-menu-logo .md-brand-photo{width:100%;height:100%;object-fit:cover}
+
 </style>
 </head>
 
@@ -654,7 +793,7 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 <div class="sticky-top" id="stickyTop">
     <div class="header-bar">
         <div class="brand">
-            <div class="brand-logo">LMD</div>
+            <div class="brand-logo"><img class="md-brand-photo" src="assets/minhduc-profile.jpg" alt="MINHDUC SHOP"></div>
             <div>
                 <div class="brand-name">SHOP MINHDUC</div>
                 <div class="brand-sub">// PREMIUM DIGITAL STORE</div>
@@ -669,6 +808,34 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
         </div>
     </div>
 
+</div>
+
+<!-- ============ MINHDUC STORE HERO ============ -->
+<section class="md-store-hero" aria-labelledby="mdHeroTitle">
+  <div class="md-hero-kicker"><span class="md-check">✓</span> CỬA HÀNG SẢN PHẨM SỐ MINHDUC</div>
+  <h1 id="mdHeroTitle">Chọn sản phẩm phù hợp<br class="md-desktop-break"> với nhu cầu của bạn.</h1>
+  <p class="md-hero-description">Khám phá các sản phẩm hỗ trợ gaming và tiện ích số tại MINHDUC SHOP. Thông tin sản phẩm rõ ràng, thanh toán thuận tiện và quản lý đơn hàng ngay trên tài khoản của bạn.</p>
+  <div class="md-hero-actions">
+    <a class="md-hero-btn md-hero-btn-primary" href="#productGrid"><span>▣</span> Xem sản phẩm</a>
+    <a class="md-hero-btn md-hero-btn-secondary" href="wallet.html"><span>▰</span> Nạp tiền</a>
+  </div>
+  <div class="md-hero-divider"></div>
+  <div class="md-member-panel">
+    <div class="md-member-icon">♟</div>
+    <div class="md-member-eyebrow">TÀI KHOẢN THÀNH VIÊN</div>
+    <h2 id="mdMemberTitle">Đăng nhập để mua hàng</h2>
+    <p id="mdMemberDescription">Đăng nhập hoặc tạo tài khoản để thanh toán, theo dõi đơn hàng và nhận sản phẩm sau khi mua.</p>
+    <a class="md-member-login" id="mdMemberLogin" href="account.html">Đăng nhập / Đăng ký</a>
+  </div>
+  <div class="md-hero-glow" aria-hidden="true"></div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<div class="product-section" id="products">
+    <div class="md-products-heading">
+      <h2>Sản phẩm</h2>
+      <p>Bấm vào sản phẩm để xem đầy đủ thông tin.</p>
+    </div>
     <div class="search-container">
         <div class="search-bar">
             <span class="search-icon">🔍</span>
@@ -698,34 +865,6 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
             Khác <span class="cat-count" data-count="other">0</span>
         </button>
     </div>
-</div>
-
-<!-- ============ MINHDUC STORE HERO ============ -->
-<section class="md-store-hero" aria-labelledby="mdHeroTitle">
-  <div class="md-hero-kicker"><span class="md-check">✓</span> CỬA HÀNG SẢN PHẨM SỐ MINHDUC</div>
-  <h1 id="mdHeroTitle">Chọn sản phẩm phù hợp<br class="md-desktop-break"> với nhu cầu của bạn.</h1>
-  <p class="md-hero-description">Khám phá các sản phẩm hỗ trợ gaming và tiện ích số tại MINHDUC SHOP. Thông tin sản phẩm rõ ràng, thanh toán thuận tiện và quản lý đơn hàng ngay trên tài khoản của bạn.</p>
-  <div class="md-hero-actions">
-    <a class="md-hero-btn md-hero-btn-primary" href="#productGrid"><span>▣</span> Xem sản phẩm</a>
-    <a class="md-hero-btn md-hero-btn-secondary" href="wallet.html"><span>▰</span> Nạp tiền</a>
-  </div>
-  <div class="md-hero-divider"></div>
-  <div class="md-member-panel">
-    <div class="md-member-icon">♟</div>
-    <div class="md-member-eyebrow">TÀI KHOẢN THÀNH VIÊN</div>
-    <h2 id="mdMemberTitle">Đăng nhập để mua hàng</h2>
-    <p id="mdMemberDescription">Đăng nhập hoặc tạo tài khoản để thanh toán, theo dõi đơn hàng và nhận sản phẩm sau khi mua.</p>
-    <a class="md-member-login" id="mdMemberLogin" href="account.html">Đăng nhập / Đăng ký</a>
-  </div>
-  <div class="md-hero-glow" aria-hidden="true"></div>
-</section>
-
-<!-- ============ PRODUCTS ============ -->
-<div class="product-section" id="products">
-    <div class="md-products-heading">
-      <h2>Sản phẩm</h2>
-      <p>Bấm vào sản phẩm để xem đầy đủ thông tin.</p>
-    </div>
     <div class="section-title" id="productCount">
         <span class="shimmer" style="display:inline-block;width:120px;height:14px;border-radius:6px"></span>
     </div>
@@ -738,7 +877,7 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
 <aside class="site-drawer" id="siteDrawer" aria-label="Điều hướng chính" aria-hidden="true">
   <div class="drawer-head">
-    <div class="brand-logo drawer-logo">LMD</div>
+    <div class="brand-logo drawer-logo"><img class="md-brand-photo" src="assets/minhduc-profile.jpg" alt="MINHDUC SHOP"></div>
     <div class="drawer-brand">
       <strong>MINHDUC STORE</strong>
       <span>PREMIUM DIGITAL SHOP</span>

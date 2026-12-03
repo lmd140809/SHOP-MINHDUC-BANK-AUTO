@@ -360,15 +360,17 @@ body{padding-bottom:118px}
 .btn-buy.disabled{background:#eceef0;color:#858b94}
 .login-hint{text-align:center;color:#777e88;font-size:13px;margin:14px 0 0}
 .download-count,.price-box{display:none}
-.product-bottom-nav{position:fixed;z-index:100;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:780px;padding:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:rgba(255,255,255,.96);border:1px solid #e2e4e8;border-radius:27px;box-shadow:0 10px 30px rgba(0,0,0,.12);backdrop-filter:blur(20px)}
-.product-bottom-nav a{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#737983;border-radius:19px;font-weight:800}
-.product-bottom-nav a span{font-size:21px;line-height:1}
-.product-bottom-nav a small{font-size:10px;font-weight:800}
-.product-bottom-nav a.active{background:#17191e;color:#fff}
 .not-found{color:#191b20}.not-found p{color:#737983}
 .btn-home{background:#17191e;color:#fff;box-shadow:none}
 @media(min-width:768px){.detail-container{padding:0 20px 32px}.top-nav{margin-top:18px}.detail-content{padding:32px 34px}.title{font-size:32px}.price{font-size:40px}.product-image-stage{min-height:340px}}
 @media(max-width:420px){.top-nav{margin:8px 12px 16px;padding:10px 12px;min-height:70px;border-radius:22px}.brand-mark{width:43px;height:43px}.brand-word{font-size:14px}.detail-container{padding:0 12px 20px}.detail-card{border-radius:25px}.detail-content{padding:22px 19px 25px}.title{font-size:25px}.price{font-size:34px}.product-image-stage{min-height:210px}.fact-row{font-size:13px}.md-account-caption{max-width:58px}}
+
+/* MINHDUC PERSONAL BRAND PHOTO */
+.brand-logo,.md-menu-logo{overflow:hidden;isolation:isolate}
+.brand-logo::before,.brand-logo::after{display:none!important}
+.md-brand-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;border-radius:inherit}
+.md-menu-logo .md-brand-photo{width:100%;height:100%;object-fit:cover}
+
 </style>
 
 </head>
@@ -376,7 +378,7 @@ body{padding-bottom:118px}
 <button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="md-menu-shade" id="mdMenuShade"></div>
 <aside class="md-menu-drawer" id="mdMenuDrawer" aria-label="Menu MINHDUC">
-<div class="md-menu-head"><div class="md-menu-logo">LMD</div><div class="md-menu-brand">MINHDUC STORE<small>PREMIUM DIGITAL SHOP</small></div><button class="md-menu-close" id="mdMenuClose" aria-label="Đóng">×</button></div>
+<div class="md-menu-head"><div class="md-menu-logo"><img class="md-brand-photo" src="assets/minhduc-profile.jpg" alt="MINHDUC SHOP"></div><div class="md-menu-brand">MINHDUC STORE<small>PREMIUM DIGITAL SHOP</small></div><button class="md-menu-close" id="mdMenuClose" aria-label="Đóng">×</button></div>
 <nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
 <div class="md-menu-foot">SECURE · FAST · PREMIUM</div></aside>
 <script>
@@ -407,13 +409,6 @@ body{padding-bottom:118px}
         </div>
     </div>
 </div>
-
-<nav class="product-bottom-nav" aria-label="Điều hướng">
-  <a class="active" href="index.html"><span>▣</span><small>Cửa hàng</small></a>
-  <a href="wallet.html"><span>▤</span><small>Nạp tiền</small></a>
-  <a href="wallet.html#history"><span>↻</span><small>Lịch sử</small></a>
-  <a href="account.html"><span>♟</span><small>Tài khoản</small></a>
-</nav>
 
 <script>
 const token=()=>localStorage.getItem('md_wallet_token')||'';
