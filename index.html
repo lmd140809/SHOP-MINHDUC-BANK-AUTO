@@ -633,8 +633,8 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
         <button class="category" data-category="regedit">
             REGEDIT <span class="cat-count" data-count="regedit">0</span>
         </button>
-        <button class="category" data-category="app-iphone">
-            APP IPHONE <span class="cat-count" data-count="app-iphone">0</span>
+        <button class="category" data-category="aimlock">
+            AIMLOCK <span class="cat-count" data-count="aimlock">0</span>
         </button>
         <button class="category" data-category="other">
             Khác <span class="cat-count" data-count="other">0</span>
@@ -763,17 +763,14 @@ function skeletonHTML(count=6){
 function renderProducts(){
     const grid = document.getElementById('productGrid');
     const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
-    let filtered = allProducts;
+    let filtered = allProducts.filter(p => String(p.category || '').toLowerCase() !== 'app');
 
     if (currentCategory !== 'all') {
         filtered = filtered.filter(p => {
             const cat = String(p.category || '').toLowerCase();
             if (currentCategory === 'regedit') return cat === 'regedit';
-            if (currentCategory === 'app-iphone') {
-                // Lọc APP IPHONE dựa trên tên hoặc mô tả chứa "IPHONE" và category là app
-                return cat === 'app' && (String(p.name||'').toLowerCase().includes('iphone') || String(p.desc||'').toLowerCase().includes('iphone'));
-            }
-            if (currentCategory === 'other') return cat !== 'regedit' && cat !== 'app';
+            if (currentCategory === 'aimlock') return cat === 'aimlock';
+            if (currentCategory === 'other') return cat !== 'regedit' && cat !== 'app' && cat !== 'aimlock';
             return true;
         });
     }
@@ -818,6 +815,7 @@ function renderProducts(){
         if (catRaw === 'regedit') catLabel = 'REGEDIT';
         if (catRaw === 'nhetam') catLabel = 'NHẸ TÂM';
         if (catRaw === 'app') catLabel = 'APP';
+        if (catRaw === 'aimlock') catLabel = 'AIMLOCK';
 
         return `
             <article class="product-card" style="animation-delay:${Math.min(i*50,400)}ms"
@@ -844,14 +842,14 @@ function renderProducts(){
 }
 
 function updateCategoryCounts(){
-    const all = allProducts;
+    const all = allProducts.filter(p => String(p.category||'').toLowerCase() !== 'app');
     const counts = {
         all: all.length,
         regedit: all.filter(p => String(p.category||'').toLowerCase()==='regedit').length,
-        'app-iphone': all.filter(p => String(p.category||'').toLowerCase()==='app' && (String(p.name||'').toLowerCase().includes('iphone') || String(p.desc||'').toLowerCase().includes('iphone'))).length,
+        aimlock: all.filter(p => String(p.category||'').toLowerCase()==='aimlock').length,
         other: all.filter(p => {
             const c = String(p.category||'').toLowerCase();
-            return c !== 'regedit' && c !== 'app';
+            return c !== 'regedit' && c !== 'app' && c !== 'aimlock';
         }).length,
     };
     document.querySelectorAll('.cat-count').forEach(el => {
@@ -934,7 +932,7 @@ async function loadProducts(silent=false){
     const grid = document.getElementById('productGrid');
     if (!silent) grid.innerHTML = skeletonHTML(6);
     try {
-        allProducts = await API_SERVER.getStoreProducts();
+        allProducts = (await API_SERVER.getStoreProducts()).filter(p => String(p.category||'').toLowerCase() !== 'app');
         updateCategoryCounts();
         renderProducts();
     } catch (error) {
