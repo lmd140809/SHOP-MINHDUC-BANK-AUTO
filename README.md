@@ -89,3 +89,14 @@ The server now runs the idempotent `database/schema.sql` migration and synchroni
 3. Deploy the updated source. Startup runs additive schema initialization before opening the HTTP port.
 4. Visit `/admin.html` and sign in with the allowlisted admin account.
 5. Verify `/health`, product listing, a test purchase using a test account, and ApiPay Sandbox webhook before production payment testing.
+
+## UX update – customer purchase flow
+
+- Added `guide.html` with a customer walkthrough for registration, wallet top-up, buying, and downloading purchased products.
+- Product “Mua ngay” links now open a confirmation dialog that reads the current wallet balance and owned-product list from authenticated APIs.
+- The final purchase still uses `POST /api/products/:id/buy`; the server re-checks product availability, ownership, and wallet balance inside a PostgreSQL transaction.
+- Purchase attempts for one account are serialized by locking that user's row, while the existing unique `(user_id, product_id)` constraint remains the final duplicate-purchase safeguard.
+- Successful purchase continues to use the existing authenticated download endpoint. Purchased products remain available in the account page.
+- Wallet status is polled while a deposit is pending; the UI only shows paid status after the existing server-side ApiPay webhook updates the database.
+
+No database schema reset, payment provider replacement, webhook signature change, or environment secret change is included in this UX update.

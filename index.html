@@ -603,7 +603,7 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
         <div class="header-actions">
             <button class="icon-btn menu-trigger" id="menuTrigger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="siteDrawer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             <button class="icon-btn" id="refreshBtn" title="Làm mới" aria-label="Làm mới">↻</button>
-            <a class="md-account-link" href="account.html">Tài khoản <span>↗</span></a>
+            <a class="md-account-link" href="#storeProducts">Cửa hàng</a><a class="md-account-link" href="guide.html">Hướng dẫn</a><a class="md-account-link" href="account.html">Tài khoản <span>↗</span></a>
         </div>
     </div>
 
@@ -646,7 +646,7 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
     <nav class="md-pagination" id="productPagination" aria-label="Phân trang sản phẩm"></nav>
 </div>
 <section class="md-info-section"><div class="md-section-heading"><span>MINHDUC SERVICE</span><h2>Mua hàng rõ ràng, sử dụng thuận tiện</h2><p>Không hiển thị dữ liệu mẫu hoặc tự xác nhận giao dịch. Mọi thông tin sản phẩm và thanh toán đều lấy từ máy chủ.</p></div><div class="md-info-grid"><article><i>01</i><h3>Chọn sản phẩm</h3><p>Tìm kiếm theo tên, mô tả hoặc danh mục, sau đó xem thông tin chi tiết trước khi mua.</p></article><article><i>02</i><h3>Nạp ví an toàn</h3><p>Tạo yêu cầu nạp tiền, thanh toán theo mã được cấp và chờ hệ thống nhận webhook hợp lệ.</p></article><article><i>03</i><h3>Sở hữu & tải xuống</h3><p>Sau khi mua thành công, sản phẩm xuất hiện trong tài khoản và API kiểm tra quyền tải.</p></article></div><div class="md-faq"><details><summary>Làm sao để mua sản phẩm?</summary><p>Đăng nhập, nạp tiền vào ví, mở trang chi tiết và xác nhận mua. Số dư được kiểm tra ở máy chủ.</p></details><details><summary>Khi nào số dư được cộng?</summary><p>Sau khi ApiPay gửi webhook có chữ ký hợp lệ và máy chủ đối chiếu đúng mã giao dịch, số tiền và tài khoản nhận.</p></details><details><summary>Tôi có thể tải sản phẩm chưa mua không?</summary><p>Không. Máy chủ chỉ trả link tải khi tài khoản đã có đơn mua tương ứng.</p></details></div></section>
-<footer class="md-footer"><div><b>MINHDUC SHOP</b><p>Premium digital products · Secure wallet · Customer dashboard</p></div><nav><a href="index.html">Cửa hàng</a><a href="account.html">Tài khoản</a><a href="wallet.html">Ví & nạp tiền</a><a href="app.html">Ứng dụng</a></nav><small>© <span id="mdYear"></span> MINHDUC SHOP. All rights reserved.</small></footer>
+<footer class="md-footer"><div><b>MINHDUC SHOP</b><p>Premium digital products · Secure wallet · Customer dashboard</p></div><nav><a href="index.html">Cửa hàng</a><a href="guide.html">Hướng dẫn</a><a href="account.html">Tài khoản</a><a href="wallet.html">Ví & nạp tiền</a><a href="app.html">Ứng dụng</a></nav><small>© <span id="mdYear"></span> MINHDUC SHOP. All rights reserved.</small></footer>
 
 <button class="scroll-top" id="scrollTopBtn" aria-label="Lên đầu trang">↑</button>
 
@@ -847,7 +847,7 @@ function renderProducts(){
                 <h3 class="card-title">${name}</h3>
                 <p class="card-desc">${desc}</p>
                 <div class="md-card-meta"><span class="product-price">${Number(p.price || 0).toLocaleString('vi-VN')}đ</span><small>↓ ${Number(p.downloads||0).toLocaleString('vi-VN')} lượt tải</small></div>
-                <div class="md-card-actions"><a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()"><span>Xem chi tiết</span><span class="arrow">→</span></a><a href="detail.html?id=${id}#buyButton" class="btn-buy-small" onclick="event.stopPropagation()">Mua ngay</a></div>
+                <div class="md-card-actions"><a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()"><span>Xem chi tiết</span><span class="arrow">→</span></a><a href="detail.html?id=${id}&buy=1#buyButton" class="btn-buy-small" onclick="event.stopPropagation()">Mua ngay</a></div>
             </article>`;
     }).join('');
 }

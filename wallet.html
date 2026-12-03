@@ -48,7 +48,7 @@ body.md-menu-open{overflow:hidden}
 <div class="md-menu-shade" id="mdMenuShade"></div>
 <aside class="md-menu-drawer" id="mdMenuDrawer" aria-label="Menu MINHDUC">
 <div class="md-menu-head"><div class="md-menu-logo">LMD</div><div class="md-menu-brand">MINHDUC STORE<small>PREMIUM DIGITAL SHOP</small></div><button class="md-menu-close" id="mdMenuClose" aria-label="Đóng">×</button></div>
-<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
+<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="guide.html"><span>ⓘ</span>Hướng dẫn mua hàng</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
 <div class="md-menu-foot">SECURE · FAST · PREMIUM</div></aside>
 <script>
 (()=>{const t=document.getElementById('mdMenuTrigger'),d=document.getElementById('mdMenuDrawer'),s=document.getElementById('mdMenuShade'),c=document.getElementById('mdMenuClose');if(!t||!d||!s)return;const set=v=>{d.classList.toggle('open',v);s.classList.toggle('open',v);t.setAttribute('aria-expanded',String(v));document.body.classList.toggle('md-menu-open',v)};t.addEventListener('click',()=>set(!d.classList.contains('open')));c?.addEventListener('click',()=>set(false));s.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
@@ -77,9 +77,9 @@ body.md-menu-open{overflow:hidden}
   <h3>Thanh toán đơn nạp</h3><div id="paymentInfo" class="note"></div>
   <img id="qr" class="qr hidden" alt="QR thanh toán">
   <a id="payLink" target="_blank" rel="noopener"><button type="button">Mở trang thanh toán ApiPay</button></a>
-  <div class="note">Chuyển đúng số tiền và nội dung chuyển khoản được tạo. Không sửa nội dung. Ví chỉ tăng sau khi server xác minh webhook hợp lệ.</div>
+  <div class="note">① Mở QR hoặc trang ApiPay · ② Chuyển đúng số tiền và nội dung · ③ Chờ webhook hợp lệ để ví cập nhật. Không sửa nội dung chuyển khoản. Ví chỉ tăng sau khi máy chủ xác minh thanh toán.</div>
   <button class="secondary" id="refreshBtn">Kiểm tra trạng thái</button>
-  <div class="msg" id="paymentMsg"></div>
+  <div class="msg" id="paymentMsg" aria-live="polite"></div><a id="returnToProduct" class="hidden" style="display:block;text-align:center;padding:13px;border-radius:12px;background:#075985;color:#fff;text-decoration:none;font-weight:800;margin-top:12px">Quay lại sản phẩm để mua</a>
 </section>
 
 <div id="history" aria-hidden="true"></div><section class="panel hidden" id="historyPanel"><h3>Lịch sử nạp tiền</h3><div id="history"></div></section>
@@ -87,7 +87,7 @@ body.md-menu-open{overflow:hidden}
 <script>
 const $=id=>document.getElementById(id);
 let token=localStorage.getItem("md_wallet_token")||"";
-let currentDeposit=null;
+let currentDeposit=null, depositPoll=null;
 const money=n=>Number(n||0).toLocaleString("vi-VN")+" ₫";
 async function api(path,options={}){
   const r=await fetch("/api"+path,{...options,headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(options.headers||{})}});
@@ -114,27 +114,31 @@ async function createDeposit(){
   $("createBtn").disabled=true;
   try{
     const d=await api("/wallet/deposits",{method:"POST",body:JSON.stringify({amount:Number($("amount").value)})});
-    currentDeposit=d.id;
+    currentDeposit=d.id;localStorage.setItem("md_pending_deposit",currentDeposit);
     $("paymentInfo").textContent=`Số tiền: ${money(d.amount)}\nNội dung chuyển khoản: ${d.content}\nNgân hàng: ${d.bankCode||"MB Bank"}\nSố tài khoản: ${d.accountNumber||"Xem trong trang thanh toán"}`;
     $("payLink").href=d.payUrl;
     if(d.qrUrl){$("qr").src=d.qrUrl;$("qr").classList.remove("hidden");}else{$("qr").classList.add("hidden");}
-    $("paymentPanel").classList.remove("hidden");$("paymentMsg").textContent="Đơn đã tạo. Sau khi chuyển khoản, trạng thái sẽ tự cập nhật khi ApiPay gửi webhook.";
+    $("paymentPanel").classList.remove("hidden");$("paymentMsg").textContent="Đơn đã tạo. Sau khi chuyển khoản, trạng thái chỉ chuyển thành công khi máy chủ xác minh webhook ApiPay.";
+    const copy=document.getElementById("copyPaymentInfo");if(copy)copy.remove();const copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.id="copyPaymentInfo";copyBtn.className="secondary";copyBtn.textContent="Sao chép thông tin thanh toán";const paymentCopy=`Số tiền: ${money(d.amount)}\nNgân hàng: ${d.bankCode||"MB Bank"}\nSố tài khoản: ${d.accountNumber||"Xem trong trang thanh toán ApiPay"}\nNội dung chuyển khoản: ${d.content}`;copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(paymentCopy);$("paymentMsg").textContent="Đã sao chép thông tin thanh toán.";}catch(_){$("paymentMsg").textContent=paymentCopy;}};$("paymentPanel").insertBefore(copyBtn,$("refreshBtn"));
     $("walletMsg").textContent="";
     await loadWallet();
+    if(depositPoll)clearInterval(depositPoll);depositPoll=setInterval(()=>checkDeposit(true),6000);
   }catch(e){$("walletMsg").textContent=e.message;}
   finally{$("createBtn").disabled=false;}
 }
-async function checkDeposit(){
+async function checkDeposit(silent=false){
   if(!currentDeposit)return;
   try{
     const d=await api("/wallet/deposits/"+currentDeposit);
-    $("paymentMsg").textContent=d.deposit.status==="PAID"?"Đã nhận thanh toán. Số dư ví đã được cập nhật.":"Chưa nhận được webhook thanh toán. Vui lòng đợi và kiểm tra lại.";
+    $("paymentMsg").textContent=d.deposit.status==="PAID"?"Đã nhận thanh toán. Số dư ví đã được máy chủ cập nhật.":d.deposit.status==="FAILED"?"Giao dịch thất bại. Vui lòng tạo yêu cầu nạp mới hoặc liên hệ hỗ trợ.":"Đang chờ webhook xác nhận. Chưa cộng tiền vào ví.";
+    const returnTo=new URLSearchParams(location.search).get("return");if(d.deposit.status==="PAID"&&returnTo&&/^(detail|index)\.html/.test(returnTo)){const link=$("returnToProduct");link.href=returnTo;link.classList.remove("hidden");}
+    if(d.deposit.status!=="PENDING"){localStorage.removeItem("md_pending_deposit");if(depositPoll){clearInterval(depositPoll);depositPoll=null;}}
     await loadWallet();
-  }catch(e){$("paymentMsg").textContent=e.message;}
+  }catch(e){if(!silent)$("paymentMsg").textContent=e.message;}
 }
 document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{$("amount").value=b.dataset.amount;document.querySelectorAll("[data-amount]").forEach(x=>x.classList.toggle("selected",x===b));}));
 $("loginBtn").onclick=()=>auth("login");$("registerBtn").onclick=()=>auth("register");
 $("createBtn").onclick=createDeposit;$("refreshBtn").onclick=checkDeposit;
-$("logoutBtn").onclick=()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);$("paymentPanel").classList.add("hidden");};
-if(token){showLoggedIn(true);loadWallet().catch(()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);});}
+$("logoutBtn").onclick=()=>{if(depositPoll)clearInterval(depositPoll);localStorage.removeItem("md_pending_deposit");token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);$("paymentPanel").classList.add("hidden");};
+if(token){showLoggedIn(true);currentDeposit=localStorage.getItem("md_pending_deposit");loadWallet().then(()=>{if(currentDeposit){$("paymentPanel").classList.remove("hidden");$("paymentMsg").textContent="Đang khôi phục trạng thái giao dịch gần nhất…";checkDeposit(true);depositPoll=setInterval(()=>checkDeposit(true),6000);}}).catch(()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);});}
 </script></body></html>
