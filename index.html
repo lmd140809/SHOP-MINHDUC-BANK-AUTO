@@ -567,6 +567,69 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 .md-account-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f5c542,#b77905);color:#17130a;font-size:12px;font-weight:900;box-shadow:0 2px 10px rgba(234,179,8,.22);overflow:hidden}
 .md-account-caption{overflow:hidden;text-overflow:ellipsis;max-width:125px}
 @media(max-width:420px){.md-account-chip{gap:5px;padding-right:7px;min-height:38px}.md-account-caption{max-width:68px;font-size:10px}.md-account-avatar{width:28px;height:28px;flex-basis:28px}}
+
+/* ============ MINHDUC STORE LANDING HERO ============ */
+.md-activity-bar{
+  width:min(1120px,calc(100% - 32px));min-height:48px;margin:12px auto 10px;padding:10px 16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;position:relative;
+  color:#f5f8ff;background:linear-gradient(110deg,#101827,#17263d 55%,#101827);
+  border:1px solid rgba(119,174,255,.18);border-radius:0 0 18px 18px;
+  box-shadow:0 10px 28px rgba(0,0,0,.22);font-size:13px;font-weight:800;letter-spacing:.25px;
+}
+.md-activity-icon{font-size:17px}
+.md-activity-live{position:absolute;right:15px;display:flex;align-items:center;gap:6px;font-size:9px;color:#8fe8c5;letter-spacing:.8px}
+.md-activity-live i{width:7px;height:7px;border-radius:50%;background:#20d99a;box-shadow:0 0 10px #20d99a}
+.md-store-hero{
+  width:min(1120px,calc(100% - 36px));margin:22px auto 26px;padding:clamp(24px,5vw,54px);
+  position:relative;isolation:isolate;overflow:hidden;border-radius:30px;
+  color:#f1f6ff;background:radial-gradient(ellipse at 90% 5%,rgba(46,139,255,.18),transparent 38%),
+  linear-gradient(145deg,rgba(19,35,59,.98),rgba(8,16,30,.99));
+  border:1px solid rgba(112,172,255,.22);box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.07);
+}
+.md-hero-glow{position:absolute;z-index:-1;width:320px;height:320px;right:-140px;bottom:-190px;border-radius:50%;background:#168dff;filter:blur(100px);opacity:.2;pointer-events:none}
+.md-hero-kicker{display:flex;align-items:center;gap:9px;color:#9fb6d4;font-size:11px;font-weight:800;letter-spacing:1.05px;margin-bottom:18px}
+.md-check{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#20bd87;color:#06271d;font-size:12px}
+.md-store-hero h1{max-width:760px;font-family:'Sora','Plus Jakarta Sans',sans-serif;font-size:clamp(30px,5.2vw,52px);line-height:1.12;letter-spacing:-1.8px;font-weight:800;color:#fff;margin:0 0 18px}
+.md-hero-description{max-width:760px;color:#aebbd0;font-size:15px;line-height:1.8;margin:0 0 27px}
+.md-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px}
+.md-hero-btn{min-height:56px;padding:0 20px;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-size:14px;font-weight:800;transition:transform .2s,box-shadow .2s,border-color .2s}
+.md-hero-btn:hover{transform:translateY(-2px)}
+.md-hero-btn-primary{color:#fff;background:linear-gradient(110deg,#2475ed,#27b8df);border:1px solid rgba(133,202,255,.35);box-shadow:0 10px 26px rgba(31,117,231,.24)}
+.md-hero-btn-secondary{color:#eaf3ff;background:rgba(255,255,255,.045);border:1px solid rgba(169,198,239,.25)}
+.md-hero-btn span{font-size:17px}
+.md-hero-divider{height:1px;background:linear-gradient(90deg,rgba(155,190,239,.28),rgba(155,190,239,.04));margin:30px 0 25px}
+.md-member-panel{max-width:680px}
+.md-member-icon{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(145deg,#1e65bd,#10223d);border:1px solid rgba(115,179,255,.24);font-size:24px;color:#d8ebff;margin-bottom:16px}
+.md-member-eyebrow{font-size:11px;font-weight:800;letter-spacing:.9px;color:#8fa8c8;margin-bottom:8px}
+.md-member-panel h2{font-family:'Sora',sans-serif;font-size:clamp(22px,3vw,29px);letter-spacing:-.7px;color:#fff;margin:0 0 9px}
+.md-member-panel p{font-size:14px;line-height:1.7;color:#aebbd0;margin:0 0 22px}
+.md-member-login{display:flex;min-height:54px;align-items:center;justify-content:center;padding:0 18px;border-radius:14px;text-decoration:none;color:#fff!important;font-size:14px;font-weight:800;background:linear-gradient(110deg,#2475ed,#27b8df);border:1px solid rgba(133,202,255,.35);box-shadow:0 10px 26px rgba(31,117,231,.2);transition:transform .2s,box-shadow .2s}
+.md-member-login:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(31,117,231,.3)}
+.md-products-heading{margin:0 6px 18px}
+.md-products-heading h2{font-family:'Sora',sans-serif;font-size:26px;letter-spacing:-.8px;color:var(--ink);margin-bottom:5px}
+.md-products-heading p{font-size:13px;color:var(--muted)}
+@media(max-width:640px){
+ .md-activity-bar{width:calc(100% - 24px);min-height:44px;margin:8px auto 8px;padding:9px 10px;font-size:11px;border-radius:0 0 15px 15px}
+ .md-activity-live{right:10px;font-size:8px}
+ .md-activity-icon{font-size:15px}
+ .md-store-hero{width:calc(100% - 24px);margin:16px auto 24px;padding:25px 20px 22px;border-radius:25px}
+ .md-hero-kicker{font-size:9px;letter-spacing:.7px;margin-bottom:15px}
+ .md-store-hero h1{font-size:clamp(29px,8vw,38px);letter-spacing:-1.25px;line-height:1.15;margin-bottom:15px}
+ .md-desktop-break{display:none}
+ .md-hero-description{font-size:13px;line-height:1.75;margin-bottom:22px}
+ .md-hero-actions{gap:9px}
+ .md-hero-btn{min-height:52px;padding:0 9px;font-size:12px;gap:7px;border-radius:13px}
+ .md-hero-divider{margin:25px 0 22px}
+ .md-member-icon{width:49px;height:49px;border-radius:14px;margin-bottom:14px}
+ .md-member-panel h2{font-size:23px}
+ .md-member-panel p{font-size:12px;margin-bottom:18px}
+ .md-member-login{min-height:51px;font-size:13px}
+ .md-products-heading{margin-bottom:15px}
+ .md-products-heading h2{font-size:23px}
+ .md-products-heading p{font-size:12px}
+}
+@media(max-width:360px){.md-activity-live{display:none}.md-hero-actions{grid-template-columns:1fr}.md-store-hero{padding:22px 17px}}
+
 </style>
 </head>
 
@@ -581,15 +644,10 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
 
 
 <!-- ============ HEADING ============ -->
-<div class="page-heading">
-    <div>
-        <h1>Sản phẩm</h1>
-        <p>Khám phá bộ sưu tập sản phẩm số chất lượng cao.</p>
-    </div>
-    <div class="status-pill">
-        <span class="status-dot"></span>
-        Online
-    </div>
+<div class="md-activity-bar" role="status">
+    <span class="md-activity-icon">📢</span>
+    <span>MINHDUC SHOP · HOẠT ĐỘNG 24/7</span>
+    <span class="md-activity-live"><i></i> ONLINE</span>
 </div>
 
 <!-- ============ STICKY TOP ============ -->
@@ -642,8 +700,32 @@ input:focus{outline:none;border-color:rgba(234,179,8,.55)!important;box-shadow:0
     </div>
 </div>
 
+<!-- ============ MINHDUC STORE HERO ============ -->
+<section class="md-store-hero" aria-labelledby="mdHeroTitle">
+  <div class="md-hero-kicker"><span class="md-check">✓</span> CỬA HÀNG SẢN PHẨM SỐ MINHDUC</div>
+  <h1 id="mdHeroTitle">Chọn sản phẩm phù hợp<br class="md-desktop-break"> với nhu cầu của bạn.</h1>
+  <p class="md-hero-description">Khám phá các sản phẩm hỗ trợ gaming và tiện ích số tại MINHDUC SHOP. Thông tin sản phẩm rõ ràng, thanh toán thuận tiện và quản lý đơn hàng ngay trên tài khoản của bạn.</p>
+  <div class="md-hero-actions">
+    <a class="md-hero-btn md-hero-btn-primary" href="#productGrid"><span>▣</span> Xem sản phẩm</a>
+    <a class="md-hero-btn md-hero-btn-secondary" href="wallet.html"><span>▰</span> Nạp tiền</a>
+  </div>
+  <div class="md-hero-divider"></div>
+  <div class="md-member-panel">
+    <div class="md-member-icon">♟</div>
+    <div class="md-member-eyebrow">TÀI KHOẢN THÀNH VIÊN</div>
+    <h2 id="mdMemberTitle">Đăng nhập để mua hàng</h2>
+    <p id="mdMemberDescription">Đăng nhập hoặc tạo tài khoản để thanh toán, theo dõi đơn hàng và nhận sản phẩm sau khi mua.</p>
+    <a class="md-member-login" id="mdMemberLogin" href="account.html">Đăng nhập / Đăng ký</a>
+  </div>
+  <div class="md-hero-glow" aria-hidden="true"></div>
+</section>
+
 <!-- ============ PRODUCTS ============ -->
-<div class="product-section">
+<div class="product-section" id="products">
+    <div class="md-products-heading">
+      <h2>Sản phẩm</h2>
+      <p>Bấm vào sản phẩm để xem đầy đủ thông tin.</p>
+    </div>
     <div class="section-title" id="productCount">
         <span class="shimmer" style="display:inline-block;width:120px;height:14px;border-radius:6px"></span>
     </div>
@@ -983,11 +1065,19 @@ document.addEventListener('DOMContentLoaded', ()=>loadProducts());
   const chip=document.getElementById('mdAccountChip');
   const avatar=document.getElementById('mdAccountAvatar');
   const caption=document.getElementById('mdAccountCaption');
+  const memberTitle=document.getElementById('mdMemberTitle');
+  const memberDescription=document.getElementById('mdMemberDescription');
+  const memberLogin=document.getElementById('mdMemberLogin');
   if(!chip||!avatar||!caption)return;
   const key='md_wallet_token';
   let token='';
   try{token=localStorage.getItem(key)||'';}catch(_){}
-  const showGuest=()=>{avatar.textContent='👤';caption.textContent='Đăng nhập';chip.href='account.html';chip.title='Đăng nhập hoặc tạo tài khoản';};
+  const showGuest=()=>{
+    avatar.textContent='👤';caption.textContent='Đăng nhập';chip.href='account.html';chip.title='Đăng nhập hoặc tạo tài khoản';
+    if(memberTitle)memberTitle.textContent='Đăng nhập để mua hàng';
+    if(memberDescription)memberDescription.textContent='Đăng nhập hoặc tạo tài khoản để thanh toán, theo dõi đơn hàng và nhận sản phẩm sau khi mua.';
+    if(memberLogin){memberLogin.textContent='Đăng nhập / Đăng ký';memberLogin.href='account.html';}
+  };
   const showUser=email=>{
     const clean=String(email||'Tài khoản').trim();
     const initials=clean.includes('@')?clean.split('@')[0].split(/[._-]/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase():clean.slice(0,2).toUpperCase();
@@ -996,6 +1086,9 @@ document.addEventListener('DOMContentLoaded', ()=>loadProducts());
     chip.href='account.html';
     chip.title='Đã đăng nhập: '+clean+' · Mở tài khoản';
     chip.setAttribute('aria-label','Tài khoản '+clean);
+    if(memberTitle)memberTitle.textContent='Chào mừng bạn trở lại!';
+    if(memberDescription)memberDescription.textContent='Tài khoản đã đăng nhập. Bạn có thể xem sản phẩm, nạp tiền và quản lý đơn hàng tại MINHDUC SHOP.';
+    if(memberLogin){memberLogin.textContent='Mở tài khoản của tôi';memberLogin.href='account.html';}
   };
   if(!token){showGuest();return;}
   fetch('/api/wallet',{headers:{Authorization:'Bearer '+token},cache:'no-store'})

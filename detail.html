@@ -288,7 +288,7 @@ body {
 }
 
 /* Unified MINHDUC corner menu */
-.md-menu-btn{position:fixed;z-index:190;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:46px;height:46px;border-radius:15px;border:1px solid rgba(234,179,8,.28);background:linear-gradient(145deg,rgba(234,179,8,.2),#151923);color:#f4c430;display:grid;place-items:center;box-shadow:0 8px 24px #0007;cursor:pointer}
+.md-menu-btn{display:none;position:fixed;z-index:190;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:46px;height:46px;border-radius:15px;border:1px solid rgba(234,179,8,.28);background:linear-gradient(145deg,rgba(234,179,8,.2),#151923);color:#f4c430;display:grid;place-items:center;box-shadow:0 8px 24px #0007;cursor:pointer}
 .md-menu-btn svg{width:22px;height:22px}
 .md-menu-shade{position:fixed;inset:0;z-index:200;background:#000a;backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:.25s}
 .md-menu-shade.open{opacity:1;visibility:visible}
@@ -315,6 +315,62 @@ body.md-menu-open{overflow:hidden}
 .md-account-caption{overflow:hidden;text-overflow:ellipsis;max-width:125px}
 @media(max-width:420px){.md-account-chip{gap:5px;padding-right:7px;min-height:38px}.md-account-caption{max-width:68px;font-size:10px}.md-account-avatar{width:28px;height:28px;flex-basis:28px}}
 </style>
+
+<style id="md-product-detail-redesign">
+:root{--bg:#d6d6d6;--surface:#fff;--surface-2:#fff;--surface-3:#f5f6f7;--ink:#191b20;--ink-light:#4d535c;--muted:#747b85;--muted-2:#a0a5ac;--line:#e2e4e8;--line-strong:#d6d9de;--accent:#17191e;--accent-2:#17191e;--accent-glow:rgba(20,22,26,.12);--shadow-sm:0 3px 12px rgba(0,0,0,.04);--shadow-md:0 14px 36px rgba(0,0,0,.08);--shadow-lg:0 24px 60px rgba(0,0,0,.10)}
+html,body{background:#d6d6d6;color:#191b20}
+body{padding-bottom:118px}
+.ambient-bg{background:linear-gradient(180deg,#d8d8d8 0%,#d1d1d1 100%)}
+.ambient-bg:before{display:none}.blob{display:none}
+.top-nav{max-width:820px;padding:12px 16px;margin:10px auto 18px;min-height:78px;border:1px solid #e4e5e8;border-radius:25px;background:rgba(255,255,255,.96);box-shadow:0 8px 28px rgba(0,0,0,.06);justify-content:space-between}
+.brand-home{display:flex;align-items:center;gap:12px;text-decoration:none;color:#191b20;min-width:0}
+.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#242832,#08090d);display:grid;place-items:center;color:#f3c84b;font-weight:950;font-size:15px;letter-spacing:-1px;box-shadow:0 5px 14px #0002}
+.brand-word{font-size:16px;font-weight:900;letter-spacing:-.35px;white-space:nowrap}
+.md-account-chip{border:1px solid #dfe2e7;background:#fff;color:#191b20;min-height:42px;padding:5px 12px 5px 6px}
+.md-account-avatar{background:#191b20;color:#fff;box-shadow:none}
+.md-account-caption{color:#191b20}
+.detail-container{max-width:820px;padding:0 16px 24px}
+.detail-card{background:#fff;border:1px solid #e7e8eb;border-radius:28px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,.07);padding-bottom:0}
+.detail-card:before{display:none}
+.product-image-stage{position:relative;margin:0;padding:22px 18px;background:#d5d5d5;min-height:260px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image-stage .thumb-img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;opacity:1;transition:transform .35s ease}
+.product-image-stage:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.38)}
+.image-placeholder{font-size:24px;font-weight:950;letter-spacing:2px;color:#777}
+.image-hint{position:absolute;z-index:2;bottom:12px;left:50%;transform:translateX(-50%);padding:7px 13px;border-radius:99px;background:rgba(25,28,34,.78);color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
+.detail-content{padding:25px 24px 28px}
+.product-meta-row{display:flex;align-items:center;gap:9px;margin-bottom:18px;flex-wrap:wrap}
+.category-pill{display:inline-flex;align-items:center;padding:7px 13px;border-radius:99px;background:#edf7f0;color:#28764a;font-size:11px;font-weight:800}
+.buyer-pill{display:inline-flex;align-items:center;padding:8px 15px;border-radius:99px;background:#f2f3f4;color:#191b20;font-size:14px;font-weight:850}
+.title{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:27px;line-height:1.24;letter-spacing:-.8px;margin:0 0 12px;color:#191b20;font-weight:900}
+.desc{font-size:15px;color:#737983;line-height:1.65;margin:0 0 24px;white-space:pre-line}
+.price{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:36px;line-height:1.2;letter-spacing:-1.1px;font-weight:950;color:#191b20;margin:0 0 24px;background:none;-webkit-text-fill-color:initial}
+.product-facts{border-top:1px solid #e2e4e8;border-bottom:1px solid #e2e4e8;padding:17px 0;margin-bottom:24px}
+.fact-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:8px 0;font-size:14px}
+.fact-row span{color:#737983;flex:0 0 auto}
+.fact-row strong{color:#191b20;text-align:right;font-weight:850}
+.description-block{margin:0 0 24px}
+.description-block h2{font-size:16px;font-weight:900;margin-bottom:12px}
+.description-text{font-size:15px;line-height:1.8;color:#22252a;white-space:pre-line;overflow-wrap:anywhere}
+.features{background:#f7f8f9;border:1px solid #e8eaed;border-radius:17px;padding:17px;margin:0 0 20px}
+.features h4{color:#191b20;font-size:14px}
+.features li{color:#4c525b;font-size:13px}
+.features li:before{background:#eaf6ee;color:#26834f;border-color:#cdebd8}
+.btn-buy{background:#17191e;color:#fff;border-radius:16px;box-shadow:none;padding:17px;font-size:16px;letter-spacing:0}
+.btn-buy:hover{background:#292c33;box-shadow:0 8px 20px rgba(0,0,0,.13);transform:translateY(-1px)}
+.btn-buy.disabled{background:#eceef0;color:#858b94}
+.login-hint{text-align:center;color:#777e88;font-size:13px;margin:14px 0 0}
+.download-count,.price-box{display:none}
+.product-bottom-nav{position:fixed;z-index:100;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:780px;padding:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:rgba(255,255,255,.96);border:1px solid #e2e4e8;border-radius:27px;box-shadow:0 10px 30px rgba(0,0,0,.12);backdrop-filter:blur(20px)}
+.product-bottom-nav a{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#737983;border-radius:19px;font-weight:800}
+.product-bottom-nav a span{font-size:21px;line-height:1}
+.product-bottom-nav a small{font-size:10px;font-weight:800}
+.product-bottom-nav a.active{background:#17191e;color:#fff}
+.not-found{color:#191b20}.not-found p{color:#737983}
+.btn-home{background:#17191e;color:#fff;box-shadow:none}
+@media(min-width:768px){.detail-container{padding:0 20px 32px}.top-nav{margin-top:18px}.detail-content{padding:32px 34px}.title{font-size:32px}.price{font-size:40px}.product-image-stage{min-height:340px}}
+@media(max-width:420px){.top-nav{margin:8px 12px 16px;padding:10px 12px;min-height:70px;border-radius:22px}.brand-mark{width:43px;height:43px}.brand-word{font-size:14px}.detail-container{padding:0 12px 20px}.detail-card{border-radius:25px}.detail-content{padding:22px 19px 25px}.title{font-size:25px}.price{font-size:34px}.product-image-stage{min-height:210px}.fact-row{font-size:13px}.md-account-caption{max-width:58px}}
+</style>
+
 </head>
 <body>
 <button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -333,12 +389,14 @@ body.md-menu-open{overflow:hidden}
 </div>
 
 <div class="top-nav" id="topNav">
-    <a href="index.html" class="btn-back" aria-label="Quay lại">←</a>
-    <div class="top-title">Chi tiết File</div>
-    <div class="top-brand">SHOP MINHDUC</div><a class="md-account-chip" id="mdAccountChip" href="account.html" aria-label="Tài khoản">
-  <span class="md-account-avatar" id="mdAccountAvatar">👤</span>
-  <span class="md-account-caption" id="mdAccountCaption">Đăng nhập</span>
-</a>
+    <a href="index.html" class="brand-home" aria-label="MINHDUC SHOP - Cửa hàng">
+      <span class="brand-mark">MD</span>
+      <span class="brand-word">MINHDUC SHOP</span>
+    </a>
+    <a class="md-account-chip" id="mdAccountChip" href="account.html" aria-label="Tài khoản">
+      <span class="md-account-avatar" id="mdAccountAvatar">👤</span>
+      <span class="md-account-caption" id="mdAccountCaption">Đăng nhập</span>
+    </a>
 </div>
 
 <div class="detail-container">
@@ -349,6 +407,13 @@ body.md-menu-open{overflow:hidden}
         </div>
     </div>
 </div>
+
+<nav class="product-bottom-nav" aria-label="Điều hướng">
+  <a class="active" href="index.html"><span>▣</span><small>Cửa hàng</small></a>
+  <a href="wallet.html"><span>▤</span><small>Nạp tiền</small></a>
+  <a href="wallet.html#history"><span>↻</span><small>Lịch sử</small></a>
+  <a href="account.html"><span>♟</span><small>Tài khoản</small></a>
+</nav>
 
 <script>
 const token=()=>localStorage.getItem('md_wallet_token')||'';
@@ -420,23 +485,33 @@ async function initDetail(){
     const img=escapeHtml(p.image_url||'');
     const price=money(p.price);
     box.innerHTML=`
-      <div class="thumb-wrap">
-        <img src="${img}" class="thumb-img" alt="${name}" onerror="this.style.opacity='.2'">
-        <div class="free-badge-lg" style="background:linear-gradient(135deg,#eab308,#f59e0b)">SẢN PHẨM BÁN</div>
-      </div>
-      <div class="detail-content">
-        <div class="tags"><span>${escapeHtml(p.category||'SẢN PHẨM')}</span><span class="dot"></span><span style="color:var(--accent)">SẢN PHẨM CÓ PHÍ</span></div>
+      <section class="product-image-stage" aria-label="Ảnh sản phẩm">
+        ${img ? `<img src="${img}" class="thumb-img" alt="${name}" onerror="this.style.display='none'">` : `<div class="image-placeholder">MINHDUC SHOP</div>`}
+        <div class="image-hint">MINHDUC SHOP · SẢN PHẨM SỐ</div>
+      </section>
+      <section class="detail-content">
+        <div class="product-meta-row">
+          <span class="category-pill">${escapeHtml(p.category||'SẢN PHẨM')}</span>
+          <span class="buyer-pill">${Number(p.downloads||0).toLocaleString('vi-VN')} Người mua</span>
+        </div>
         <h1 class="title">${name}</h1>
-        <p class="desc">${desc}</p>
-        <div class="download-count">⬇ ${Number(p.downloads||0).toLocaleString('vi-VN')} LƯỢT TẢI</div>
-        <div class="price-box"><div class="price-label">GIÁ BÁN SẢN PHẨM</div><div class="price">${price}</div></div>
-        <div class="features"><h4>📌 Thông tin mua hàng</h4><ul>
+        <div class="price">${price}</div>
+        <div class="product-facts">
+          <div class="fact-row"><span>Tình trạng</span><strong>Không giới hạn</strong></div>
+          <div class="fact-row"><span>Nhận sản phẩm</span><strong>Có link nhận sản phẩm sau thanh toán</strong></div>
+        </div>
+        <div class="description-block">
+          <h2>Thông tin sản phẩm</h2>
+          <div class="description-text">${desc}</div>
+        </div>
+        <div class="features"><h4>📌 Quyền lợi khi mua tại MINHDUC</h4><ul>
           <li>Đăng nhập tài khoản để mua sản phẩm</li><li>Thanh toán trực tiếp bằng số dư ví</li>
-          <li>Sau khi mua, file nằm trong mục Tài khoản</li><li>Không thể tải file nếu chưa thanh toán</li>
+          <li>Sau khi mua, link nhận sản phẩm hiển thị ngay tại đây</li><li>Lịch sử và quyền tải được lưu trong Tài khoản</li>
         </ul></div>
-        <button class="btn-buy" id="buyButton" type="button">🛒 MUA NGAY · ${price}</button><div id="purchaseResult"></div>
-        <a href="account.html" class="btn-buy" style="margin-top:12px;background:linear-gradient(145deg,#232833,#0d0f15);color:#fff;box-shadow:none">👤 TÀI KHOẢN / ĐƠN HÀNG</a>
-      </div>`;
+        <button class="btn-buy" id="buyButton" type="button">🔒 Mua ngay · ${price}</button>
+        <p class="login-hint">Bạn sẽ được yêu cầu đăng nhập trước khi thanh toán.</p>
+        <div id="purchaseResult"></div>
+      </section>`;
     const button=document.getElementById('buyButton');
     button.addEventListener('click',()=>buyProduct(String(p.id),button));
   }catch(error){box.innerHTML=notFoundHTML(error.message||'Không tải được sản phẩm');}
