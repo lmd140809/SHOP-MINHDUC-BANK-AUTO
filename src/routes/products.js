@@ -5,7 +5,7 @@ const router = Router();
 
 router.get("/", async (_req,res,next) => {
   try {
-    const r = await pool.query("SELECT id,name,description,image_url,category,price,downloads FROM products WHERE active=TRUE ORDER BY id");
+    const r = await pool.query("SELECT id,name,description,image_url,category,price,downloads FROM products WHERE active=TRUE AND price >= 1000 ORDER BY id");
     res.json({products:r.rows});
   } catch(e){next(e);}
 });
@@ -15,7 +15,7 @@ router.post("/:id/buy", requireAuth, async (req,res,next) => {
   try {
     await client.query("BEGIN");
     const userId=Number(req.user.sub), productId=String(req.params.id);
-    const p=await client.query("SELECT id,price FROM products WHERE id=$1 AND active=TRUE FOR SHARE",[productId]);
+    const p=await client.query("SELECT id,price FROM products WHERE id=$1 AND active=TRUE AND price >= 1000 FOR SHARE",[productId]);
     if(!p.rowCount){await client.query("ROLLBACK");return res.status(404).json({error:"Sản phẩm không tồn tại"});}
     const owned=await client.query("SELECT id FROM purchases WHERE user_id=$1 AND product_id=$2",[userId,productId]);
     if(owned.rowCount){
@@ -47,7 +47,7 @@ router.get("/:id/download", requireAuth, async (req,res,next)=>{
   try {
     const r=await pool.query(`SELECT pr.file_url FROM purchases pu
       JOIN products pr ON pr.id=pu.product_id
-      WHERE pu.user_id=$1 AND pu.product_id=$2 AND pr.active=TRUE`,
+      WHERE pu.user_id=$1 AND pu.product_id=$2`,
       [Number(req.user.sub),String(req.params.id)]);
     if(!r.rowCount)return res.status(403).json({error:"Bạn cần mua sản phẩm trước khi tải."});
     const url=String(r.rows[0].file_url||"");
