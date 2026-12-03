@@ -3,7 +3,8 @@
 This ZIP keeps the existing static shop pages and adds a Node.js/Express + PostgreSQL backend and `wallet.html` for customer registration, login, wallet balance, deposit requests and deposit history.
 
 ## Important project behavior
-- The existing catalog/detail pages describe products as FREE and link directly to download URLs. This integration adds a separate wallet top-up feature; it does not change product prices, gate downloads, or deduct wallet funds for purchases.
+- The public catalog is read from PostgreSQL through `GET /api/products`; public responses never include private delivery URLs.
+- Products are paid: purchase requests debit the authenticated user's wallet in a PostgreSQL transaction. Download URLs are returned only after the purchase entitlement is checked server-side.
 - Wallet balance is an internal website balance, not a bank account.
 - ApiPay keys and webhook secret must stay on the server in `.env`, never in browser JavaScript or GitHub.
 - Use ApiPay Sandbox first. Do not test by sending real funds until the full flow has been verified.
@@ -62,6 +63,15 @@ Giá mặc định trong `src/catalog.js` hiện là 30.000đ/sản phẩm; sử
 ## Render deployment note (database auto-initialization)
 The server now runs the idempotent `database/schema.sql` migration and synchronizes the paid catalog before it starts accepting requests. Keep the Render `Build Command` as `npm install` and `Start Command` as `npm start`. Do not delete or recreate the PostgreSQL database. Ensure `DATABASE_URL` points to the intended Render PostgreSQL database.
 
+
+## MINHDUC SHOP — Dark Premium refresh
+- Added a shared responsive dark/navy/electric-blue design system at `assets/css/premium.css`, a custom SVG favicon, SEO metadata, and host-aware `/robots.txt` + `/sitemap.xml` endpoints (including active product detail URLs).
+- Rebuilt the homepage presentation with a designed hero, live catalog/download metrics, API-driven best-seller and newest-product groups, product search/category filters, price sorting and pagination.
+- Refreshed the account, product detail, wallet and admin screens without replacing their existing API workflows. Added wallet quick-amount shortcuts that only fill the amount field; they do not mark payments as successful.
+- Admin product visibility can now be toggled on/off through the existing protected `PATCH /api/admin/products/:id` route.
+- Corrected email format validation and returned the authenticated user's email from the wallet endpoint for the account dashboard.
+- Removed the unused browser-side demo catalog/admin token from the legacy `api.js`; the file now contains only a same-origin API helper. Removed the stale localStorage catalog stub from `app.html`.
+- Restricted static serving of backend source and database schema paths. The ApiPay webhook route, raw-body parsing, HMAC-SHA256 verification and ledger transaction logic were not changed.
 
 ## PRO MAX additions
 - APP listing now reads the paid catalog from PostgreSQL (`GET /api/products`) instead of the old browser-only sample store.

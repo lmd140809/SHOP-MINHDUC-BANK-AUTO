@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#07080c">
 <title>Chi Tiết File - SHOP MINHDUC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -307,6 +307,10 @@ body.md-menu-open{overflow:hidden}
 @media(min-width:760px){.md-menu-btn{top:20px;right:22px}.md-menu-drawer{top:20px;right:20px;bottom:20px}}
 
 </style>
+<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MINHDUC SHOP">
+<meta name="description" content="Xem thông tin, giá bán, lượt tải và hướng dẫn mua sản phẩm số tại MINHDUC SHOP.">
 </head>
 <body>
 <button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -428,6 +432,7 @@ async function initDetail(){
       </div>`;
     const button=document.getElementById('buyButton');
     button.addEventListener('click',()=>buyProduct(String(p.id),button));
+    if(location.hash==='#buyButton') setTimeout(()=>button.scrollIntoView({behavior:'smooth',block:'center'}),120);
   }catch(error){box.innerHTML=notFoundHTML(error.message||'Không tải được sản phẩm');}
 }
 const topNav=document.getElementById('topNav');

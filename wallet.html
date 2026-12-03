@@ -38,6 +38,10 @@ body.md-menu-open{overflow:hidden}
 @media(min-width:760px){.md-menu-btn{top:20px;right:22px}.md-menu-drawer{top:20px;right:20px;bottom:20px}}
 
 </style>
+<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MINHDUC SHOP">
+<meta name="description" content="Nạp tiền ví MINHDUC SHOP qua ApiPay, theo dõi mã thanh toán và lịch sử giao dịch.">
 </head>
 <body>
 <button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -63,7 +67,7 @@ body.md-menu-open{overflow:hidden}
 <section class="panel hidden" id="walletPanel">
   <div class="muted">Số dư ví</div><div class="balance" id="balance">0 ₫</div>
   <div class="note" id="userEmail"></div>
-  <label>Số tiền muốn nạp (VND)</label><input id="amount" type="number" min="10000" max="50000000" step="1000" placeholder="Ví dụ: 100000">
+  <label>Số tiền muốn nạp (VND)</label><div class="md-quick-amounts"><button type="button" data-amount="30000">30.000đ</button><button type="button" data-amount="50000">50.000đ</button><button type="button" data-amount="100000">100.000đ</button><button type="button" data-amount="200000">200.000đ</button></div><input id="amount" type="number" min="10000" max="50000000" step="1000" placeholder="Ví dụ: 100000">
   <button id="createBtn">Tạo mã QR nạp tiền</button>
   <button class="secondary" id="logoutBtn">Đăng xuất</button>
   <div class="msg" id="walletMsg"></div>
@@ -78,7 +82,7 @@ body.md-menu-open{overflow:hidden}
   <div class="msg" id="paymentMsg"></div>
 </section>
 
-<section class="panel hidden" id="historyPanel"><h3>Lịch sử nạp tiền</h3><div id="history"></div></section>
+<div id="history" aria-hidden="true"></div><section class="panel hidden" id="historyPanel"><h3>Lịch sử nạp tiền</h3><div id="history"></div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -128,6 +132,7 @@ async function checkDeposit(){
     await loadWallet();
   }catch(e){$("paymentMsg").textContent=e.message;}
 }
+document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{$("amount").value=b.dataset.amount;document.querySelectorAll("[data-amount]").forEach(x=>x.classList.toggle("selected",x===b));}));
 $("loginBtn").onclick=()=>auth("login");$("registerBtn").onclick=()=>auth("register");
 $("createBtn").onclick=createDeposit;$("refreshBtn").onclick=checkDeposit;
 $("logoutBtn").onclick=()=>{token="";localStorage.removeItem("md_wallet_token");showLoggedIn(false);$("paymentPanel").classList.add("hidden");};
