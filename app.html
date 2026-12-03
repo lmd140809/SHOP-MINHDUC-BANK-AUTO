@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#07080c">
 <title>APP — SHOP MINHDUC</title>
+<meta name="description" content="Khám phá ứng dụng Android và iPhone tại MINHDUC STORE. Giá bán rõ ràng, mua hàng và nhận link sau thanh toán.">
+<meta property="og:title" content="MINHDUC STORE | Premium Digital Shop">
+<meta property="og:description" content="Khám phá ứng dụng Android và iPhone tại MINHDUC STORE. Giá bán rõ ràng, mua hàng và nhận link sau thanh toán.">
+<meta property="og:type" content="website">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -354,6 +358,7 @@ body.drawer-open{overflow:hidden}
     <a href="index.html" class="drawer-link"><span class="drawer-link-icon">⌂</span><span><b>Cửa hàng</b><small>Khám phá sản phẩm</small></span><i>›</i></a>
     <a href="app.html" class="drawer-link active"><span class="drawer-link-icon">▣</span><span><b>Ứng dụng APP</b><small>Danh sách ứng dụng</small></span><i>›</i></a>
     <a href="account.html" class="drawer-link"><span class="drawer-link-icon">◉</span><span><b>Tài khoản</b><small>Đơn hàng và thông tin</small></span><i>›</i></a>
+    <a href="wallet.html#history" class="drawer-link"><span class="drawer-link-icon">↻</span><span><b>Lịch sử giao dịch</b><small>Nạp tiền và số dư</small></span><i>›</i></a>
     <a href="wallet.html" class="drawer-link"><span class="drawer-link-icon">▤</span><span><b>Ví &amp; Nạp tiền</b><small>Nạp số dư tự động</small></span><i>›</i></a>
     <button type="button" class="drawer-link drawer-contact" id="drawerContact"><span class="drawer-link-icon">♡</span><span><b>Liên hệ hỗ trợ</b><small>Kết nối với MINHDUC</small></span><i>›</i></button>
   </nav>
@@ -476,15 +481,15 @@ function renderAppProducts(){
 
     const countEl = document.getElementById('productCount');
     countEl.innerHTML = searchTerm
-        ? `Tìm thấy <strong>${filtered.length}</strong> app khớp với "${escapeHtml(searchTerm)}"`
-        : `<strong>${filtered.length}</strong> app miễn phí`;
+        ? `Tìm thấy <strong>${filtered.length}</strong> ứng dụng phù hợp`
+        : `<strong>${filtered.length}</strong> ứng dụng đang kinh doanh`;
 
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="empty-state">
                 <div class="empty-icon">📱</div>
                 <h3>Chưa có app nào</h3>
-                <p>Hiện chưa có ứng dụng trong mục APP. Vui lòng quay lại sau.</p>
+                <p>Hiện chưa có ứng dụng đang kinh doanh. Vui lòng quay lại sau.</p>
             </div>`;
         return;
     }
@@ -492,7 +497,7 @@ function renderAppProducts(){
     grid.innerHTML = filtered.map((p,i)=>{
         const id = encodeURIComponent(p.id ?? '');
         const name = escapeHtml(p.name || 'Ứng dụng');
-        const desc = escapeHtml(p.desc || 'Ứng dụng miễn phí.');
+        const desc = escapeHtml(p.desc || 'Ứng dụng MINHDUC STORE.');
         const img = escapeHtml(p.image || '');
         return `
             <article class="product-card" style="animation-delay:${Math.min(i*50,400)}ms"
@@ -500,27 +505,31 @@ function renderAppProducts(){
                 <div class="card-thumb-wrap">
                     <img src="${img}" class="card-thumb" alt="${name}" loading="lazy"
                          onerror="this.style.opacity='0.2';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 250%22%3E%3Crect fill=%22%231a1f2b%22 width=%22400%22 height=%22250%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22%237b8397%22 font-size=%2220%22 font-family=%22monospace%22 font-weight=%22bold%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3ENO_IMAGE%3C/text%3E%3C/svg%3E'">
-                    <div class="free-badge">FREE</div>
+                    <div class="free-badge" style="background:linear-gradient(135deg,#eab308,#f59e0b)">BÁN</div>
                 </div>
                 <div class="card-tags">
-                    <span>APP</span><span class="dot"></span><span>Miễn phí</span>
+                    <span>APP</span><span class="dot"></span><span>SẢN PHẨM CÓ PHÍ</span>
                 </div>
                 <h3 class="card-title">${name}</h3>
                 <p class="card-desc">${desc}</p>
-                <div class="product-price"><span class="free-tag">FREE</span></div>
+                <div class="product-price">${Number(p.price||0).toLocaleString("vi-VN")}đ</div>
                 <a href="detail.html?id=${id}" class="btn-view" onclick="event.stopPropagation()">
-                    <span>Xem app</span><span class="arrow">→</span>
+                    <span>Xem sản phẩm</span><span class="arrow">→</span>
                 </a>
             </article>`;
     }).join('');
 }
 
-function loadAppProducts(silent=false){
+async function loadAppProducts(silent=false){
     const grid = document.getElementById('productGrid');
     if (!silent) grid.innerHTML = skeletonHTML(4);
     try {
-        const all = API_SERVER.getAll() || [];
-        allAppProducts = all.filter(p => String(p.category||'').toLowerCase() === 'app');
+        const response = await fetch("/api/products");
+        const data = await response.json().catch(()=>({}));
+        if (!response.ok) throw new Error(data.error || "Không tải được danh sách ứng dụng");
+        allAppProducts = (data.products || [])
+          .filter(p => String(p.category||"").toLowerCase() === "app" && Number(p.price) >= 1000)
+          .map(p => ({...p,id:String(p.id),desc:p.description||"",image:p.image_url||"",price:Number(p.price)}));
         renderAppProducts();
     } catch(e){
         console.error(e);

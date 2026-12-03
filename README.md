@@ -61,3 +61,21 @@ Giá mặc định trong `src/catalog.js` hiện là 30.000đ/sản phẩm; sử
 
 ## Render deployment note (database auto-initialization)
 The server now runs the idempotent `database/schema.sql` migration and synchronizes the paid catalog before it starts accepting requests. Keep the Render `Build Command` as `npm install` and `Start Command` as `npm start`. Do not delete or recreate the PostgreSQL database. Ensure `DATABASE_URL` points to the intended Render PostgreSQL database.
+
+
+## PRO MAX additions
+- APP listing now reads the paid catalog from PostgreSQL (`GET /api/products`) instead of the old browser-only sample store.
+- Catalog seeding is insert-only on startup so admin edits to prices, names, links, and active status are not overwritten on every deploy.
+- `/admin.html` provides protected dashboard, product management (soft-hide), customer listing and account lock/unlock, purchase orders, deposit records, login activity, and admin audit history.
+- Set `ADMIN_EMAILS` to a comma-separated allowlist of exact admin email addresses in Render. No public registration can grant admin access.
+- Account page supports password changes. Password changes increment `token_version`, invalidating older login tokens.
+- Existing purchased users retain download access even if a product is later hidden from new sales.
+- Product listings and purchase API reject prices below 1,000 VND. Admin product delivery URLs must use HTTPS.
+- Added login and admin audit tables through additive, re-runnable SQL. Existing users, balances, deposits, wallet ledger, and purchases are not dropped.
+
+## Deploy
+1. Back up your Render PostgreSQL database before deploying.
+2. Add `ADMIN_EMAILS` in Render Environment with the exact email used for your admin account.
+3. Deploy the updated source. Startup runs additive schema initialization before opening the HTTP port.
+4. Visit `/admin.html` and sign in with the allowlisted admin account.
+5. Verify `/health`, product listing, a test purchase using a test account, and ApiPay Sandbox webhook before production payment testing.
