@@ -79,3 +79,13 @@ The server now runs the idempotent `database/schema.sql` migration and synchroni
 3. Deploy the updated source. Startup runs additive schema initialization before opening the HTTP port.
 4. Visit `/admin.html` and sign in with the allowlisted admin account.
 5. Verify `/health`, product listing, a test purchase using a test account, and ApiPay Sandbox webhook before production payment testing.
+
+
+## Bản vá kiểm tra source (03/12/2026)
+- Sửa biểu thức kiểm tra email đăng ký.
+- Giữ phiên đăng nhập khi lỗi mạng/lỗi máy chủ tạm thời; chỉ xóa token khi API trả 401.
+- Escape dữ liệu tên sản phẩm và giới hạn giao thức ảnh trong trang tài khoản.
+- Khóa hàng số dư người dùng trong giao dịch mua để tuần tự hóa các lần nhấn mua đồng thời.
+- Webhook chỉ cộng tiền cho đơn nạp đang ở trạng thái `PENDING`; không tự khôi phục đơn `FAILED` hoặc `EXPIRED`.
+
+Cần chạy thử trên môi trường staging với PostgreSQL và cấu hình ApiPay thật trước khi triển khai production.
