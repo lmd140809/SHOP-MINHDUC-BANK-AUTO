@@ -3,7 +3,7 @@ export const catalog = [
   {
     "id": "1",
     "name": "REGEDIT IPHONE",
-    "description": "HỖ TRỢ KÉO TÂM KHÔNG PHẢI PHẦN MỀM THỨ 3",
+    "description": "⚙️FILE TỐI ƯU THIẾT BỊ\nKHÔNG PHẢI PHẦN MỀM THỨ 3",
     "image_url": "/assets/products/regeditiphone.png",
     "downloads": 1250,
     "category": "regedit",
@@ -13,7 +13,7 @@ export const catalog = [
   {
     "id": "2",
     "name": "REGEDIT ANDROI",
-    "description": "HỖ TRỢ KÉO TÂM KHÔNG PHẢI PHẦN MỀM THỨ 3",
+    "description": "⚙️FILE TỐI ƯU THIẾT BỊ\nKHÔNG PHẢI PHẦN MỀM THỨ 3",
     "image_url": "/assets/products/regeditandroid.png",
     "downloads": 980,
     "category": "regedit",
@@ -23,22 +23,22 @@ export const catalog = [
   {
     "id": "3",
     "name": "REGEDIT IPHONE SUPER",
-    "description": "TỐI ƯU TRẢI NGHIỆM VÀ ĐỘ NHẠY IPHONE",
-    "image_url": "https://cdn.upanhlaylink.com/i/Rlih7hNH.png",
+    "description": "⚙️FILE TỐI ƯU THIẾT BỊ THAY ĐỔI DPI MÁY\nKHÔNG PHẢI PHẦN MỀM THỨ 3",
+    "image_url": "/assets/products/regeditiphonesuper.png",
     "downloads": 850,
     "category": "regedit",
     "fileUrl": "https://www.mediafire.com/file/6p1s62ma9g2a15u/REGEDIT+IPHONE+SUPER.voicecontrolcommands/file",
-    "price": 30000
+    "price": 50000
   },
   {
     "id": "4",
     "name": "REGEDIT ANDROI SUPER",
-    "description": "TỐI ƯU TRẢI NGHIỆM VÀ ĐỘ NHẠY ANDROID",
-    "image_url": "https://cdn.upanhlaylink.com/i/lqJyzvTF.png",
+    "description": "⚙️FILE TỐI ƯU THIẾT BỊ THAY ĐỔI DPI MÁY\nKHÔNG PHẢI PHẦN MỀM THỨ 3",
+    "image_url": "/assets/products/regeditandroidsuper.png",
     "downloads": 750,
     "category": "regedit",
     "fileUrl": "https://www.mediafire.com/file/5p2qo49pa3hvuc1/REGEDIT+ANDROI+SUPER.crt/file",
-    "price": 30000
+    "price": 50000
   },
   {
     "id": "5",
