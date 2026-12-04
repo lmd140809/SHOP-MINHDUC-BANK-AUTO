@@ -22,6 +22,11 @@ export async function initializeDatabase() {
        WHERE products.id IN (11,12,13,14)`,
       [p.id,p.name,p.description,p.price,p.category,p.image_url,p.fileUrl,p.active !== false,p.downloads||0]
     );
+    if (p.videoUrl) {
+      await pool.query("UPDATE products SET video_url=$2 WHERE id=$1", [p.id, p.videoUrl]);
+    } else if (["aimlock", "app"].includes(String(p.category || "").toLowerCase())) {
+      await pool.query("UPDATE products SET video_url=NULL WHERE id=$1", [p.id]);
+    }
   }
 
   await pool.query(

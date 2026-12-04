@@ -8,7 +8,8 @@ export const catalog = [
     "downloads": 1250,
     "category": "regedit",
     "fileUrl": "https://www.mediafire.com/file/w3py3hxufe5h0gf/REGEDIT+IPHONE.mobileconfig/file",
-    "price": 30000
+    "price": 30000,
+    "videoUrl": "https://github.com/lmd140809/SHOP-MINHDUC-BANK-AUTO/releases/download/video-v1/regedit-iphone.mp4"
   },
   {
     "id": "2",
@@ -18,7 +19,8 @@ export const catalog = [
     "downloads": 980,
     "category": "regedit",
     "fileUrl": "https://www.mediafire.com/file/37tta4gpokwq7l3/REGEDIT+ANDROI.crt/file",
-    "price": 30000
+    "price": 30000,
+    "videoUrl": "https://github.com/lmd140809/SHOP-MINHDUC-BANK-AUTO/releases/download/video-v1/regedit-android.mp4"
   },
   {
     "id": "3",
@@ -28,7 +30,8 @@ export const catalog = [
     "downloads": 850,
     "category": "regedit",
     "fileUrl": "https://www.mediafire.com/file/6p1s62ma9g2a15u/REGEDIT+IPHONE+SUPER.voicecontrolcommands/file",
-    "price": 30000
+    "price": 30000,
+    "videoUrl": "https://github.com/lmd140809/SHOP-MINHDUC-BANK-AUTO/releases/download/video-v1/regedit-iphone-super.mp4"
   },
   {
     "id": "4",
@@ -38,7 +41,8 @@ export const catalog = [
     "downloads": 750,
     "category": "regedit",
     "fileUrl": "https://www.mediafire.com/file/5p2qo49pa3hvuc1/REGEDIT+ANDROI+SUPER.crt/file",
-    "price": 30000
+    "price": 30000,
+    "videoUrl": "https://github.com/lmd140809/SHOP-MINHDUC-BANK-AUTO/releases/download/video-v1/regedit-android-super.mp4"
   },
   {
     "id": "5",
@@ -48,7 +52,8 @@ export const catalog = [
     "downloads": 650,
     "category": "nhetam",
     "fileUrl": "https://www.mediafire.com/file/tnwqxwuy8t5ty9e/NHE_TAM_IPHONE.mobileconfig/file",
-    "price": 30000
+    "price": 30000,
+    "videoUrl": "https://github.com/lmd140809/SHOP-MINHDUC-BANK-AUTO/releases/download/video-v1/nhe-tam-iphone.mp4"
   },
   {
     "id": "6",
@@ -58,7 +63,8 @@ export const catalog = [
     "downloads": 620,
     "category": "nhetam",
     "fileUrl": "https://www.mediafire.com/file/6qgslh5dwdbc3ie/NHE_TAM_ANDROID.xml/file",
-    "price": 30000
+    "price": 30000,
+    "videoUrl": "https://github.com/lmd140809/SHOP-MINHDUC-BANK-AUTO/releases/download/video-v1/nhe-tam-android.mp4"
   },
   {
     "id": "9",
