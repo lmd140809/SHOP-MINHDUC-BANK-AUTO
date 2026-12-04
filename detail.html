@@ -430,11 +430,14 @@ async function revealPurchasedLink(id){
     const data=await api('/products/'+encodeURIComponent(id)+'/download');
     if(!data.url)throw new Error('Máy chủ chưa trả link sản phẩm.');
     const safeUrl=escapeHtml(data.url);
+    const videoUrl=data.videoUrl?escapeHtml(data.videoUrl):"";
+    const tutorial=videoUrl?`<div style="margin-top:18px"><h4>🎬 VIDEO HƯỚNG DẪN CÀI ĐẶT</h4><video controls playsinline preload="metadata" style="width:100%;max-height:420px;border-radius:14px;background:#080a10" src="${videoUrl}">Trình duyệt không hỗ trợ video.</video><p style="font-size:12px;color:var(--muted)">Video hướng dẫn riêng cho sản phẩm bạn vừa mua.</p></div>`:`<p style="margin-top:14px">Admin chưa thêm video hướng dẫn cho sản phẩm này.</p>`;
     box.innerHTML=`<div class="features" style="margin-top:18px;border:1px solid rgba(16,185,129,.45)">
       <h4>✅ MUA HÀNG THÀNH CÔNG</h4>
       <p>Sản phẩm đã được thêm vào tài khoản của bạn.</p>
       <a class="btn-buy" href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:linear-gradient(145deg,#10b981,#059669);color:#07130e">🔗 MỞ LINK TẢI SẢN PHẨM</a>
       <p style="font-size:12px;word-break:break-all;margin-top:12px">Link sản phẩm: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></p>
+      ${tutorial}
       <button type="button" class="btn-buy" id="copyProductLink" style="margin-top:10px">📋 SAO CHÉP LINK</button>
       <a href="account.html" style="display:block;text-align:center;margin-top:14px;color:var(--accent)">Xem đơn hàng trong Tài khoản</a>
     </div>`;
@@ -499,9 +502,10 @@ async function initDetail(){
           <h2>Thông tin sản phẩm</h2>
           <div class="description-text">${desc}</div>
         </div>
+        ${p.video_url ? `<div class="description-block" style="margin-top:18px"><h2>🎬 Video hướng dẫn cài đặt</h2><video controls playsinline preload="metadata" style="width:100%;max-height:360px;border-radius:14px;background:#080a10" src="${escapeHtml(p.video_url)}">Trình duyệt không hỗ trợ video.</video></div>` : ''}
         <div class="features"><h4>📌 Quyền lợi khi mua tại MINHDUC</h4><ul>
           <li>Đăng nhập tài khoản để mua sản phẩm</li><li>Thanh toán trực tiếp bằng số dư ví</li>
-          <li>Sau khi mua, link nhận sản phẩm hiển thị ngay tại đây</li><li>Lịch sử và quyền tải được lưu trong Tài khoản</li>
+          <li>Sau khi mua, link tải file và video cách cài được hiển thị ngay tại đây</li><li>Lịch sử và quyền tải được lưu trong Tài khoản</li>
         </ul></div>
         <button class="btn-buy" id="buyButton" type="button">🔒 Mua ngay · ${price}</button>
         <p class="login-hint">Bạn sẽ được yêu cầu đăng nhập trước khi thanh toán.</p>
