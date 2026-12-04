@@ -499,11 +499,17 @@ async function initDetail(){
           <h2>Thông tin sản phẩm</h2>
           <div class="description-text">${desc}</div>
         </div>
-        ${(['1','2'].includes(String(p.id)) ? `
+        ${(['1','2','3','4'].includes(String(p.id)) ? `
         <div class="features"><h4>⚙️ Tác Dụng Của File</h4><ul>
+          ${(['3','4'].includes(String(p.id)) ? `
+          <li>TỐI ƯU THIẾT BỊ</li>
           <li>GIẢM LAG</li>
           <li>THAY ĐỔI DPI</li>
           <li>TỐI ƯU HIỆU NĂNG</li>
+          <li>TINH CHỈNH ĐỘ NHẠY</li>` : `
+          <li>GIẢM LAG</li>
+          <li>THAY ĐỔI DPI</li>
+          <li>TỐI ƯU HIỆU NĂNG</li>`)}
         </ul></div>` : `
         <div class="features"><h4>📌 Quyền lợi khi mua tại MINHDUC</h4><ul>
           <li>Đăng nhập tài khoản để mua sản phẩm</li><li>Thanh toán trực tiếp bằng số dư ví</li>
