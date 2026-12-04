@@ -499,10 +499,16 @@ async function initDetail(){
           <h2>Thông tin sản phẩm</h2>
           <div class="description-text">${desc}</div>
         </div>
+        ${(['1','2'].includes(String(p.id)) ? `
+        <div class="features"><h4>⚙️ Tác Dụng Của File</h4><ul>
+          <li>GIẢM LAG</li>
+          <li>THAY ĐỔI DPI</li>
+          <li>TỐI ƯU HIỆU NĂNG</li>
+        </ul></div>` : `
         <div class="features"><h4>📌 Quyền lợi khi mua tại MINHDUC</h4><ul>
           <li>Đăng nhập tài khoản để mua sản phẩm</li><li>Thanh toán trực tiếp bằng số dư ví</li>
           <li>Sau khi mua, link nhận sản phẩm hiển thị ngay tại đây</li><li>Lịch sử và quyền tải được lưu trong Tài khoản</li>
-        </ul></div>
+        </ul></div>`)}
         <button class="btn-buy" id="buyButton" type="button">🔒 Mua ngay · ${price}</button>
         <p class="login-hint">Bạn sẽ được yêu cầu đăng nhập trước khi thanh toán.</p>
         <div id="purchaseResult"></div>
