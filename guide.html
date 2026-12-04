@@ -1,50 +1,16 @@
 <!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18"><title>Cách cài - MINHDUC SHOP</title>
-<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/css/premium.css">
-<style>
-:root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 90% 0,#12305b55,transparent 36%),#080d18;color:#f4f7ff;font:15px system-ui,-apple-system,sans-serif;padding:24px 15px 70px}
-.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.top a{color:#7dd3fc;text-decoration:none}.hero{padding:34px 0 20px}.eyebrow{color:#60a5fa;font-size:12px;font-weight:800;letter-spacing:2px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:12px 0}.muted{color:#9eabc0;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.card{padding:18px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(145deg,#14243a,#0d1524);min-width:0}
-.card h2{font-size:17px;margin:0 0 10px}.card video{display:block;width:100%;max-height:360px;border-radius:12px;background:#05070b}
-.tag{display:inline-block;font-size:10px;letter-spacing:1px;color:#93c5fd;background:#1d4ed833;padding:5px 8px;border-radius:7px;margin-bottom:10px}
-.btn{display:inline-flex;margin-top:12px;padding:11px 14px;border-radius:11px;background:#2563eb;color:white;text-decoration:none;font-weight:800}
-.state{padding:22px;border:1px solid #ffffff18;border-radius:16px;background:#111827;color:#b7c2d5;line-height:1.7}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:15px}.top{align-items:flex-start}}
-</style></head>
-<body><main class="wrap">
-<div class="top"><b>MINHDUC SHOP</b><a href="index.html">← Về cửa hàng</a></div>
-<header class="hero"><div class="eyebrow">CUSTOMER INSTALLATION CENTER</div><h1>Cách cài sản phẩm</h1>
-<p class="muted">Video hướng dẫn được mở khóa theo từng sản phẩm bạn đã mua. Đăng nhập đúng tài khoản đã thanh toán để xem.</p></header>
-<div id="guideState" class="state">Đang kiểm tra tài khoản và quyền xem hướng dẫn...</div>
-<section id="guideGrid" class="grid" hidden></section>
-</main>
-<script>
-const TOKEN_KEY='md_wallet_token';
-const token=()=>{try{return localStorage.getItem(TOKEN_KEY)||''}catch(_){return ''}};
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function loadGuides(){
- const state=document.getElementById('guideState'),grid=document.getElementById('guideGrid');
- const t=token();
- if(!t){state.innerHTML='Bạn cần <a href="account.html" style="color:#7dd3fc">đăng nhập</a> bằng tài khoản đã mua sản phẩm để xem hướng dẫn.';return;}
- try{
-  const r=await fetch('/api/products/me/purchases',{headers:{Authorization:'Bearer '+t},cache:'no-store'});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(d.error||'Không thể kiểm tra quyền truy cập.');
-  const purchases=Array.isArray(d.purchases)?d.purchases:[];
-  const guides=purchases.filter(p=>p.video_url);
-  const support=purchases.filter(p=>['aimlock','app'].includes(String(p.category||'').toLowerCase()));
-  let html=guides.map(p=>`<article class="card"><span class="tag">ĐÃ MUA · ĐÃ MỞ KHÓA</span><h2>${esc(p.name)}</h2><video controls playsinline preload="metadata" src="${esc(p.video_url)}">Trình duyệt không hỗ trợ video.</video><p class="muted">Hướng dẫn dành riêng cho khách đã mua sản phẩm này.</p></article>`).join('');
-  html+=support.map(p=>`<article class="card"><span class="tag">ĐÃ MUA · HỖ TRỢ RIÊNG</span><h2>${esc(p.name)}</h2><p class="muted">Sản phẩm này không dùng video hướng dẫn. Admin sẽ hỗ trợ bạn trực tiếp 1/1.</p><a class="btn" href="https://zalo.me/0358648824" target="_blank" rel="noopener noreferrer">💬 Liên hệ Admin hỗ trợ</a></article>`).join('');
-  if(!html){state.textContent='Tài khoản này chưa có sản phẩm đã mua được mở khóa hướng dẫn. Hãy mua sản phẩm trước, sau đó quay lại mục Cách cài.';return;}
-  grid.innerHTML=html;grid.hidden=false;state.hidden=true;
- }catch(e){state.textContent=e.message||'Có lỗi khi tải hướng dẫn. Vui lòng thử lại.';}
-}
-loadGuides();
-</script></body></html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>Hướng dẫn mua hàng - MINHDUC SHOP</title><meta name="description" content="Hướng dẫn đăng ký, nạp ví, mua và tải sản phẩm trên MINHDUC SHOP."><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/css/premium.css"><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#12305b55,transparent 36%),#080d18;color:#f4f7ff;font:15px system-ui,-apple-system,sans-serif;padding:28px 16px 70px}.wrap{max-width:920px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top a,.step a{color:#7dd3fc;text-decoration:none}.hero{padding:36px 0 22px}.eyebrow{color:#60a5fa;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:12px 0}.hero p,.muted{color:#9eabc0;line-height:1.7}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{padding:20px;border:1px solid #ffffff16;border-radius:20px;background:linear-gradient(145deg,#14243a,#0d1524);min-width:0}.num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#1d4ed833;color:#7dd3fc;font-weight:900}.step h2{font-size:17px;margin:14px 0 7px}.step p{color:#a8b4c8;line-height:1.65;font-size:14px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta a{padding:13px 17px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#0891b2);color:white;text-decoration:none;font-weight:800}.cta a.secondary{background:#202d41}.faq{margin-top:28px}.faq details{padding:16px 0;border-bottom:1px solid #ffffff17}.faq summary{font-weight:800;cursor:pointer}.faq p{color:#a8b4c8;line-height:1.7}@media(max-width:560px){body{padding:20px 14px 50px}.steps{grid-template-columns:1fr}.top{align-items:flex-start}.step{padding:17px}}
+
+/* MINHDUC PERSONAL BRAND PHOTO */
+.brand-logo,.md-menu-logo{overflow:hidden;isolation:isolate}
+.brand-logo::before,.brand-logo::after{display:none!important}
+.md-brand-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;border-radius:inherit}
+.md-menu-logo .md-brand-photo{width:100%;height:100%;object-fit:cover}
+
+</style></head><body><main class="wrap"><div class="top"><b>MINHDUC SHOP</b><a href="index.html">← Về cửa hàng</a></div><header class="hero"><div class="eyebrow">CUSTOMER GUIDE · 3 BƯỚC</div><h1>Mua hàng dễ dàng,<br>nhận sản phẩm nhanh chóng.</h1><p>Làm theo các bước dưới đây để đăng ký, nạp ví, mua sản phẩm và tải lại bất cứ lúc nào trong tài khoản.</p><div class="cta"><a href="index.html#storeProducts">Khám phá sản phẩm →</a><a class="secondary" href="account.html">Đăng nhập / Đăng ký</a></div></header><section class="steps">
+<article class="step"><div class="num">01</div><h2>Đăng ký tài khoản</h2><p>Mở trang Tài khoản, nhập email và mật khẩu tối thiểu 10 ký tự, chọn Tạo tài khoản. Sau đó đăng nhập để sử dụng ví và lưu đơn mua.</p><a href="account.html">Mở Tài khoản →</a></article>
+<article class="step"><div class="num">02</div><h2>Nạp tiền vào ví</h2><p>Vào Ví / Nạp tiền, chọn hoặc nhập số tiền từ 10.000đ. Tạo yêu cầu, quét QR hoặc mở trang thanh toán ApiPay và chuyển đúng số tiền, đúng nội dung.</p><a href="wallet.html">Nạp tiền ngay →</a></article>
+<article class="step"><div class="num">03</div><h2>Chọn và xác nhận mua</h2><p>Trong cửa hàng, tìm sản phẩm rồi bấm Mua ngay. Kiểm tra tên, giá, số dư và số dư còn lại trước khi xác nhận thanh toán.</p><a href="index.html#storeProducts">Đi đến cửa hàng →</a></article>
+<article class="step"><div class="num">04</div><h2>Tải sản phẩm đã mua</h2><p>Khi máy chủ xác nhận mua thành công, link tải được cung cấp và sản phẩm lưu trong mục Đơn hàng đã mua. Bạn có thể quay lại tài khoản để tải lại.</p><a href="account.html#orders">Xem đơn hàng →</a></article>
+</section><section class="faq"><h2>Câu hỏi thường gặp</h2><details><summary>Đã chuyển khoản nhưng ví chưa tăng?</summary><p>Giao dịch chỉ được cộng tiền sau khi máy chủ nhận và xác minh webhook ApiPay hợp lệ. Hãy chờ một chút rồi bấm Kiểm tra trạng thái trong trang Ví. Không chuyển thêm tiền với cùng một yêu cầu khi chưa kiểm tra.</p></details><details><summary>Tôi mua rồi nhưng không thấy link tải?</summary><p>Mở Tài khoản → Đơn hàng đã mua. Máy chủ kiểm tra quyền sở hữu trước khi cấp link. Nếu link chưa sẵn sàng, thử tải lại sau hoặc liên hệ kênh hỗ trợ đang được công bố trên website.</p></details><details><summary>Có thể tải sản phẩm chưa mua không?</summary><p>Không. API chỉ cấp link tải cho tài khoản đã có đơn mua hợp lệ.</p></details><details><summary>Tôi quên mật khẩu?</summary><p>Hiện source backend cung cấp chức năng đổi mật khẩu khi đã đăng nhập; chưa thấy API khôi phục mật khẩu qua email. Hãy liên hệ hỗ trợ thực tế trên website để được hướng dẫn.</p></details></section></main></body></html>

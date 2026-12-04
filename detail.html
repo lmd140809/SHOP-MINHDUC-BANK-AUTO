@@ -379,7 +379,7 @@ body{padding-bottom:118px}
 <div class="md-menu-shade" id="mdMenuShade"></div>
 <aside class="md-menu-drawer" id="mdMenuDrawer" aria-label="Menu MINHDUC">
 <div class="md-menu-head"><div class="md-menu-logo"><img class="md-brand-photo" src="assets/minhduc-profile.jpg" alt="MINHDUC SHOP"></div><div class="md-menu-brand">MINHDUC STORE<small>PREMIUM DIGITAL SHOP</small></div><button class="md-menu-close" id="mdMenuClose" aria-label="Đóng">×</button></div>
-<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="guide.html"><span>▶</span>Cách cài</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
+<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
 <div class="md-menu-foot">SECURE · FAST · PREMIUM</div></aside>
 <script>
 (()=>{const t=document.getElementById('mdMenuTrigger'),d=document.getElementById('mdMenuDrawer'),s=document.getElementById('mdMenuShade'),c=document.getElementById('mdMenuClose');if(!t||!d||!s)return;const set=v=>{d.classList.toggle('open',v);s.classList.toggle('open',v);t.setAttribute('aria-expanded',String(v));document.body.classList.toggle('md-menu-open',v)};t.addEventListener('click',()=>set(!d.classList.contains('open')));c?.addEventListener('click',()=>set(false));s.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
@@ -430,18 +430,11 @@ async function revealPurchasedLink(id){
     const data=await api('/products/'+encodeURIComponent(id)+'/download');
     if(!data.url)throw new Error('Máy chủ chưa trả link sản phẩm.');
     const safeUrl=escapeHtml(data.url);
-    const videoUrl=data.videoUrl?escapeHtml(data.videoUrl):"";
-    const category=String(data.category||"").toLowerCase();
-    const needsOneToOne=["aimlock","app"].includes(category);
-    const tutorial=videoUrl?`<div style="margin-top:18px"><h4>🎬 VIDEO HƯỚNG DẪN CÀI ĐẶT</h4><video controls playsinline preload="metadata" style="width:100%;max-height:420px;border-radius:14px;background:#080a10" src="${videoUrl}">Trình duyệt không hỗ trợ video.</video><p style="font-size:12px;color:var(--muted)">Video hướng dẫn chỉ dành cho khách đã mua sản phẩm.</p><a href="guide.html" style="display:inline-block;margin-top:8px;color:var(--accent)">Mở mục Cách cài →</a></div>`:"";
-    const support=needsOneToOne?`<a href="https://zalo.me/0358648824" target="_blank" rel="noopener noreferrer" class="btn-buy" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:linear-gradient(145deg,#2563eb,#1d4ed8);color:#fff">💬 LIÊN HỆ ADMIN HỖ TRỢ 1/1</a>`:"";
     box.innerHTML=`<div class="features" style="margin-top:18px;border:1px solid rgba(16,185,129,.45)">
       <h4>✅ MUA HÀNG THÀNH CÔNG</h4>
       <p>Sản phẩm đã được thêm vào tài khoản của bạn.</p>
       <a class="btn-buy" href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:linear-gradient(145deg,#10b981,#059669);color:#07130e">🔗 MỞ LINK TẢI SẢN PHẨM</a>
       <p style="font-size:12px;word-break:break-all;margin-top:12px">Link sản phẩm: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></p>
-      ${tutorial}
-      ${support}
       <button type="button" class="btn-buy" id="copyProductLink" style="margin-top:10px">📋 SAO CHÉP LINK</button>
       <a href="account.html" style="display:block;text-align:center;margin-top:14px;color:var(--accent)">Xem đơn hàng trong Tài khoản</a>
     </div>`;
@@ -506,10 +499,9 @@ async function initDetail(){
           <h2>Thông tin sản phẩm</h2>
           <div class="description-text">${desc}</div>
         </div>
-        ${p.video_url ? `<div class="description-block" style="margin-top:18px"><h2>🎬 Video hướng dẫn cài đặt</h2><video controls playsinline preload="metadata" style="width:100%;max-height:360px;border-radius:14px;background:#080a10" src="${escapeHtml(p.video_url)}">Trình duyệt không hỗ trợ video.</video></div>` : ''}
         <div class="features"><h4>📌 Quyền lợi khi mua tại MINHDUC</h4><ul>
           <li>Đăng nhập tài khoản để mua sản phẩm</li><li>Thanh toán trực tiếp bằng số dư ví</li>
-          <li>Sau khi mua, link tải và quyền xem hướng dẫn phù hợp sẽ được mở khóa</li><li>Lịch sử và quyền tải được lưu trong Tài khoản</li>
+          <li>Sau khi mua, link nhận sản phẩm hiển thị ngay tại đây</li><li>Lịch sử và quyền tải được lưu trong Tài khoản</li>
         </ul></div>
         <button class="btn-buy" id="buyButton" type="button">🔒 Mua ngay · ${price}</button>
         <p class="login-hint">Bạn sẽ được yêu cầu đăng nhập trước khi thanh toán.</p>
