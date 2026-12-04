@@ -39,7 +39,9 @@ router.post("/:id/buy", requireAuth, async (req,res,next) => {
 
 router.get("/me/purchases", requireAuth, async (req,res,next)=>{
   try {
-    const r=await pool.query(`SELECT p.id,p.product_id,p.price,p.created_at,pr.name,pr.image_url
+    const r=await pool.query(`SELECT p.id,p.product_id,p.price,p.created_at,pr.name,pr.image_url,
+             CASE WHEN LOWER(pr.category) IN ('regedit','nhetam') THEN pr.video_url ELSE NULL END AS video_url,
+             pr.category
       FROM purchases p JOIN products pr ON pr.id=p.product_id
       WHERE p.user_id=$1 ORDER BY p.created_at DESC`,[Number(req.user.sub)]);
     res.json({purchases:r.rows});
@@ -48,15 +50,18 @@ router.get("/me/purchases", requireAuth, async (req,res,next)=>{
 
 router.get("/:id/download", requireAuth, async (req,res,next)=>{
   try {
-    const r=await pool.query(`SELECT pr.file_url FROM purchases pu
+    const r=await pool.query(`SELECT pr.file_url, pr.video_url, pr.category FROM purchases pu
       JOIN products pr ON pr.id=pu.product_id
       WHERE pu.user_id=$1 AND pu.product_id=$2`,
       [Number(req.user.sub),String(req.params.id)]);
     if(!r.rowCount)return res.status(403).json({error:"Bạn cần mua sản phẩm trước khi tải."});
-    const url=String(r.rows[0].file_url||"");
+    const product=r.rows[0];
+    const url=String(product.file_url||"");
     if(!/^https:\/\//i.test(url))return res.status(503).json({error:"Admin chưa cấu hình link tải."});
     await pool.query("UPDATE products SET downloads=downloads+1 WHERE id=$1",[String(req.params.id)]);
-    res.json({url});
+    const videoUrl=["regedit","nhetam"].includes(String(product.category||"").toLowerCase())
+      ? (String(product.video_url||"") || null) : null;
+    res.json({url,videoUrl,category:product.category});
   } catch(e){next(e);}
 });
 export default router;
