@@ -19,7 +19,7 @@ export async function initializeDatabase() {
          file_url=EXCLUDED.file_url,
          active=EXCLUDED.active,
          downloads=GREATEST(products.downloads, EXCLUDED.downloads)
-       WHERE products.id IN (11,12,13,14)`,
+       WHERE products.id IN (1,2,11,12,13,14)`,
       [p.id,p.name,p.description,p.price,p.category,p.image_url,p.fileUrl,p.active !== false,p.downloads||0]
     );
   }
