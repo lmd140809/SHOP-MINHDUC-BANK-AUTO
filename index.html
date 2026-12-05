@@ -770,6 +770,16 @@ body{padding-bottom:24px}
 .md-menu-logo .md-brand-photo{width:100%;height:100%;object-fit:cover}
 
 </style>
+
+<style id="md-drawer-polish">
+.drawer-section-label{margin:18px 4px 10px;color:#818ba0;font:800 9px/1.2 'JetBrains Mono',monospace;letter-spacing:1.5px}
+.site-drawer{width:min(410px,calc(100vw - 22px));padding:22px 19px 18px;border-radius:30px;background:radial-gradient(ellipse at 100% 0%,rgba(242,195,22,.09),transparent 38%),linear-gradient(155deg,#171d2a 0%,#101622 52%,#0a0e16 100%);border-color:rgba(255,255,255,.1);box-shadow:0 32px 100px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.055)}
+.drawer-head{padding:5px 3px 19px}.drawer-logo{width:50px;height:50px;border-radius:16px;box-shadow:0 0 0 1px rgba(242,195,22,.18),0 8px 22px #0006}.drawer-brand strong{font-size:14px;letter-spacing:.35px}.drawer-brand span{font-size:9px;letter-spacing:1.55px}.drawer-close{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.055);font-size:25px;transition:.2s}.drawer-close:hover{background:rgba(255,255,255,.12);transform:rotate(90deg)}
+.drawer-status{margin:17px 2px 3px;padding:12px 14px;border-radius:14px;font-size:10px;letter-spacing:.8px;background:linear-gradient(90deg,rgba(16,185,129,.12),rgba(16,185,129,.045));border-color:rgba(52,211,153,.18)}.drawer-status .status-dot{width:7px;height:7px;box-shadow:0 0 12px rgba(16,185,129,.8)}
+.drawer-links{gap:9px}.drawer-link{min-height:72px;padding:12px 13px;border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border-color:rgba(255,255,255,.065);gap:13px}.drawer-link:hover,.drawer-link.active{transform:translateY(-1px);background:linear-gradient(110deg,rgba(234,179,8,.15),rgba(255,255,255,.035));border-color:rgba(242,195,22,.32);box-shadow:0 9px 24px rgba(0,0,0,.18)}.drawer-link-icon{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,rgba(242,195,22,.17),rgba(242,195,22,.07));border:1px solid rgba(242,195,22,.1);font-size:20px}.drawer-link b{font-size:13px;letter-spacing:-.15px}.drawer-link small{font-size:10px;line-height:1.4;margin-top:2px}.drawer-link i{font-size:20px;transition:transform .2s,color .2s}.drawer-link:hover i{transform:translateX(3px);color:#f2c316}.drawer-contact{border-color:rgba(242,195,22,.2);background:linear-gradient(105deg,rgba(242,195,22,.09),rgba(255,255,255,.025))}.drawer-foot{border-top:1px solid rgba(255,255,255,.07);margin-top:auto;padding:18px 4px 3px;gap:6px;font-size:9px;letter-spacing:1.35px}.drawer-foot span:first-child{color:#c7cfdd;font-weight:800}
+@media(max-height:760px){.site-drawer{top:8px;bottom:8px;padding-top:16px}.drawer-status{margin-top:12px}.drawer-links{gap:7px}.drawer-link{min-height:62px;padding:9px 11px}.drawer-link-icon{width:39px;height:39px}}
+</style>
+
 </head>
 
 <body>
@@ -885,13 +895,14 @@ body{padding-bottom:24px}
     <button class="drawer-close" id="drawerClose" type="button" aria-label="Đóng menu">×</button>
   </div>
   <div class="drawer-status"><span class="status-dot"></span> HỆ THỐNG ĐANG HOẠT ĐỘNG</div>
+  <div class="drawer-section-label">ĐIỀU HƯỚNG CỬA HÀNG</div>
   <nav class="drawer-links">
     <a href="index.html" class="drawer-link active"><span class="drawer-link-icon">⌂</span><span><b>Cửa hàng</b><small>Khám phá sản phẩm</small></span><i>›</i></a>
     <a href="app.html" class="drawer-link"><span class="drawer-link-icon">▣</span><span><b>Ứng dụng APP</b><small>Danh sách ứng dụng</small></span><i>›</i></a>
     <a href="account.html" class="drawer-link"><span class="drawer-link-icon">◉</span><span><b>Tài khoản</b><small>Đơn hàng và thông tin</small></span><i>›</i></a>
     <a href="wallet.html#history" class="drawer-link"><span class="drawer-link-icon">↻</span><span><b>Lịch sử giao dịch</b><small>Nạp tiền và số dư</small></span><i>›</i></a>
     <a href="wallet.html" class="drawer-link"><span class="drawer-link-icon">▤</span><span><b>Ví &amp; Nạp tiền</b><small>Nạp số dư tự động</small></span><i>›</i></a>
-    <button type="button" class="drawer-link drawer-contact" id="drawerContact"><span class="drawer-link-icon">♡</span><span><b>Liên hệ hỗ trợ</b><small>Kết nối với MINHDUC</small></span><i>›</i></button>
+    <a href="contact.html" class="drawer-link drawer-contact" id="drawerContact"><span class="drawer-link-icon">♡</span><span><b>Liên hệ hỗ trợ</b><small>Cộng đồng, TikTok &amp; Zalo chính chủ</small></span><i>↗</i></a>
   </nav>
   <div class="drawer-foot"><span>MINHDUC STORE</span><span>SECURE · FAST · PREMIUM</span></div>
 </aside>
@@ -1178,7 +1189,6 @@ document.addEventListener('DOMContentLoaded', ()=>loadProducts());
   const drawer=document.getElementById('siteDrawer');
   const backdrop=document.getElementById('drawerBackdrop');
   const closeBtn=document.getElementById('drawerClose');
-  const contact=document.getElementById('drawerContact');
   if(!trigger||!drawer||!backdrop)return;
   const setOpen=(open)=>{
     drawer.classList.toggle('open',open);
@@ -1194,7 +1204,6 @@ document.addEventListener('DOMContentLoaded', ()=>loadProducts());
   backdrop.addEventListener('click',()=>setOpen(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
   drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
-  contact?.addEventListener('click',()=>{setOpen(false);document.getElementById('contactNav')?.click();});
 })();
 </script>
 

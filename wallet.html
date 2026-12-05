@@ -53,13 +53,20 @@ body.md-menu-open{overflow:hidden}
 .md-menu-logo .md-brand-photo{width:100%;height:100%;object-fit:cover}
 
 </style>
+
+<style id="md-menu-polish">
+.md-menu-drawer{width:min(410px,calc(100vw - 22px));padding:22px 19px 18px;border-radius:30px;background:radial-gradient(ellipse at 100% 0%,rgba(242,195,22,.09),transparent 38%),linear-gradient(155deg,#171d2a 0%,#101622 52%,#0a0e16 100%);border-color:rgba(255,255,255,.1)}
+.md-menu-section-label{margin:18px 4px 10px;color:#818ba0;font:800 9px/1.2 monospace;letter-spacing:1.5px}.md-menu-head{padding:5px 3px 19px}.md-menu-logo{width:50px;height:50px;border-radius:16px;box-shadow:0 0 0 1px rgba(242,195,22,.18),0 8px 22px #0006}.md-menu-brand{font-size:14px;letter-spacing:.35px}.md-menu-brand small{font-size:9px;letter-spacing:1.55px}.md-menu-close{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.055)}.md-menu-links{gap:9px;margin-top:0}.md-menu-links a{min-height:66px;padding:12px 13px;border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border-color:rgba(255,255,255,.065);font-size:13px}.md-menu-links a:hover{border-color:rgba(242,195,22,.32);background:linear-gradient(110deg,rgba(234,179,8,.15),rgba(255,255,255,.035));transform:translateY(-1px)}.md-menu-links a span{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,rgba(242,195,22,.17),rgba(242,195,22,.07));border:1px solid rgba(242,195,22,.1)}.md-menu-foot{border-top:1px solid rgba(255,255,255,.07);padding-top:18px;font-size:9px;letter-spacing:1.35px}
+@media(max-height:760px){.md-menu-drawer{top:8px;bottom:8px;padding-top:16px}.md-menu-links{gap:7px}.md-menu-links a{min-height:58px;padding:9px 11px}}
+</style>
+
 </head>
 <body>
 <button class="md-menu-btn" id="mdMenuTrigger" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="md-menu-shade" id="mdMenuShade"></div>
 <aside class="md-menu-drawer" id="mdMenuDrawer" aria-label="Menu MINHDUC">
 <div class="md-menu-head"><div class="md-menu-logo"><img class="md-brand-photo" src="assets/minhduc-profile.jpg" alt="MINHDUC SHOP"></div><div class="md-menu-brand">MINHDUC STORE<small>PREMIUM DIGITAL SHOP</small></div><button class="md-menu-close" id="mdMenuClose" aria-label="Đóng">×</button></div>
-<nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="https://zalo.me/0358648824" target="_blank" rel="noopener"><span>♡</span>Liên hệ hỗ trợ</a></nav>
+<div class="md-menu-section-label">ĐIỀU HƯỚNG CỬA HÀNG</div><nav class="md-menu-links"><a href="index.html"><span>⌂</span>Cửa hàng</a><a href="app.html"><span>▣</span>Ứng dụng APP</a><a href="account.html"><span>◉</span>Tài khoản &amp; đơn hàng</a><a href="wallet.html"><span>▤</span>Ví / Nạp tiền</a><a href="wallet.html#history"><span>↻</span>Lịch sử giao dịch</a><a href="contact.html"><span>♡</span>Liên hệ hỗ trợ</a></nav>
 <div class="md-menu-foot">SECURE · FAST · PREMIUM</div></aside>
 <script>
 (()=>{const t=document.getElementById('mdMenuTrigger'),d=document.getElementById('mdMenuDrawer'),s=document.getElementById('mdMenuShade'),c=document.getElementById('mdMenuClose');if(!t||!d||!s)return;const set=v=>{d.classList.toggle('open',v);s.classList.toggle('open',v);t.setAttribute('aria-expanded',String(v));document.body.classList.toggle('md-menu-open',v)};t.addEventListener('click',()=>set(!d.classList.contains('open')));c?.addEventListener('click',()=>set(false));s.addEventListener('click',()=>set(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)))})();
