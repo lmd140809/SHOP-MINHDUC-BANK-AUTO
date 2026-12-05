@@ -104,8 +104,8 @@ export const catalog = [
   {
     "id": "11",
     "name": "AIMLOCK IPHONE",
-    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
-    "image_url": "/assets/products/aimlock-iphone.png",
+    "description": "TUỲ CHỈNH KHẢ NĂNG BÁM ĐẦU GIÚP KÉO TÂM ỔN ĐỊNH HƠN",
+    "image_url": "/assets/products/aimlockiphone.png",
     "downloads": 0,
     "category": "aimlock",
     "fileUrl": "https://www.mediafire.com/file/i0m523vza2f1l87/Aimlock+IPHONE.mobileconfig/file",
@@ -115,8 +115,8 @@ export const catalog = [
   {
     "id": "12",
     "name": "AIMLOCK ANDROID",
-    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
-    "image_url": "/assets/products/aimlock-android.png",
+    "description": "TUỲ CHỈNH KHẢ NĂNG BÁM ĐẦU GIÚP KÉO TÂM ỔN ĐỊNH HƠN",
+    "image_url": "/assets/products/aimlockandroid.png",
     "downloads": 0,
     "category": "aimlock",
     "fileUrl": "https://www.mediafire.com/file/zngeqlrh0pi099q/AimLock+ANDROID.zip/file",
@@ -126,8 +126,8 @@ export const catalog = [
   {
     "id": "13",
     "name": "AIMLOCK IPHONE SUPER",
-    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
-    "image_url": "/assets/products/aimlock-iphone-super.png",
+    "description": "TUỲ CHỈNH THÔNG SỐ GAME CẢI THIỆN KHI KÉO TÂM SẼ BÁM CHẶT VÀO VÙNG ĐẦU",
+    "image_url": "/assets/products/aimlockiphonesuper.png",
     "downloads": 0,
     "category": "aimlock",
     "fileUrl": "https://www.mediafire.com/file/yz6d7izr6arez2e/AimLock+IPHONE+SUPER.3105/file",
@@ -137,8 +137,8 @@ export const catalog = [
   {
     "id": "14",
     "name": "AIMLOCK ANDROID SUPER",
-    "description": "FILE AIM HỖ TRỢ KÉO TÂM TĂNG KHẢ NĂNG GHIM ĐẦU AN TOÀN",
-    "image_url": "/assets/products/aimlock-android-super.png",
+    "description": "TUỲ CHỈNH THÔNG SỐ GAME CẢI THIỆN KHI KÉO TÂM SẼ BÁM CHẶT VÀO VÙNG ĐẦU",
+    "image_url": "/assets/products/aimlockandroidsuper.png",
     "downloads": 0,
     "category": "aimlock",
     "fileUrl": "https://www.mediafire.com/file/e8dr08zcyj8m5gw/AimLock+ANDROID+SUPER.zip/file",
