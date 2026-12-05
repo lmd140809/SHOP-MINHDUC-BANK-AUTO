@@ -17,7 +17,7 @@ export const catalog = [
     "image_url": "/assets/products/regeditandroid.png",
     "downloads": 980,
     "category": "regedit",
-    "fileUrl": "https://www.mediafire.com/file/37tta4gpokwq7l3/REGEDIT+ANDROI.crt/file",
+    "fileUrl": "https://www.mediafire.com/file/vsko15khjzfxs1a/REGEDIT+ANDROID.so/file",
     "price": 30000
   },
   {
@@ -27,7 +27,7 @@ export const catalog = [
     "image_url": "/assets/products/regeditiphonesuper.png",
     "downloads": 850,
     "category": "regedit",
-    "fileUrl": "https://www.mediafire.com/file/6p1s62ma9g2a15u/REGEDIT+IPHONE+SUPER.voicecontrolcommands/file",
+    "fileUrl": "https://www.mediafire.com/file/kehes50heyz9m5e/REGEDIT+IPHONE+SUPER_.mobileconfig/file",
     "price": 50000
   },
   {
@@ -37,14 +37,14 @@ export const catalog = [
     "image_url": "/assets/products/regeditandroidsuper.png",
     "downloads": 750,
     "category": "regedit",
-    "fileUrl": "https://www.mediafire.com/file/5p2qo49pa3hvuc1/REGEDIT+ANDROI+SUPER.crt/file",
+    "fileUrl": "https://www.mediafire.com/file/0crk22cev3ac3w2/REGEDIT+ANDROID+SUPER.so/file",
     "price": 50000
   },
   {
     "id": "5",
     "name": "NHẸ TÂM IPHONE",
     "description": "TÙY CHỈNH CẢM GIÁC VUỐT VÀ ĐỘ MƯỢT KHI THAO TÁC TRÊN IPHONE",
-    "image_url": "https://cdn.upanhlaylink.com/i/VvrZGLLs.png",
+    "image_url": "/assets/products/nhetamiphone.png",
     "downloads": 650,
     "category": "nhetam",
     "fileUrl": "https://www.mediafire.com/file/tnwqxwuy8t5ty9e/NHE_TAM_IPHONE.mobileconfig/file",
@@ -54,7 +54,7 @@ export const catalog = [
     "id": "6",
     "name": "NHẸ TÂM ANDROID",
     "description": "TỐI ƯU THAO TÁC CẢM ỨNG VÀ TRẢI NGHIỆM ĐIỀU KHIỂN TRÊN ANDROID",
-    "image_url": "https://cdn.upanhlaylink.com/i/ivFPwtMx.png",
+    "image_url": "/assets/products/nhetamandroid.png",
     "downloads": 620,
     "category": "nhetam",
     "fileUrl": "https://www.mediafire.com/file/6qgslh5dwdbc3ie/NHE_TAM_ANDROID.xml/file",
