@@ -39,7 +39,7 @@ router.post("/:id/buy", requireAuth, async (req,res,next) => {
 
 router.get("/me/purchases", requireAuth, async (req,res,next)=>{
   try {
-    const r=await pool.query(`SELECT p.id,p.product_id,p.price,p.created_at,pr.name,pr.image_url
+    const r=await pool.query(`SELECT p.id,p.product_id,p.price,p.created_at,pr.name,pr.image_url,pr.category
       FROM purchases p JOIN products pr ON pr.id=p.product_id
       WHERE p.user_id=$1 ORDER BY p.created_at DESC`,[Number(req.user.sub)]);
     res.json({purchases:r.rows});
