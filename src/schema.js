@@ -24,6 +24,9 @@ export async function initializeDatabase() {
     );
   }
 
+  // Hide the two discontinued GONEX SUPERMAX listings without deleting purchase history.
+  await pool.query("UPDATE products SET active=FALSE WHERE id IN (9,10) OR LOWER(name) LIKE 'gonex supermax%'");
+
   await pool.query(
     "SELECT setval(pg_get_serial_sequence('products','id'), GREATEST((SELECT COALESCE(MAX(id),1) FROM products),1))"
   );

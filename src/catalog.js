@@ -61,26 +61,6 @@ export const catalog = [
     "price": 30000
   },
   {
-    "id": "9",
-    "name": "GONEX SUPERMAX IPHOEN",
-    "description": "TỐI ƯU CẢM GIÁC VUỐT VÀ ĐỘ MƯỢT KHI THAO TÁC TRÊN IPHONE",
-    "image_url": "https://cdn.upanhlaylink.com/i/QgJyvHrw.png",
-    "downloads": 650,
-    "category": "gonex",
-    "fileUrl": "https://www.mediafire.com/file/3pikx68yfd2nxo5/GONEX+SUPERMAX+.accessibilityPunctuationGroup/file",
-    "price": 30000
-  },
-  {
-    "id": "10",
-    "name": "GONEX SUPERMAX ANDROID",
-    "description": "TỐI ƯU THAO TÁC CẢM ỨNG VÀ TRẢI NGHIỆM ĐIỀU KHIỂN TRÊN ANDROID",
-    "image_url": "https://cdn.upanhlaylink.com/i/2iksOaUW.png",
-    "downloads": 620,
-    "category": "gonex",
-    "fileUrl": "https://www.mediafire.com/file/ga1xhezl4150akm/GONEX+SUPERMAX+ANDROID+.dat/file",
-    "price": 30000
-  },
-  {
     "id": "7",
     "name": "APP HỖ TRỢ ANDROID",
     "description": "ỨNG DỤNG HỖ TRỢ TỐI ƯU VÀ TRẢI NGHIỆM TRÊN ANDROID",
