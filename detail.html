@@ -378,6 +378,7 @@ body{padding-bottom:118px}
 .md-menu-drawer{width:min(410px,calc(100vw - 22px));padding:22px 19px 18px;border-radius:30px;background:radial-gradient(ellipse at 100% 0%,rgba(242,195,22,.09),transparent 38%),linear-gradient(155deg,#171d2a 0%,#101622 52%,#0a0e16 100%);border-color:rgba(255,255,255,.1)}
 .md-menu-section-label{margin:18px 4px 10px;color:#818ba0;font:800 9px/1.2 monospace;letter-spacing:1.5px}.md-menu-head{padding:5px 3px 19px}.md-menu-logo{width:50px;height:50px;border-radius:16px;box-shadow:0 0 0 1px rgba(242,195,22,.18),0 8px 22px #0006}.md-menu-brand{font-size:14px;letter-spacing:.35px}.md-menu-brand small{font-size:9px;letter-spacing:1.55px}.md-menu-close{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.055)}.md-menu-links{gap:9px;margin-top:0}.md-menu-links a{min-height:66px;padding:12px 13px;border-radius:18px;background:linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border-color:rgba(255,255,255,.065);font-size:13px}.md-menu-links a:hover{border-color:rgba(242,195,22,.32);background:linear-gradient(110deg,rgba(234,179,8,.15),rgba(255,255,255,.035));transform:translateY(-1px)}.md-menu-links a span{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,rgba(242,195,22,.17),rgba(242,195,22,.07));border:1px solid rgba(242,195,22,.1)}.md-menu-foot{border-top:1px solid rgba(255,255,255,.07);padding-top:18px;font-size:9px;letter-spacing:1.35px}
 @media(max-height:760px){.md-menu-drawer{top:8px;bottom:8px;padding-top:16px}.md-menu-links{gap:7px}.md-menu-links a{min-height:58px;padding:9px 11px}}
+.md-menu-btn{width:54px;height:54px;border-radius:18px;border:1px solid rgba(73,177,255,.48);background:radial-gradient(circle at 30% 15%,rgba(65,181,255,.3),transparent 55%),linear-gradient(145deg,#172b45,#0b1220);color:#75d5ff;box-shadow:0 0 0 4px rgba(46,151,255,.08),0 12px 34px #0009,0 0 24px rgba(30,144,255,.18);transition:transform .25s,box-shadow .25s}.md-menu-btn:active{transform:scale(.94)}.md-menu-btn svg{width:24px;height:24px}.md-menu-btn[aria-expanded=true]{color:#101827;background:linear-gradient(145deg,#66d5ff,#2588ff);transform:rotate(90deg)}
 </style>
 
 </head>
@@ -428,6 +429,8 @@ async function api(path,options={}){
   if(!response.ok){const error=new Error(data.error||'Có lỗi xảy ra');error.status=response.status;throw error;}
   return data;
 }
+function purchaseGuideHTML(product){const name=String(product?.name||'').toUpperCase();const category=String(product?.category||'').toLowerCase();if(category==='aimlock'||name.includes('AIM'))return '';const src=name.includes('IPHONE')?'assets/guides/huong-dan-ios.webp':(name.includes('ANDROID')?'assets/guides/huong-dan-android-so.webp':'');if(!src)return '';return `<div style="margin-top:18px"><h4 style="margin:0 0 10px">📘 ẢNH HƯỚNG DẪN CÀI ĐẶT</h4><img src="${src}" alt="Ảnh hướng dẫn cài đặt" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(70,180,255,.4)"></div>`;}
+let currentProduct=null;
 function notFoundHTML(msg){return `<div class="not-found"><div class="nf-icon">😢</div><h2>${escapeHtml(msg)}</h2><p>Sản phẩm có thể đã bị ẩn hoặc đường dẫn không đúng.</p><a href="index.html" class="btn-home">← Về trang chủ</a></div>`;}
 async function revealPurchasedLink(id){
   const box=document.getElementById('purchaseResult');
@@ -443,6 +446,8 @@ async function revealPurchasedLink(id){
       <a class="btn-buy" href="${safeUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:12px;background:linear-gradient(145deg,#10b981,#059669);color:#07130e">🔗 MỞ LINK TẢI SẢN PHẨM</a>
       <p style="font-size:12px;word-break:break-all;margin-top:12px">Link sản phẩm: <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></p>
       <button type="button" class="btn-buy" id="copyProductLink" style="margin-top:10px">📋 SAO CHÉP LINK</button>
+      <a href="https://zalo.me/0358648824" target="_blank" rel="noopener" class="btn-buy" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:linear-gradient(110deg,#087bce,#13b7d5);color:white">☎ LIÊN HỆ ADMIN ĐỂ ĐƯỢC HƯỚNG DẪN</a>
+      ${purchaseGuideHTML(currentProduct)}
       <a href="account.html" style="display:block;text-align:center;margin-top:14px;color:var(--accent)">Xem đơn hàng trong Tài khoản</a>
     </div>`;
     document.getElementById('copyProductLink').addEventListener('click',async()=>{
@@ -481,6 +486,7 @@ async function initDetail(){
     const data=await api('/products');
     const p=(data.products||[]).find(x=>String(x.id)===String(id));
     if(!p){box.innerHTML=notFoundHTML('Không tìm thấy sản phẩm');return;}
+    currentProduct=p;
     document.title=p.name+' - SHOP MINHDUC';
     const name=escapeHtml(p.name||'Sản phẩm');
     const desc=escapeHtml(p.description||'Sản phẩm từ MINHDUC STORE.');
