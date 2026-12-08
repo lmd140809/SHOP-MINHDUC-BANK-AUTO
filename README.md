@@ -1,14 +1,12 @@
 # SHOP MINHDUC + ApiPay MB Bank deposit
 
-MINHDUC STORE là cửa hàng sản phẩm số sử dụng frontend HTML/CSS/JavaScript, backend Node.js/Express và PostgreSQL. Hệ thống hiện có tài khoản khách hàng, ví nội bộ, tích hợp ApiPay webhook, danh mục sản phẩm trả phí, đơn mua và cấp quyền tải file sau khi mua.
+This ZIP keeps the existing static shop pages and adds a Node.js/Express + PostgreSQL backend and `wallet.html` for customer registration, login, wallet balance, deposit requests and deposit history.
 
 ## Important project behavior
-- Danh mục sản phẩm trả phí được đồng bộ từ `src/catalog.js` vào PostgreSQL theo cơ chế insert-only; chỉnh sửa sản phẩm đã có trong admin không bị ghi đè khi khởi động lại.
-- Khách cần đăng nhập và có đủ số dư để mua sản phẩm. Backend khóa hàng số dư trong transaction, trừ tiền và tạo đơn mua trong cùng transaction.
-- API tải file yêu cầu xác thực và kiểm tra đơn mua tương ứng trước khi trả link HTTPS.
-- Số dư ví là số dư nội bộ của website, không phải tài khoản ngân hàng.
-- ApiPay keys và webhook secret phải nằm ở `.env` phía máy chủ, không đưa vào JavaScript trình duyệt hoặc GitHub.
-- Dùng ApiPay Sandbox trước khi thử giao dịch thật.
+- The existing catalog/detail pages describe products as FREE and link directly to download URLs. This integration adds a separate wallet top-up feature; it does not change product prices, gate downloads, or deduct wallet funds for purchases.
+- Wallet balance is an internal website balance, not a bank account.
+- ApiPay keys and webhook secret must stay on the server in `.env`, never in browser JavaScript or GitHub.
+- Use ApiPay Sandbox first. Do not test by sending real funds until the full flow has been verified.
 
 ## Requirements
 - Node.js 20+
@@ -109,12 +107,3 @@ Lưu ý: kiểm tra cú pháp không thay thế kiểm thử tích hợp. Cần 
 - Trang chi tiết giữ người dùng ở luồng mua hàng: khách chưa đăng nhập được chuyển đến trang đăng nhập kèm ID sản phẩm; sau khi đăng nhập thành công sẽ quay lại đúng trang sản phẩm.
 - API mua sản phẩm tiếp tục bắt buộc `requireAuth` ở phía máy chủ. Không thể bỏ qua yêu cầu đăng nhập chỉ bằng cách gọi API trực tiếp.
 - Đã kiểm tra cú pháp JavaScript backend và script nội tuyến trong các trang HTML: không phát hiện lỗi cú pháp.
-
-
-## Giao diện Premium — 08/12/2026
-- Liên kết `assets/css/premium.css` trên toàn bộ 8 trang HTML: trang chủ, APP, chi tiết, tài khoản, ví, admin, liên hệ và hướng dẫn.
-- Đồng bộ nền navy, bề mặt glass, điểm nhấn xanh điện, trạng thái focus và kiểu chữ.
-- Chuẩn hóa metadata mô tả, theme color và favicon cho các trang còn thiếu.
-- Bỏ giới hạn phóng to trang trên thiết bị di động để hỗ trợ accessibility; giữ responsive layout hiện có.
-- Bản nâng cấp này không sửa backend, API, schema SQL, cấu hình thanh toán, dữ liệu sản phẩm hoặc database. Không chạy migration trong bước nâng cấp giao diện.
-- Đã kiểm tra cú pháp JavaScript backend và script nội tuyến trong HTML bằng Node.js. Kiểm tra này không thay thế kiểm thử trình duyệt và giao dịch tích hợp trên môi trường staging.
